@@ -1,0 +1,22 @@
+﻿SELECT         [GROUP_BY_SELECT_STATEMENT],
+       [GROUP_BY_AGG_STATEMENT]
+FROM            dldtabu.procedure_inst_ta_payment_reqs req
+INNER JOIN      dldtabu.properties prop
+ON              prop.property_id = req.property_id
+INNER JOIN      dldtabu.projects proj
+ON              proj.project_id = prop.project_id
+INNER JOIN      dldtabu.developer dev
+ON              dev.developer_id = proj.developer_id
+INNER JOIN      dldtabu.participants part
+ON              part.participant_id = dev.participant_id
+LEFT OUTER JOIN dldtabu.int_procedure_instance_props pip
+ON              pip.property_id = prop.property_id
+LEFT OUTER JOIN resr.resr_trans_group_procedures PGR
+ON              pgr.procedure_id = pip.procedure_id
+AND             pgr.group_id IN (1)
+WHERE           1=1
+AND             payment_status = 'ACTIVE'
+AND             req.payment_request_types_id = 22
+AND             pgr.procedure_id IS NULL
+AND             prop.is_registered = 0 [WHERE_CLAUSE]
+[GROUP_BY]

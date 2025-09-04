@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نظام التقارير</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f5f7fa; color: #2c3e50; direction: rtl; text-align: right;">
+
+    <table cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #f5f7fa;">
+        <tr>
+            <td style="padding: 20px;">
+
+                <table align="center" cellspacing="0" cellpadding="0" border="0" width="100%" style="max-width: 800px; margin: 0 auto; background-color: #ffffff;">
+
+                    <tr>
+                        <td style="background: #ffffff; padding: 25px; text-align:right;">
+                            <font size="4" color="black" face="Arial">
+                                <b>
+                                    السادة الكرام.
+                                    <br />
+
+                                    بعد التحية.
+                                    <br />
+                                    أدناه المعاملات العالقة قيد التدقيق حتى تاريخه.
+                                </b>
+                            </font>
+                            <br><br>
+                            <font size="4" color="black" face="Arial">
+                            </font>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 30px;">
+
+                            <table cellspacing="0" cellpadding="0" border="1" width="100%" style="border-collapse: collapse; background-color: #ffffff; border: 1px solid #e1e8ed;">
+
+                                <tr style="background: #ffffff;">
+                                    <td style="padding: 15px 12px; text-align: center; border: 1px solid #3498db;">
+                                        <font size="4" color="black" face="Arial">
+                                            <b>النظام \الادارة</b>
+                                        </font>
+                                    </td>
+                                    <td style="padding: 15px 12px; text-align: center; border: 1px solid #3498db;">
+                                        <font size="4" color="black" face="Arial">
+                                            <b>العدد الكلي</b>
+                                        </font>
+                                    </td>
+                                    <td style="padding: 15px 12px; text-align: center; border: 1px solid #3498db;">
+                                        <font size="4" color="black" face="Arial">
+                                            <b>قيد التدقيق</b>
+                                        </font>
+                                    </td>
+                                    <td style="padding: 15px 12px; text-align: center; border: 1px solid #3498db;">
+                                        <font size="4" color="black" face="Arial">
+                                            <b>لم يتم استلامها </b>
+                                        </font>
+                                    </td>
+
+                                </tr>
+
+                                <tbody data-repeater="true" data-holder="true" dir="rtl">
+                                    <tr style="border: 1px solid;">
+                                        <td style="padding: 18px 12px; text-align: center; background-color: #ffffff; border: 1px solid;">
+                                            <font size="5" color="#34495e" face="Arial" data-holder="true" data-attribute="BUSINESS_LINE_NAME">
+                                                [@Resources:EmailsTemplatesResources,@DisplayedData]
+                                            </font>
+                                        </td>
+                                        <td style="padding: 18px 12px; text-align: center; background-color: #ffffff; border: 1px solid;">
+                                            <font size="5" color="#34495e" face="Arial" data-holder="true" data-attribute="TOTAL">
+                                                @DisplayedData
+                                            </font>
+                                        </td>
+                                        <td style="padding: 18px 12px; text-align: center; background-color: #ffffff; border: 1px solid;">
+                                            <font size="5" color="#34495e" face="Arial" data-holder="true" data-attribute="UNDER_AUDITING">
+                                                @DisplayedData
+                                            </font>
+                                        </td>
+                                        <td style="padding: 18px 12px; text-align: center; background-color: #ffffff; border: 1px solid;">
+                                            <font size="5" color="#34495e" face="Arial" data-holder="true" data-attribute="IN_QUEUE">
+                                                @DisplayedData
+                                            </font>
+                                        </td>
+
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <br><br>
+
+                            <table cellspacing="0" cellpadding="0" border="0" width="100%" style="background: #ffffff;">
+                                <tr>
+                                    <td style="padding: 20px; text-align: center;">
+                                        <font size="4" color="black" face="Arial">
+                                            <b>📊 تقرير مُحدث تلقائياً من النظام</b>
+                                        </font>
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+
+</body>
+</html>

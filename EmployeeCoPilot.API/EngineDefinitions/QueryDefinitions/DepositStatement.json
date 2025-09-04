@@ -1,0 +1,29 @@
+{
+  "Code": "DepositStatement",
+  "QueryStatementSource": "Financial\\DepositStatement.txt",
+  "BasicQueryStatement": "",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(dp.CREATED_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "True",
+        "DisplayName": "DURATION",
+        "DataIgnoreValue": "TRUNC(TO_DATE('', 'YYYY-MM-DD')) AND TRUNC(TO_DATE('', 'YYYY-MM-DD'))",
+        "FilterType": 1
+      },
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "365",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

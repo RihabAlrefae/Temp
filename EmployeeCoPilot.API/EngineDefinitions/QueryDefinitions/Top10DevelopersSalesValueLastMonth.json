@@ -1,0 +1,37 @@
+{
+  "Code": "Top10DevelopersSalesValueLastMonth",
+  "BasicQueryStatement": "SELECT NAME_AR,WV FROM ( SELECT NAME_AR,SUM(ACTUAL_WORTH) WV FROM ( WITH RankedRecords AS ( SELECT t1.INSTANCE_DATE,T1.ACTUAL_WORTH,PART.NAME_AR, ROW_NUMBER() OVER (PARTITION BY t1.PROCEDURE_ID ||'-'||T1.PROCEDURE_YEAR||'-'||T1.PROCEDURE_NUMBER ORDER BY t2.PROPERTY_ID) AS rn FROM DLDTABU.PROCEDURE_INSTANCES t1 JOIN DLDTABU.PROCEDURE_INSTANCE_PROPERTIES t2 ON t1.PROCEDURE_ID = t2.PROCEDURE_ID AND t1.PROCEDURE_NUMBER = t2.PROCEDURE_NUMBER AND t1.PROCEDURE_YEAR = t2.PROCEDURE_YEAR JOIN DLDTABU.PROPERTIES PROP ON PROP.PROPERTY_ID = T2.PROPERTY_ID JOIN DLDTABU.PROJECTS PRJ ON PRJ.PROJECT_ID = PROP.PROJECT_ID JOIN DLDTABU.DEVELOPER DEV ON DEV.DEVELOPER_ID = PRJ.DEVELOPER_ID JOIN DLDTABU.PARTICIPANTS PART ON PART.PARTICIPANT_ID = DEV.PARTICIPANT_ID JOIN DLDTABU.AREAS AR ON AR.AREA_ID = PROP.AREA_ID JOIN RESR.RESR_TRANS_GROUP_PROCEDURES PGR ON PGR.PROCEDURE_ID = T1.PROCEDURE_ID WHERE PGR.GROUP_ID=1 [WHERE_CLAUSE] ) SELECT INSTANCE_DATE,ACTUAL_WORTH,NAME_AR FROM RankedRecords WHERE rn = 1 ) GROUP BY NAME_AR ORDER BY SUM(ACTUAL_WORTH) DESC ) WHERE ROWNUM<6",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "stackedBar",
+  "Horizontal": "true",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(T1.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "true"
+      }
+    },
+    {
+      "Code": "OFFICE_PARTICIPANT_ID",
+      "FilterStatement": " AND (CREATED_BY.PARTICIPANT_ID = [VALUE] ) ",
+      "WhereClause": " [ROW_NUM_WHERE_CLAUSE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "false"
+      }
+    }
+  ]
+}

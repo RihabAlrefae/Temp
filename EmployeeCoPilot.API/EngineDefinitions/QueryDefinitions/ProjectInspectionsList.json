@@ -1,0 +1,71 @@
+{
+  "Code": "ProjectInspectionsList",
+  "QueryStatementSource": "\\TrustAccount\\ProjectInspectionsList.txt",
+  "BasicQueryStatement": "",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "bar",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DEV_NAME",
+      "FilterStatement": " AND PART.NAME_AR LIKE '%[VALUE]%'  ",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "True",
+        "DisplayName": "DEVELOPER_NUMBER",
+        "DataIgnoreValue": "",
+        "LookupKey": "ALL_DEVELOPERS",
+        "FilterType": 2
+      },
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "False"
+      }
+    },
+    {
+      "Code": "RED_FLAGGED",
+      "FilterStatement": " AND NVL(PROJ_INSP.IS_RED_FLAGGED,0) = DECODE('[VALUE]','Yes',1,0) ",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "True",
+        "DisplayName": "RED_FLAGGED",
+        "DataIgnoreValue": "",
+        "LookupKey": "YES_NO",
+        "FilterType": 2
+      },
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "NULL",
+        "IsRequired": "False"
+      }
+    },
+    {
+      "Code": "LATE_INSPECTION",
+      "FilterStatement": "",
+      "PlaceHolder": "DELAYED_FILER",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "True",
+        "DisplayName": "LATE_INSPECTION",
+        "DataIgnoreValue": "",
+        "LookupKey": "YES_NO",
+        "FilterType": 2
+      },
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "NO",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

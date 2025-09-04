@@ -1,0 +1,101 @@
+﻿<div data-holder="true" data-card-decision="NewProjectDecisionSummary_@OrderID">
+    Decision to be made...
+</div>
+<div class="card border border-info m-2">
+    <div class="card-body">
+        <div class="d-flex justify-content-between mb-2">
+            <div class="d-flex">
+                <img src="/Assets/img/icons/cards_icons/financial_7891386.png" height="32" width="32" />
+                <h5 class=" m-1 mt-2">
+
+                    الوضع المالي للمشاريع الفعالة
+
+                </h5>
+            </div>
+            <button id="btnDownload" type="button" class="btn btn-sm btn-primary" onclick="event.preventDefault(); downloadTableExcelsheet('developer_finanacila_table_@OrderId','@CardCode');"><span class="bx bx-file"></span></button>
+        </div>
+
+
+
+        <div class="table-responsive text-nowrap table-scroll" id="developer_finanacila_table_@OrderId">
+            <table class="table table-sm ">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>المطور</th>
+                        <th class="frozen-column frozen-header">المشروع</th>
+                        <th>الإنجاز</th>
+                        <th>الحالة</th>
+                        <th>الملاءة المالية</th>
+                        <th>آخر تدقيق فني</th>
+
+                        <th>قيمة البناء الكلية</th>
+                        <th>قيمة البناء المتبقية</th>
+                        <th>قيمة المصاريف المتبقية</th>
+
+                        <th>قيمة البيع</th>
+
+                        <th>القيمة المتوقعة لإيداعات المستثمرين حتى الإنجاز</th>
+
+                        <th>القيمة الحالية لإيداعات المستثمرين</th>
+                        <th>إيداعات غير معرفة</th>
+
+
+                        <th>الضمان البنكي</th>
+
+                        <th>الفائض</th>
+
+                    </tr>
+                </thead>
+                <tbody class="table-border-bottom-0" data-repeater="true" data-holder="true">
+
+                    <tr>
+                        <td class="">
+                            <span data-holder="true" class="badge bg-primary">@RowIndex</span>
+                        </td>
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="developer_name_ar" data-format="">@DisplayedData %</span></td>
+                        <td class="frozen-column">
+                            <strong>
+                                <span class="text-white fs-6 " data-holder="true" data-attribute="project_number" data-format="Text">(@DisplayedData) - </span>
+                                <span class="text-white fs-6 " data-holder="true" data-attribute="project_name" data-format="">@DisplayedData</span>
+                            </strong>
+                        </td>
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="percent_completed" data-format="">@DisplayedData %</span></td>
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="project_status" data-format="">@DisplayedData</span></td>
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="amount_to_complete_project" data-format="Currency">@DisplayedData</span></td>
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="last_insp_date" data-format="">@DisplayedData</span></td>
+
+
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="building_contract_value" data-format="Currency">@DisplayedData</span></td>
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="remaining_construction" data-format="Currency">@DisplayedData</span></td>
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="total_others_remaining" data-format="Currency">@DisplayedData</span></td>
+
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="total_sold_value" data-format="Currency">@DisplayedData</span></td>
+
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="expected_deposited_collection" data-format="Currency">@DisplayedData</span></td>
+
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="deposited_collection" data-format="Currency">@DisplayedData</span></td>
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="UNALLOCATED_AMOUNT" data-format="Currency">@DisplayedData</span></td>
+
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="BANK_GURANATEE_INFLOW_AMOUNT" data-format="Currency">@DisplayedData</span></td>
+
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="balance" data-format="Currency">@DisplayedData</span></td>
+
+
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+
+
+    </div>
+</div>
+
+<!--<div class="card-body">
+    <h5>أعلى عشر مناطق لقيم المبايعات</h5>
+    <hr />
+    <div id="top10AreaLastMonthSoldValue" data-barchart-card style="max-height:100px;"></div>
+</div>-->

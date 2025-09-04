@@ -1,0 +1,50 @@
+[
+    {
+        "Key": "FIRST",
+        "ValueAr": "الأولى",
+        "ValueEn": "First"
+    },
+    {
+        "Key": "PREVIOUS",
+        "ValueAr": "السابقة",
+        "ValueEn": "Previous"
+    },
+    {
+        "Key": "NEXT",
+        "ValueAr": "التالية",
+        "ValueEn": "Next"
+    },
+
+    {
+        "Key": "LAST",
+        "ValueAr": "الأخيرة",
+        "ValueEn": "Last"
+    },
+    {
+        "Key": "SHOWING",
+        "ValueAr": "عرض",
+        "ValueEn": "Showing"
+    },
+    {
+        "Key": "TO",
+        "ValueAr": "إلى",
+        "ValueEn": "to"
+    },
+    {
+        "Key": "OF",
+        "ValueAr": "من أصل",
+        "ValueEn": "of"
+    },
+
+    {
+        "Key": "SHOWING",
+        "ValueAr": "عرض",
+        "ValueEn": "Showing"
+    },
+
+    {
+        "Key": "RECORDS",
+        "ValueAr": "سجلات",
+        "ValueEn": "Records"
+    }
+]

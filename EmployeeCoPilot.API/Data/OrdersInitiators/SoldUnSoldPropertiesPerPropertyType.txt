@@ -1,0 +1,3 @@
+SoldUnSoldPropertiesPerPropertyType
+مستوى أداء البيع لمشاريع المطور لآخر 6 أشهر
+أداء البيع للمطور في آخر 6 أشهر

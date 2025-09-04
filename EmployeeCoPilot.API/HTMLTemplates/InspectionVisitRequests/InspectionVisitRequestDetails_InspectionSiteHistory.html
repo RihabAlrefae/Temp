@@ -1,0 +1,91 @@
+﻿<div class="mb-5">
+    <div class="accordion accordion-enhanced accordion-icons" id="accordionEnhanced">
+        <div class="accordion-item" data-icon="🚀">
+            <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne"
+                        aria-expanded="true">
+                    [@Resources:InspectionVisitResources,INSPECTINO_SITE_HISTORY]
+                </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionEnhanced">
+                <div class="accordion-body">
+
+                    <div data-found="true">
+                        <div class="table-responsive text-nowrap">
+                            <div class="collapse show" id="visitHistory">
+                                <div class="mb-2 fs-7">
+                                    <i class="note-border-right text-muted">[@Resources:InspectionVisitResources,VISTS_HISTORY_RESULT_CAPTION]</i>
+                                </div>
+                                <table class="table table-striped " data-table-source="List" data-allow-paging="true"
+                                       data-page-index="0">
+                                    <thead>
+                                        <tr>
+                                            <th width="1%"></th>
+                                            <th>[@Resources:InspectionVisitResources,INSPECROT]</th>
+                                            <th>[@Resources:InspectionVisitResources,INSPECTION_COMPLETED_DATE]</th>
+                                            <th>[@Resources:InspectionVisitResources,TOTAL_ASSESMENT_VALUE]</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-template="true">
+                                        <tr data-value="@WorkflowInstanceID" id="requestHistory_@WorkflowInstanceID">
+                                            <td class="align-middle">
+                                                <span class="badge bg-info d-none">
+                                                    <i class='bx bx-map-pin'></i>
+                                                </span>
+                                            </td>
+                                            <td class="text-start align-middle">
+                                                <span data-value="@ArabicInspectorName"
+                                                      class="truncate-text">@ArabicInspectorName</span>
+                                            </td>
+                                            <td class="text-start align-middle">
+                                                <span data-value="@CompletedDate"
+                                                      class="truncate-text">@CompletedDate</span>
+                                            </td>
+                                            <td>
+                                                <div class="history-final-chart fs-8"
+                                                     id="history-final-result_@InspectionVisitID"
+                                                     data-value="@FinalResultPercentage"
+                                                     chart-percentage="@FinalResultPercentage"></div>
+                                            </td>
+                                            <td class="text-center align-middle">
+                                                <a class="dld-btn dld-btn-outline-secondary dld-btn-sm"
+                                                   href="MainView.html?o=InspectionVisitRequestDetails&id=@EntityId"
+                                                   data-action="VIEW"
+                                                   data-action-authorize="InspectionVisitRequestDetails|VIEW"
+                                                   target="_blank">
+                                                    <!-- <i class="text-white icon-base bx bx-detail icon-md"></i> -->
+                                                    <i class='bx  bx-file-detail fs-5'></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div data-found="false" class="mt-7">
+                        <div class="row">
+                            <div class="col-md-12 text-center">
+                                <i class="bx bx-folder-open text-secondary" style="font-size: 75px"></i>
+                                <h6 class="text-secondary">[@Resources:CommonLabels,NO_RECORDS]</h6>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-none">
+        <button class="btn btn-primary" id="btnGetInspectionVisitFilter"
+                onclick="event.preventDefault(); authorizeAction(this);" data-action="INSPECTION_VISIT_HISTORY_PAGINATION"
+                data-action-authorize="InspectionVisitRequestDetails|VIEW" type="button">
+
+            <i class="fal fa-save"></i>
+            Filter
+        </button>
+    </div>
+</div>

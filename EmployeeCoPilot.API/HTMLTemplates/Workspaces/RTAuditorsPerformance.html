@@ -1,0 +1,70 @@
+﻿<div class="card border border-info">
+    <div class="card-body">
+        <div class="d-flex justify-content-between mb-3">
+            <div class="d-flex">
+                <img src="/Assets/img/icons/cards_icons/house_619153.png" height="46" width="46" />
+                <h3 class=" m-1 mt-2">أداء مدققين أمناء التسجيل</h3>
+                <hr />
+            </div>
+            <button class="btn p-0 m-0"
+                    type="button"
+                    id="cardOpt3"
+                    data-bs-toggle="dropdown"
+                    aria-haspopup="true"
+                    aria-expanded="false">
+                <i class="bx bx-dots-vertical-rounded"></i>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end m-0" aria-labelledby="cardOpt3">
+                <a class="dropdown-item" href="javascript:void(0);">أرسل التقرير الآن</a>
+                <a class="dropdown-item" href="javascript:void(0);">أرسل التقرير كل ساعة</a>
+                <a class="dropdown-item" href="javascript:void(0);">أرسل تقرير يومي</a>
+                <a class="dropdown-item" href="javascript:void(0);">أرسل التقرير أسبوعي</a>
+            </div>
+        </div>
+
+        <div class="table-responsive text-nowrap">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th> <div class="d-flex"><i class="bx bx-md bx-user text-secondary"></i><span class="fs-4">الموظف</span></div></th>
+                        <th> <div class="d-flex"><i class="bx bx-md bx-alarm text-secondary"></i><span class="fs-4">غير مدققة</span></div></th>
+                        <th> <div class="d-flex"><i class="bx bx-md bx-check-circle text-success"></i><span class="fs-4">تم التدقيق</span></div></th>
+                        <th> <div class="d-flex"><i class="bx bx-sm bx-error-circle text-danger"></i><span class="fs-4">تم الرفض</span></div></th>
+                        <th> <div class="d-flex"><i class="bx bx-md bx-check-circle text-secondary"></i><span class="fs-4">القدرة التدقيقة</span></div></th>
+                    </tr>
+                </thead>
+                <tbody class="table-border-bottom-0">
+                    <div data-repeater="true" data-holder="true">
+                    <tr>
+                        <td class="top-align"><span data-holder="true" class="badge bg-primary fs-4">@RowIndex</span> <i class="fab fa-angular fa-lg text-danger me-3"></i> <strong><span class="text-gray fs-5" data-holder="true" data-attribute="USER_NAME" data-format="">@DisplayedData</span></strong></td>
+                        <td class="top-align">
+                            <div data-card="RTAuditorsPerformanceInQueue_@RecordIndex" data-card-filters="[{'EMPLOYEE_USER_ACCOUNT_ID': '@USER_ACCOUNT_ID'}]" data-holder="true">
+                                Loading...
+                            </div>
+                        </td>
+                        <td class="top-align"><span class="text-success fs-4 fw-bold" data-holder="true" data-attribute="AuditedCount" data-format="">@DisplayedData</span></td>
+                        <td class="top-align">
+                            <div data-card="RTAuditorsPerformanceRejection_@RecordIndex" data-card-filters="[{'EMPLOYEE_USER_ACCOUNT_ID': '@USER_ACCOUNT_ID'},{'DURATION': '@DURATION'}]" data-holder="true">
+                                Loading...
+                            </div>
+                        </td>
+                        <td class="top-align">
+                            <div data-card="RTAuditorHourlyRate_@RecordIndex" data-card-filters="[{'EMPLOYEE_USER_ACCOUNT_ID': '@USER_ACCOUNT_ID'},{'DURATION': '@DURATION'}]" data-holder="true">
+                                Loading...
+                            </div>
+                        </td>
+
+                    </tr>
+                    
+</div>
+        </tbody>
+        </table>
+
+    </div>
+</div>
+
+
+
+
+    </div>
+</div>

@@ -1,0 +1,50 @@
+{
+  "Code": "Top10AreasSalesValueLastMonth",
+  "BasicQueryStatement": "SELECT name_ar, wv FROM ( SELECT name_ar, Sum(actual_worth) wv FROM ( WITH rankedrecords AS ( SELECT t1.instance_date, t1.actual_worth, GROUP_BY_FILTER AS NAME_AR, Row_number() OVER (partition BY t1.procedure_id ||'-' ||t1.procedure_year ||'-' ||t1.procedure_number ORDER BY t2.property_id) AS rn FROM dldtabu.procedure_instances t1 JOIN dldtabu.procedure_instance_properties t2 ON t1.procedure_id = t2.procedure_id AND t1.procedure_number = t2.procedure_number AND t1.procedure_year = t2.procedure_year JOIN dldtabu.properties PROP ON prop.property_id = t2.property_id JOIN dldtabu.areas AR ON ar.area_id = prop.area_id left outer join dldtabu.projects proj on proj.project_id = prop.project_id left outer join dldtabu.developer dev on dev.developer_id = proj.developer_id JOIN resr.resr_trans_group_procedures PGR ON pgr.procedure_id = t1.procedure_id WHERE 1=1 AND pgr.group_id=1 [WHERE_CLAUSE])SELECT instance_date, actual_worth, name_ar FROM rankedrecords WHERE rn = 1 ) GROUP BY name_ar ORDER BY sum(actual_worth) DESC ) WHERE rownum<6",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "stackedBar",
+  "Horizontal": "true",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(T1.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "GROUP_BY_FILTER",
+      "FilterStatement": "",
+      "PlaceHolder": "GROUP_BY_FILTER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "ar.name_ar",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "DEV_NUM",
+      "FilterStatement": " AND DEV.DEVELOPER_NUMBER = [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "False"
+      }
+    }
+  ]
+}

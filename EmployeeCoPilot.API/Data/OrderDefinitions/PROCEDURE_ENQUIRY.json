@@ -1,0 +1,30 @@
+{
+  "OrderCode": "PROCEDURE_ENQUIRY",
+  "OrderExpression": "استعلم عن اجراء بيع رقم 123-2024",
+  "HelpingExpression": [ "استعلم عن اجراء بيع رقم 123-2024" ],
+  "NextOrderHelpingExpression": [
+    "استعلم عن الإجراء؟"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "LAND_NUMBER",
+      "IsRequired": false,
+      "Format": "\\b[1-9]\\d{0,4}\\b",
+      "Type": 0,
+      "LookupCode": null,
+      "GeneratedOrderParameter": null
+    },
+    {
+      "Code": "AREA_NAME",
+      "IsRequired": false,
+      "Format": null,
+      "Type": 1,
+      "LookupCode": "AREAS",
+      "GeneratedOrderParameter": null
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "SEND_EMAIL"
+  ]
+}

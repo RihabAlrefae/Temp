@@ -1,0 +1,9 @@
+[
+  {
+    "DecisionCode": "NewProjectDecisionSummary",
+    "DecisionName": "NewProjectDecisionSummary",
+    "DecisionHTMLTemplatePath": "Decisions\\NewProjectDecisionSummary.html",
+    "DecisionAssembly": "EmployeeCoPilot.API.DecisionEngine.TrustAccount.NewProjectDecision",
+    "DecisionMethod": "MakeDecision"
+  }
+]

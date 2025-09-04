@@ -1,0 +1,17 @@
+﻿SELECT *
+FROM   (
+                  SELECT     duration_filter AS duration, 
+                             [GROUP_BY_SELECT_STATEMENT], 
+                             [GROUP_BY_AGG_STATEMENT] 
+                  FROM       dldtabu.procedure_instances ROOT_PI
+                  INNER JOIN dldtabu.procedures ROOT_PRO
+                  ON         root_pi.procedure_id =root_pro.procedure_id
+                  INNER JOIN sso.user_accounts ROOT_PI_CREATED_BY
+                  ON         root_pi_created_by.user_account_id = root_pi.created_by_user_id
+                  INNER JOIN dldtabu.participants ROOT_PI_CREATED_BY_PART
+                  ON         root_pi_created_by_part.participant_id = root_pi_created_by.participant_id
+                  WHERE      root_pi.application_id = 2
+                  AND        root_pi.workflow_instance_id IS NOT NULL
+                  AND        Nvl(root_pi.is_emrtg_procedure,0)=0
+                  AND        root_pi.row_status_code NOT IN ('CANCELLED') [WHERE_CLAUSE] [GROUP_BY])
+WHERE  rownum < 11

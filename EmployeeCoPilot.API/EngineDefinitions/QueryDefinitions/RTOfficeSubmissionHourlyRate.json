@@ -1,0 +1,35 @@
+{
+  "Code": "RTOfficeSubmissionHourlyRate",
+  "BasicQueryStatement": "SELECT TO_CHAR(PI.INSTANCE_DATE,'HH24') INSTANCE_HOUR ,COUNT(*) FROM DLDTABU.PROCEDURE_INSTANCES PI INNER JOIN SSO.USER_ACCOUNTS U ON U.USER_ACCOUNT_ID = PI.CREATED_BY_USER_ID WHERE PI.APPLICATION_ID = 2 AND PI.ROW_STATUS_CODE NOT IN ('CANCELLED') [WHERE_CLAUSE] GROUP BY TO_CHAR(PI.INSTANCE_DATE,'HH24') ORDER BY TO_CHAR(PI.INSTANCE_DATE,'HH24')",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "stackedBar",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(PI.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "OFFICE_PARTICIPANT_ID",
+      "FilterStatement": " AND (U.PARTICIPANT_ID = [VALUE] ) ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "-1",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

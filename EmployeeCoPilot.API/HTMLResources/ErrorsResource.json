@@ -1,0 +1,119 @@
+[
+  {
+    "Key": "REVIEW_ERRORS_TITLE",
+    "ValueAr": "الرجاء مراجعة الملاحظات التالية",
+    "ValueEn": "Please review the following notes"
+  },
+  {
+    "Key": "ERROR_SERVICE_WITH_SAME_NAME",
+    "ValueAr": "يوجد خدمة/ طلب بهذا الاسم يرجى اختيار اسم اخر",
+    "ValueEn": "Same Name"
+  },
+  {
+    "Key": "DATA_EXCLUDED_FROM_CARD",
+    "ValueAr": "{0} غير مستثناه من البطاقة الرجاء ادخال البيانات ",
+    "ValueEn": "{0} is included in card .. but have not entered data"
+  },
+  {
+    "Key": "DUPLICATED_DETAILS",
+    "ValueAr": "القيمة مكررة, الرجاء ادخال معلومات غير مكررة",
+    "ValueEn": "A service detail with the same type already exists.!"
+  },
+  {
+    "Key": "REQUIRED_NOTES",
+    "ValueAr": "الرجاء ادخال الملاحظات قبل الاعادة",
+    "ValueEn": "Notes are required"
+  },
+  {
+    "Key": "ERROR_SERVICE_NOT_VALID_FOR_MODIFICATION",
+    "ValueAr": "يوجد طلب فعال للخدمة / لا يمكن بدء طلب جديد",
+    "ValueEn": "There is an active request for this service"
+  },
+  {
+    "Key": "ERROR_SERVICE_NOT_VALID_FOR_MODIFICATION_NOT_LAST_VERSION",
+    "ValueAr": "الرجاء اختيار خدمة فعالة للبدء بطلب التعديل",
+    "ValueEn": "Please Select An Active Service To Start the Modification Request"
+  },
+  {
+    "Key": "ERROR_ADD_VISIT_FOR_NEW_SITE_FIRST_VISIT_NOT_SCHEDLUED_BEFORE",
+    "ValueAr": "لم يتم جدولة زيارة أولى للمركز المطلوب من قبل",
+    "ValueEn": "First Visit for requested site is not schelued before"
+  },
+  {
+    "Key": "ERROR_ADD_VISIT_FOR_NEW_SITE_SAME_INSPECTION_TYPE_SCHEDLUED_BEFORE",
+    "ValueAr": "يوجد زيارة (<b> {0} </b>) مدرجة مسبقاً للمركز (<b> {1} </b>)",
+    "ValueEn": "There is visit <b> {0} </b> existi for <b> {1} </b> before"
+  },
+  {
+    "Key": "ERROR_ADD_VISIT_FOR_NEW_SITE_INSPECTION_TYPE_NOT_IN_CORRECT_ORDER",
+    "ValueAr": "آخر زيارة للمركز (<b> {0} </b>) هي (<b> {1} </b>). لا يمكن جدولة الزيارة (<b> {2} </b>).",
+    "ValueEn": "Last visit for center (<b> {0} </b>) is (<b> {1} </b>). scheduling (<b> {2} </b>) is not valid in this stage"
+  },
+
+  {
+    "Key": "ERROR_INSPECTION_VISTI_SCHEDULED_DATE_IN_PAST",
+    "ValueAr": "لا يمكن جدولة الزيارة في تاريخ مضى.",
+    "ValueEn": "Visit dates cannot be in the past. Please select today's date or a future date."
+  },
+  {
+    "Key": "ERROR_INSPECTION_VISTI_SCHEDULED_DATE_IN_WEEKEND",
+    "ValueAr": "لا يمكن جدولة المواعيد في عطلات نهاية الأسبوع. يرجى اختيار تاريخ آخر",
+    "ValueEn": "Appointments cannot be scheduled on weekends. Please select a different date."
+  },
+  {
+    "Key": "ERROR_INSPECTION_VISTI_SCHEDULED_START_TIME_NOT_VALID_WITH_END_TIME",
+    "ValueAr": "مدة الزيارة غير صالحة: لا يمكن أن يكون وقت البداية في نفس وقت النهاية أو بعدها",
+    "ValueEn": "Invalid visit duration: Start time cannot be at or after the end time."
+  },
+  {
+    "Key": "ERROR_INSPECTION_VISTI_SCHEDULED_TIME_NOT_WITHIN_OFFICIAL_HOURS",
+    "ValueAr": "وقت الزيارة المحدد يقع خارج ساعات العمل الرسمية (من {0} إلى {1}). يرجى اختيار وقت آخر.",
+    "ValueEn": "The selected visit time falls outside our official operating hours (from {0} to {1}). Please choose a different time"
+  },
+  {
+    "Key": "ERROR_INSPECTION_VISTI_SCHEDULED_TIME_HAS_CONFLICT_WITH_INSPECTOR_OR_OFFICE",
+    "ValueAr": "وقت الزيارة المحدد يتعارض مع موعد {0} المدرج سابقاً من {1} إلى {2} من نفس اليوم مع الأخذ بعين الاعتبار {3} دقيقة كفترة زمنية فاصلة قبل وبعد الزيارة",
+    "ValueEn": "The selected visit time conflicts with a previously scheduled {0} from {1} to {2} on the same day, considering a {3}-minutes buffer period before and after the visit."
+  },
+  {
+    "Key": "ERROR_INSPECTION_VISTI_FINALIZE_REQUEST_NOT_ALL_CRITERIAS_ASSESSED",
+    "ValueAr": "لا يمكن إنهاء الزيارة قبل تقييم جميع المحددات, المحددات التي لم يتم تقييمها هي: {0}",
+    "ValueEn": "Cannot end the visit before evaluating all criteria. The criteria that have not been evaluated are: {0}"
+  },
+  {
+    "Key": "ERROR_INSPECTION_VISTI_FINALIZE_REQUEST_NOTE_REQUIRED",
+    "ValueAr": "حقل ملاحظات الزيارة إلزامي، الرجاء إدخال المعلومات المطلوبة.",
+    "ValueEn": "The visit notes field is mandatory. Please fill it in."
+  },
+  {
+    "Key": "ERROR_APPOINTMENT_CONFLICT_TIMING_WITH_EXISTING_ONE",
+    "ValueAr": "يوجد موعد محجوز بنفس اليوم والتاريخ للخدمة المطلوبة .. يرجى اختيار توقيت آخر",
+    "ValueEn": "There is Conflict with existing appointment. please choose another date time"
+  },
+
+  {
+    "Key": "ERROR_CANCELD_WORKFLOW_STEP_NOTE_REQUIRED",
+    "ValueAr": "حقل الملاحظات إلزامي، الرجاء إدخال سبب الإلغاء.",
+    "ValueEn": "The notes field is mandatory. Please Cancel "
+  },
+  {
+    "Key": "ERROR_CANCELD_WORKFLOW_STEP_NOTE_REQUIRED",
+    "ValueAr": "حقل الملاحظات إلزامي، الرجاء إدخال سبب الإلغاء.",
+    "ValueEn": "The notes field is mandatory. Please Cancel "
+  },
+  {
+    "Key": "NOTES_NOT_CHECKED",
+    "ValueAr": "الرجاء التأكد من اختيار قراءة كل الملاحظات السابقة",
+    "ValueEn": "Please make sure to check all previous notes. "
+  },
+  {
+    "Key": "NO_PREVIOUS_VISIT_TO_FOLLOWUP",
+    "ValueAr": "يجب إتمام تفتيش سابق من نفس النوع في المركز الذي اخترته قبل أن تتمكن من جدولة زيارة متابعة.",
+    "ValueEn": "A previous check-up of the same type must be completed at this center before you can schedule a follow-up visit."
+  },
+  {
+    "Key": "PREVIOUS_VISIT_TO_FOLLOWUP_IS_100",
+    "ValueAr": "لا يمكن جدولة زيارة متابعة لأن نتيجة الزيارة السابقة هي 100. يُسمح بجدولة المتابعة فقط للزيارات ذات نتيجة أقل من 100.",
+    "ValueEn": "A follow-up visit cannot be scheduled because the previous visit has a final result of 100. Follow-ups are only allowed for visits with a result less than 100."
+  }
+]

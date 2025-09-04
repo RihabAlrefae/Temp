@@ -1,0 +1,37 @@
+﻿<div class="d-flex justify-content-center">
+    <div class="dropdown">
+        <button class="btn p-0"
+                type="button"
+                id="cardOpt3"
+                data-bs-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false">
+            <i class="bx bx-dots-vertical-rounded"></i>
+        </button>
+        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt3">
+            <div class="row p-2">
+                <div class="col-2">
+                    <i class="bx bx-sm bx-alarm-snooze text-primary"></i>
+                </div>
+                <div class="col-10">
+                    <select id="smallSelect" class="form-select form-select-sm">
+
+                        <option value="1">أكبر من</option>
+                        <option value="2">أقل من</option>
+
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6 text-center">
+                    <input class="form-control-sm w-75" />
+                </div>
+                <div class="col-6 text-center">
+                    <button class="btn btn-sm btn-primary" onclick="return false;">نبهني</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <i class="bx bx-md bx-error-circle text-danger"></i>
+    <span class="text-gray fs-5 fw-bold" data-holder="true" data-attribute="TotalCount" data-format="">@DisplayedData</span>
+</div>

@@ -1,0 +1,253 @@
+﻿<span class="hidden-count" style="display: none" value="@TotalCount">@TotalCount</span>
+
+<div class="row">
+    <div class="col-9">
+        <div class="d-flex">
+            <div class="mt-2 w-75">
+                <input id="divPendingReviewAppointmentRequestsList_txtSearch" class="form-control search-input w-100"
+                       type="text" placeholder="[@Resources:CommonLabels,SEARCH_TEXT]"
+                       autocomplete="off"
+                       data-value="@SearchText"
+                       value="@SearchText"
+                       onchange="searchPendingReviewRequests()" />
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div data-found="true">
+
+    <div class="table-responsive text-nowrap mt-4" view-type="table">
+        <table class="table table-hover dld-project-table" data-table-source="List" data-allow-paging="true"
+               data-page-index="0">
+            <thead>
+                <tr>
+                    <th>[@Resources:CommonLabels,REQUEST_ID]</th>
+                    <th></th>
+                    <th>[@Resources:AppointmentResources,REQUESTED_SERVICE]</th>
+                    <th>[@Resources:AppointmentResources,CUSTOMER_NAME]</th>
+                    <th>[@Resources:AppointmentResources,VISIT_CATEGORY]</th>
+                    <th>[@Resources:AppointmentResources,REQUESTED_DATE]</th>
+                    <th>[@Resources:AppointmentResources,REQUESTED_TIME]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody data-template="true">
+                <tr>
+                    <td><span data-value="@WorkflowInstanceID" class="truncate-text">@WorkflowInstanceID</span></td>
+                    <td class="dld-expand-cell">
+                        <i class="bxr bx-chevron-right dld-expand-icon fs-4" data-bs-toggle="collapse"
+                           data-bs-target="#details_@WorkflowInstanceID"></i>
+                    </td>
+                    <td>
+                        <span class="d-block mb-1 truncate-text" data-value="@ArabicRequestedServiceName">@ArabicRequestedServiceName</span>
+                        <span class="truncate-text" data-value="@EnglishRequestedService">@EnglishRequestedService</span>
+                    </td>
+                    <td>
+                        <span class="d-block mb-1 truncate-text" data-value="@CustomerName">@CustomerName</span>
+                    </td>
+                    <td>
+                        <span class="d-block mb-1 truncate-text" data-value="@ArabicVisitCategory">@ArabicVisitCategory</span>
+                    </td>
+                    <td>
+                        <span data-value="@RequestedDate" class="truncate-text">@RequestedDate</span>
+                    </td>
+                    <td>
+                        <span data-value="@RequestedTime" class="truncate-text">@RequestedTime</span>
+                    </td>
+                    <td class="text-center">
+                        <a data-bs-toggle="tooltip" data-bs-placement="bottom" title="[@Resources:CommonLabels,DETAIL]"
+                           class="dld-btn dld-btn-outline-secondary dld-btn-sm" href="MainView.html?o=AppointmentRequestDetails&id=@WorkflowInstanceID" data-action="VIEW" data-action-authorize="AppointmentRequestDetails|VIEW">
+                            <i class='bx bx-file-detail fs-5'></i>
+                        </a>
+                    </td>
+                </tr>
+                <tr class="dld-details-row collapse" id="details_@WorkflowInstanceID">
+                    <td colspan="8" class="p-0">
+                        <div id="details_@WorkflowInstanceID" class="collapse dld-detail-view">
+                            <div class="row g-3 p-3">
+                                <div class="col-lg-6">
+                                    <div class="card dld-card h-100 shadow-sm">
+                                        <div class="card-header bg-gradient-primary text-white">
+                                            <h6 class="card-title mb-0">
+                                                <i class="fas fa-file-alt me-2"></i>
+                                                [@Resources:CommonLabels,REQUEST_DATA]
+                                            </h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row g-3">
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:CommonLabels,REQUEST_ID]</small>
+                                                    <span class="fw-bold">#@WorkflowInstanceID</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:CommonLabels,SEND_DATE]</small>
+                                                    <span class="fw-bold" data-value="@WorkflowStepCreatedDate">@WorkflowStepCreatedDate</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:CommonLabels,SENT_FROM_USER]</small>
+                                                    <span class="fw-bold" data-value="@WorkflowStepCreatorUserNameArabic">@WorkflowStepCreatorUserNameArabic</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:CommonLabels,STEP_NAME]</small>
+                                                    <span class="fw-bold text-light-blue-700" data-value="@WorkflowStepNameArabic">
+                                                        <i class="fas fa-clock me-1"></i>@WorkflowStepNameArabic
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <div class="card dld-card h-100 shadow-sm ">
+                                        <div class="card-header bg-success text-white bg-gradient-primary">
+                                            <h6 class="card-title mb-0">
+                                                <i class="fas fa-map-marker-alt me-2"></i>
+                                                [@Resources:AppointmentResources,APPOINTMENT_DATA]
+                                            </h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row g-3">
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:AppointmentResources,CUSTOMER_TYPE]</small>
+                                                    <span class="fw-bold" data-value="@ArabicCustomerType">@ArabicCustomerType</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:AppointmentResources,CUSTOMER_NAME]</small>
+                                                    <span class="fw-bold">@CustomerName</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:AppointmentResources,REQUESTED_DATE]</small>
+                                                    <span class="fw-bold" data-value="@RequestedDate">@RequestedDate</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:AppointmentResources,REQUESTED_TIME]</small>
+                                                    <span class="fw-bold" data-value="@RequestedTime">@RequestedTime</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:AppointmentResources,VISIT_CATEGORY]</small>
+                                                    <span class="fw-bold" data-value="@ArabicVisitCategory">@ArabicVisitCategory</span>
+                                                </div>
+
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:AppointmentResources,VISIT_REASON]</small>
+                                                    <span class="fw-bold" data-value="@VisitReason">@VisitReason</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+            <tfoot></tfoot>
+        </table>
+    </div>
+
+    <div class="mt-4" view-type="card">
+        <div data-table-source="List" data-allow-paging="true" data-page-index="0">
+            <div class="row g-3" data-template="true">
+                <div class="col-md-6 col-lg-6">
+                    <div class="card h-100 dld-project-card" data-project-id="@WorkflowInstanceID">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="card-title" style="color: var(--primary-color) !important;" data-value="@WorkflowDefinitionNameArabic">@WorkflowDefinitionNameArabic</h5>
+                            <span class="badge badge-warning" data-value="@WorkflowStepStatusNameArabic"><i class="bi bi-circle-fill"></i>@WorkflowStepStatusNameArabic</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-2">
+                                <div class="col-lg-12">
+                                    <div class="h-100">
+                                        <h5 class="card-title" style="color: var(--secondary-color);"> [@Resources:CommonLabels,REQUEST_DATA]</h5>
+                                        <div class="">
+                                            <div class="row g-3">
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:CommonLabels,REQUEST_ID]</small>
+                                                    <i class="bx bx-hashtag"></i>
+                                                    <span class="fw-bold">@WorkflowInstanceID</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:CommonLabels,SEND_DATE]</small>
+                                                    <span class="fw-bold" data-value="@WorkflowStepCreatedDate">@WorkflowStepCreatedDate</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:CommonLabels,SENT_FROM_USER]</small>
+                                                    <span class="fw-bold" data-value="@WorkflowStepCreatorUserNameArabic">@WorkflowStepCreatorUserNameArabic</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr />
+                                <div class="col-lg-12">
+                                    <div class="h-100">
+                                        <h5 class="card-title" style="color: var(--secondary-color);"> [@Resources:AppointmentResources,APPOINTMENT_DATA]</h5>
+
+                                        <div class="">
+                                            <div class="row g-3">
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:AppointmentResources,CUSTOMER_TYPE]</small>
+                                                    <span class="fw-bold" data-value="@ArabicCustomerType">@ArabicCustomerType</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:AppointmentResources,CUSTOMER_NAME]</small>
+                                                    <span class="fw-bold" data-value="@CustomerName">@CustomerName</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:AppointmentResources,REQUESTED_DATE]</small>
+                                                    <span class="fw-bold" data-value="@RequestedDate">@RequestedDate</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:AppointmentResources,REQUESTED_TIME]</small>
+                                                    <span class="fw-bold" data-value="@RequestedTime">@RequestedTime</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:AppointmentResources,VISIT_CATEGORY]</small>
+                                                    <span class="fw-bold" data-value="@ArabicVisitCategory">@ArabicVisitCategory</span>
+                                                </div>
+
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:AppointmentResources,VISIT_REASON]</small>
+                                                    <span class="fw-bold" data-value="@VisitReason">@VisitReason</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between align-items-center">
+                            <a class="dld-btn dld-btn-sm dld-btn-outline-secondary dld-details-btn" href="MainView.html?o=AppointmentRequestDetails&id=@WorkflowInstanceID">
+                                <i class="bx bx-file-detail fs-5"></i> [@Resources:CommonLabels,DETAIL]
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div data-found="false" class="mt-5">
+    <div class="row">
+        <div class="col-md-12 text-center">
+            <i class="bx bx-folder-open text-secondary" style="font-size: 75px"></i>
+            <h6 class="text-secondary">[@Resources:CommonLabels,NO_RECORDS]</h6>
+        </div>
+    </div>
+</div>
+
+<div class="d-none">
+    <button class="btn btn-primary"
+            id="btnPendingReviewAppointmentRequestsFilter"
+            onclick="event.preventDefault(); authorizeAction(this);"
+            data-action="PENDING_REVIEW_APPOINTMENT_REQUESTS_LIST" data-action-authorize="AppointmentRequestsList|VIEW" type="button">
+
+        <i class="fal fa-save"></i>
+        Filter
+    </button>
+</div>

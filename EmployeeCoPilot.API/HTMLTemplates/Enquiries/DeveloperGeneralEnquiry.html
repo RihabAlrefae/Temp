@@ -1,0 +1,287 @@
+﻿<div class="row">
+    <div class="col-12">
+        <div class="card border border-info">
+            <div class="card-body text-gray">
+                <div class="row mb-2">
+                    <div class="col-lg-3 border p-1 bg-primary p-1">
+                        <span class="fs-6 fw-bold text-white" data-holder="true" data-attribute="DEVELOPER_NAME_AR">@FieldName</span>
+                    </div>
+                    <div class="col-lg-9 border p-1">
+                        <span class="fs-6 m-1 mt-0 mb-0" data-holder="true" data-attribute="DEVELOPER_NAME_AR">@DisplayedData</span>
+                    </div>
+
+                    <div class="col-lg-3 border p-1 bg-primary">
+                        <span class="fs-6 fw-bold text-white" data-holder="true" data-attribute="DEVELOPER_NUMBER">@FieldName</span>
+                    </div>
+                    <div class="col-lg-9 border p-1">
+                        <span class="fs-6 m-1 mt-0 mb-0" data-holder="true" data-attribute="DEVELOPER_NUMBER" data-format="Text">@DisplayedData</span>
+                    </div>
+
+                </div>
+
+
+                <div class="row mb-2 text-center">
+                    <div class="col-12">
+                        <div class="alert alert-primary">
+                            <span class="text-gray fs-3 fw-bold">تحليل آداء الإنجاز و المبايعات</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div data-card="DeveloperProjectsPerYear_@RecordIndex" data-card-filters="[{'NUM_OF_YEARS': '5'},{'DEV_NUM': '@DEVELOPER_NUMBER'}]" data-holder="true">
+                            Loading...
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div data-card="Top10AreasSalesValueLastMonth_@RecordIndex" data-card-filters="[{'DURATION': '180'},{'GROUP_BY_FILTER': 'AR.NAME_AR'},{'DEV_NUM': '@DEVELOPER_NUMBER'}]" data-holder="true">
+                            Loading...
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div data-card="Top10ProjectsSalesValueLastMonth_@RecordIndex" data-card-filters="[{'DURATION': '180'},{'GROUP_BY_FILTER': 'PROJ.NAME_AR'},{'DEV_NUM': '@DEVELOPER_NUMBER'}]" data-holder="true">
+                            Loading...
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-2 text-center">
+                    <div class="col-12">
+                        <div class="alert alert-primary">
+                            <span class="text-gray fs-3 fw-bold">تحليل سوق المطور (آخر 3 سنوات)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-1">
+                    <div class="col-lg-12">
+                        <div class="card border border-info m-2">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-lg-4" style="border-left: 2px dotted gray; ">
+                                        <div class="d-flex mt-2">
+                                            <img src="/Assets/img/icons/cards_icons/map_icon.png" height="32" width="32" />
+                                            <h5 class=" m-1 mt-2">
+                                                القدرة التسويقية لكل منطقة
+                                            </h5>
+                                        </div>
+                                        <hr />
+
+                                        <div class="nav-align-top mt-4">
+                                            <ul class="nav nav-tabs nav-fill" role="tablist">
+                                                <li class="nav-item" role="presentation">
+                                                    <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#navs-area_per" aria-controls="navs-justified-profile" aria-selected="true" tabindex="-1">
+                                                        <span class="d-none d-sm-inline-flex align-items-center">النسبة</span>
+                                                        
+                                                    </button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#navs-area_count" aria-controls="navs-justified-profile" aria-selected="false" tabindex="-1">
+                                                        <span class="d-none d-sm-inline-flex align-items-center">العدد</span>
+                                                        
+                                                    </button>
+                                                </li>
+                                                
+                                            </ul>
+                                            <div class="tab-content border border-info">
+                                                <div class="tab-pane fade show active" id="navs-area_per" role="tabpanel">
+                                                    <div data-card="DeveloperInventory_@RecordIndex" data-card-filters="[{'DEV_PROJ_NUM': 'DEV.developer_number = @DEVELOPER_NUMBER'},{'PER_COUNT_SWITCH': '1'},{'GROUP_BY_FILTER': 'AR.NAME_AR'}]" data-holder="true">
+                                                        Loading...
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="navs-area_count" role="tabpanel">
+                                                    <div data-card="DeveloperInventory_@RecordIndex" data-card-filters="[{'DEV_PROJ_NUM': 'DEV.developer_number = @DEVELOPER_NUMBER'},{'PER_COUNT_SWITCH': '0'},{'GROUP_BY_FILTER': 'AR.NAME_AR'}]" data-holder="true">
+                                                        Loading...
+                                                    </div>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4" style="border-left: 2px dotted gray;">
+                                        <div class="d-flex mt-2">
+                                            <img src="/Assets/img/icons/cards_icons/house_619153.png" height="32" width="32" />
+                                            <h5 class=" m-1 mt-2">
+                                                القدرة التسويقية لكل نوع عقار
+                                            </h5>
+                                        </div>
+                                        <hr />
+
+                                        <div class="nav-align-top mt-4">
+                                            <ul class="nav nav-tabs nav-fill" role="tablist">
+                                                <li class="nav-item" role="presentation">
+                                                    <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#navs-type_per" aria-controls="navs-justified-profile" aria-selected="true" tabindex="-1">
+                                                        <span class="d-none d-sm-inline-flex align-items-center">النسبة</span>
+
+                                                    </button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#navs-type_count" aria-controls="navs-justified-profile" aria-selected="false" tabindex="-1">
+                                                        <span class="d-none d-sm-inline-flex align-items-center">العدد</span>
+
+                                                    </button>
+                                                </li>
+                                            </ul>
+                                            <div class="tab-content border border-info">
+                                                <div class="tab-pane fade show active" id="navs-type_per" role="tabpanel">
+                                                    <div data-card="DeveloperInventory_@RecordIndex" data-card-filters="[{'DEV_PROJ_NUM': 'DEV.developer_number = @DEVELOPER_NUMBER'},{'PER_COUNT_SWITCH': '1'},{'GROUP_BY_FILTER': 'proj_class.NAME_AR'}]" data-holder="true">
+                                                        Loading...
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="navs-type_count" role="tabpanel">
+                                                    <div data-card="DeveloperInventory_@RecordIndex" data-card-filters="[{'DEV_PROJ_NUM': 'DEV.developer_number = @DEVELOPER_NUMBER'},{'PER_COUNT_SWITCH': '0'},{'GROUP_BY_FILTER': 'proj_class.NAME_AR'}]" data-holder="true">
+                                                        Loading...
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                        
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="d-flex mt-2">
+                                            <img src="/Assets/img/icons/cards_icons/room_13061586.png" height="32" width="32" />
+                                            <h5 class=" m-1 mt-2">
+                                                القدرة التسويقية لكل نوع إستخدام
+                                            </h5>
+                                        </div>
+                                        <hr />
+
+                                        <div class="nav-align-top mt-4">
+                                            <ul class="nav nav-tabs nav-fill" role="tablist">
+                                                <li class="nav-item" role="presentation">
+                                                    <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#navs-subtype_per" aria-controls="navs-justified-profile" aria-selected="true" tabindex="-1">
+                                                        <span class="d-none d-sm-inline-flex align-items-center">النسبة</span>
+
+                                                    </button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#navs-subtype_count" aria-controls="navs-justified-profile" aria-selected="false" tabindex="-1">
+                                                        <span class="d-none d-sm-inline-flex align-items-center">العدد</span>
+
+                                                    </button>
+                                                </li>
+                                            </ul>
+                                            <div class="tab-content border border-info">
+                                                <div class="tab-pane fade show active" id="navs-subtype_per" role="tabpanel">
+                                                    <div data-card="DeveloperInventory_@RecordIndex" data-card-filters="[{'DEV_PROJ_NUM': 'DEV.developer_number = @DEVELOPER_NUMBER'},{'PER_COUNT_SWITCH': '1'},{'GROUP_BY_FILTER': 'PT.NAME_AR || CHR(32)  || PST.NAME_AR'}]" data-holder="true">
+                                                        Loading...
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="navs-subtype_count" role="tabpanel">
+                                                    <div data-card="DeveloperInventory_@RecordIndex" data-card-filters="[{'DEV_PROJ_NUM': 'DEV.developer_number = @DEVELOPER_NUMBER'},{'PER_COUNT_SWITCH': '0'},{'GROUP_BY_FILTER': 'PT.NAME_AR || CHR(32) ||PST.NAME_AR'}]" data-holder="true">
+                                                        Loading...
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        <div data-card="DeveloperInvestorsByNationality_@RecordIndex" data-card-filters="[{'DEV_PROJ_NUM': 'DEV.developer_number = @DEVELOPER_NUMBER'}]" data-holder="true">
+                            Loading...
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-2 text-center">
+                    <div class="col-12">
+                        <div class="alert alert-primary">
+                            <span class="text-gray fs-3 fw-bold">تحليل الوضع المالي</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-12">
+                        <div data-card="ProjectEscrowFinancialStatus_@RecordIndex" data-card-filters="[{'DEV_PROJ_NUM': 'dev.developer_number = @DEVELOPER_NUMBER'}]" data-holder="true">
+                            Loading...
+                        </div>
+
+                    </div>
+                    <div class="col-lg-12 col-12">
+                        <div data-card="DeveloperCollectionViolation_@RecordIndex" data-card-filter-hide="['DEV_NUM']" data-card-filters="[{'GROUP_BY_FILTER': 'PROJ.NAME_AR'},{'DEV_NUM': '@DEVELOPER_NUMBER'}]" data-holder="true" data-card-groupby="PROJECT_NAME">
+                            Loading...
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<!--
+</div>
+    <div class="row mt-2">
+    <div class="col-lg-3 col-md-12 col-12">
+        <div class="card border border-info">
+            <div class="card-body text-center">
+                <div>
+                    <span class="fs-6 fw-bold" data-holder="true" data-attribute="COMPLETED_PROJECTS">@FieldName</span>
+                </div>
+                <div>
+                    <span class="fs-3 m-1 mt-0 mb-0" data-holder="true" data-attribute="COMPLETED_PROJECTS">@DisplayedData</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-12 col-12">
+        <div class="card border border-info">
+            <div class="card-body text-center">
+                <div>
+                    <span class="fs-6 fw-bold" data-holder="true" data-attribute="CANCELLED_PROJECTS">@FieldName</span>
+                </div>
+                <div>
+                    <span class="fs-3 m-1 mt-0 mb-0" data-holder="true" data-attribute="CANCELLED_PROJECTS">@DisplayedData</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-12 col-12">
+        <div class="card border border-info">
+            <div class="card-body text-center">
+                <div>
+                    <span class="fs-6 fw-bold" data-holder="true" data-attribute="NEW_PROJECTS">@FieldName</span>
+                </div>
+                <div>
+                    <span class="fs-3 m-1 mt-0 mb-0" data-holder="true" data-attribute="NEW_PROJECTS">@DisplayedData</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-12 col-12">
+        <div class="card border border-info">
+            <div class="card-body text-center">
+                <div>
+                    <span class="fs-6 fw-bold" data-holder="true" data-attribute="FINES">@FieldName</span>
+                </div>
+                <div>
+                    <span class="fs-3 m-1 mt-0 mb-0" data-holder="true" data-attribute="FINES">@DisplayedData</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between">
+            <span class="fs-6 fw-bold mb-2" data-holder="true" data-attribute="COMPLIANCE_PERCENTGAE">@FieldName</span>
+            <span class="fs-4 m-1 mt-0 mb-0 fw-bold text-danger" data-holder="true" data-attribute="COMPLIANCE_PERCENTGAE">@DisplayedData %</span>
+        </div>
+        <div class="progress mb-0">
+
+            <div class="progress-bar bg-primary shadow-none" role="progressbar" data-holder="true" data-attribute="COMPLIANCE_PERCENTGAE" style="width: @DisplayedData%" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+    </div>
+</div>-->

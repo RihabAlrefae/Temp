@@ -1,0 +1,30 @@
+{
+  "OrderCode": "DeveloperProjectList360",
+  "OrderExpression": "مشاريع (إعمار)",
+  "HelpingExpression": [ "مشاريع (إعمار)", "مشاريع مطور رقم 966" ],
+  "NextOrderHelpingExpression": [
+    "مشاريع (داماك)"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DEV_NAME",
+      "IsRequired": false,
+      "Format": "(?<=\\().+?(?=\\))",
+      "Type": 0,
+      "LookupCode": null,
+      "GeneratedOrderParameter": null
+    },
+    {
+      "Code": "DEV_NUMBER",
+      "IsRequired": false,
+      "Format": "\\b[1-9]\\d{0,4}\\b",
+      "Type": 0,
+      "LookupCode": null,
+      "GeneratedOrderParameter": null
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "SEND_EMAIL"
+  ]
+}

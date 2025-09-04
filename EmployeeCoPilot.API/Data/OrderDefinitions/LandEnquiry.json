@@ -1,0 +1,30 @@
+{
+  "OrderCode": "LandEnquiry",
+  "OrderExpression": "استعلم عن أرض رقم 123 في منطقة مرسى دبي",
+  "HelpingExpression": [ "استعلم عن أرض رقم 123 في منطقة مرسى دبي" ],
+  "NextOrderHelpingExpression": [
+    "استعلم عن الأرض؟"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "LAND_NUMBER",
+      "IsRequired": false,
+      "Format": "\\b[1-9]\\d{0,4}\\b",
+      "Type": 0,
+      "LookupCode": null,
+      "GeneratedOrderParameter": null
+    },
+    {
+      "Code": "AREA_NAME",
+      "IsRequired": false,
+      "Format": null,
+      "Type": 1,
+      "LookupCode": "AREAS",
+      "GeneratedOrderParameter": null
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "SEND_EMAIL"
+  ]
+}

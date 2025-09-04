@@ -1,0 +1,23 @@
+{
+  "Code": "RTSubmissionSLAKPI",
+  "BasicQueryStatement": "WITH R AS (SELECT PART.NAME_AR,part.participant_id,case when ((TS.COMPLETED_ON - TS.START_DATE) * 60 * 24) >30 then 1 else 0 end SLA_VIOLATION FROM DLDTABU.PROCEDURE_INSTANCES PI INNER JOIN DLDTABU.WM_WORKFLOW_INSTANCE_TASKS TS ON TS.WM_WORKFLOW_INSTANCE_ID = PI.WORKFLOW_INSTANCE_ID INNER JOIN SSO.USER_ACCOUNTS U ON U.USER_ACCOUNT_ID = TS.OWNER_USER_ACCOUNT_ID INNER JOIN DLDTABU.PARTICIPANTS PART ON PART.PARTICIPANT_ID = U.PARTICIPANT_ID WHERE PI.APPLICATION_ID IN (2) AND NVL(PI.IS_EMRTG_PROCEDURE,0)=0 AND PI.ROW_STATUS_CODE NOT IN ('CANCELLED') AND TS.WM_WF_STATE_ID = 603 AND TS.STATUS='Completed' AND PROCEDURE_ID NOT IN(63) [WHERE_CLAUSE] ),SLA_VIOLATION as (SELECT R.NAME_AR,r.participant_id,COUNT(*) violation_count from r WHERE R.SLA_VIOLATION = 1GROUP BY R.NAME_AR,r.participant_id),SLA_TOTAL as (SELECT R.NAME_AR,r.participant_id,COUNT(*) total_count from r GROUP BY R.NAME_AR,r.participant_id)select r.name_ar,r.participant_id, round((1-nvl(sla_violation.violation_count,0) / sla_total.total_count)*100,2) as sla_pmi,DURATION_FILTER AS DURATION,sla_total.total_count from r left outer join sla_violation on sla_violation.name_ar = r.name_ar inner join sla_total on sla_total.name_ar = r.name_ar group by r.name_ar,r.participant_id,sla_violation.violation_count ,sla_total.total_count order by round((1-nvl(sla_violation.violation_count,0) / sla_total.total_count)*100,2)",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(pi.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "PlaceHolder": "DURATION_FILTER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "OrderCode": "ProjectsGrowthPerMonth",
+  "OrderExpression": "ما هو معدل نمو المشاريع؟",
+  "HelpingExpression": [ "ما هو معدل نمو المشاريع؟" ],
+  "NextOrderHelpingExpression": [
+    "ما هو معدل نمو المشاريع؟"
+  ],
+  "OrderParameters": [
+  ],
+
+  "NextOrdersCodes": [
+    "Top10DevelopersSalesValueLastMonth",
+    "Top10AreasSalesValueLastMonth",
+    "SEND_EMAIL"
+  ]
+}

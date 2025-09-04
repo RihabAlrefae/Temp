@@ -1,0 +1,133 @@
+﻿<button id="btnRefreshBusniessRequirementObjectives" class="btn btn-sm btn-primary"
+        onclick="event.preventDefault(); authorizeAction(this);"
+        data-action="GET_BUSINESS_REQ_OBJECTIVES" data-action-authorize="BusinessRequirementEdit|EDIT" type="button" style="display:none;">
+</button>
+<div class="card" data-found="true">
+    <div class="card-header">
+        <div class="d-flex">
+            <div class="p-2 mt-2 d-flex" style="border-right: rgb(105, 108, 255) 4px solid;">
+                <span class="fw-bolder">[@Resources:BusinessRequirementsResources,OBJECTIVES]</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive text-nowrap">
+            <table class="table table-striped table-bordered" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                <thead>
+                    <tr>
+                        <th class="w-px-20">#</th>
+                        <th>[@Resources:BusinessRequirementsResources,OBJECTIVE]</th>
+                        <th>[@Resources:BusinessRequirementsResources,DESCRIPTION]</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody data-template="true">
+                    <tr id="businessRequirementObjectives_component_content_@BusinessRequirementObjectiveID">
+                        <td><span data-value="@Record">@Record</span></td>
+                        <td>
+                            <select class="form-control" data-required="true" id="drpBusinessRequirementObjective_@BusinessRequirementObjectiveID" data-lookup="BUSINESS_REQ_OBJECTIVES"
+                                    data-select-option="true" oninput="showControl('btnSaveBusinessRequirementObjective@BusinessRequirementObjectiveID');"
+                                    data-input="ObjectiveID" value="@ObjectiveID" aria-label="Default select example">
+                            </select>
+                        </td>
+                        <td>
+                            <!--<span data-value="@FieldValue" class="truncate-text">@FieldValue</span>-->
+                            <input type="text" class="form-control" id="txtBusinessRequirementObjectiveDescription_@BusinessRequirementObjectiveID" value="@Description" data-input="Description"
+                                    onchange="showControl('btnSaveBusinessRequirementObjective@BusinessRequirementObjectiveID');">
+                        </td>
+                        <td class="d-flex justify-content-end pb-6">
+                            <button id="btnSaveBusinessRequirementObjective@BusinessRequirementObjectiveID" class="btn btn-sm btn-primary text-end m-1 mt-0 mb-0"
+                                    onclick="event.preventDefault(); authorizeAction(this);"
+                                    data-action="SAVE_BUSINESS_REQUIREMENT_OBJECTIVE" data-action-authorize="BusinessRequirementEdit|EDIT" type="button" data-value="@BusinessRequirementObjectiveID"
+                                    data-component-content="businessRequirementObjectives_component_content_@BusinessRequirementObjectiveID" data-component-uniqueid="divBusinessRequirementObjectives" style="display:none;">
+                                <i class="bx bx-save"></i>
+                            </button>
+                            <button id="btnDeleteBusinessRequirementObjective@BusinessRequirementObjectiveID" class="btn btn-sm btn-danger"
+                                    onclick="event.preventDefault(); authorizeAction(this);"
+                                    data-action="DELETE_BUSINESS_REQUIREMENT_OBJECTIVE" data-action-authorize="BusinessRequirementEdit|EDIT" type="button" data-value="@BusinessRequirementObjectiveID"
+                                    data-component-content="businessRequirementObjectives_component_content_@BusinessRequirementObjectiveID" data-component-uniqueid="divBusinessRequirementObjectives">
+                                <i class="bx bx-trash"></i>
+
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr class="border border-info" id="businessRequirementObjectives_component_newcontent" style="border: 2px rgb(105, 108, 255) solid !important;">
+                        <td></td>
+                        <td>
+                            <!--<span data-value="@FieldValue" class="truncate-text">@FieldValue</span>-->
+                            <select class="form-control" data-required="true" id="drpNewBusinessRequirementObjective" data-lookup="BUSINESS_REQ_OBJECTIVES"
+                                    data-select-option="true"
+                                    data-input="ObjectiveID" value="@ObjectiveID" aria-label="Default select example">
+                            </select>
+                        </td>
+                        <td>
+                            <!--<span data-value="@FieldValue" class="truncate-text">@FieldValue</span>-->
+                            <input type="text" class="form-control" id="txtNewBusinessRequirementObjectiveDescription" value="@Description" data-input="Description">
+                        </td>
+                        <td class="d-flex justify-content-end pb-6">
+                            <button id="btnNewBusinessRequirementObjective" class="btn btn-sm btn-primary"
+                                    onclick="event.preventDefault(); authorizeAction(this);"
+                                    data-action="NEW_BUSINESS_REQUIREMENT_OBJECTIVE" data-action-authorize="BusinessRequirementEdit|EDIT" type="button" data-value="0"
+                                    data-component-content="businessRequirementObjectives_component_newcontent" data-component-uniqueid="divBusinessRequirementObjectives">
+
+                                <i class="bx bx-plus-circle"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card" data-found="false">
+    <div class="card-header">
+        <div class="d-flex">
+            <div class="p-2 mt-2 d-flex" style="border-right: rgb(105, 108, 255) 4px solid;">
+                <span class="fw-bolder">[@Resources:BusinessRequirementsResources,OBJECTIVES]</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-12">
+
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th>[@Resources:BusinessRequirementsResources,OBJECTIVE]</th>
+                            <th>[@Resources:BusinessRequirementsResources,DESCRIPTION]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody data-template="true">
+                        <tr class="border border-info" id="businessRequirementObjectives_component_newcontent" style="border: 2px rgb(105, 108, 255) solid !important;">
+                            <td>
+                                <!--<span data-value="@FieldValue" class="truncate-text">@FieldValue</span>-->
+                                <select class="form-control" data-required="true" id="drpNewBusinessRequirementObjective" data-lookup="BUSINESS_REQ_OBJECTIVES"
+                                        data-select-option="true"
+                                        data-input="ObjectiveID" value="@ObjectiveID" aria-label="Default select example">
+                                </select>
+                            </td>
+                            <td>
+                                <!--<span data-value="@FieldValue" class="truncate-text">@FieldValue</span>-->
+                                <input type="text" class="form-control" id="txtNewBusinessRequirementObjectiveDescription" value="@Description" data-input="Description">
+                            </td>
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnNewBusinessRequirementObjective" class="btn btn-sm btn-primary"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="NEW_BUSINESS_REQUIREMENT_OBJECTIVE" data-action-authorize="BusinessRequirementEdit|EDIT" type="button" data-value="0"
+                                        data-component-content="businessRequirementObjectives_component_newcontent" data-component-uniqueid="divBusinessRequirementObjectives">
+
+                                    <i class="bx bx-plus-circle"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

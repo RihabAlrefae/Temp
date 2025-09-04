@@ -1,0 +1,61 @@
+﻿<div class="card border border-info mb-2 pb-2">
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between mb-3">
+            <div class="d-flex">
+                <img src="/Assets/img/icons/cards_icons/house_619153.png" height="46" width="46" />
+                <h3 class=" m-1 mt-2">التصرفات</h3>
+            </div>
+            <button class="btn p-0 m-0"
+                    type="button"
+                    id="cardOpt3"
+                    data-bs-toggle="dropdown"
+                    aria-haspopup="true"
+                    aria-expanded="false">
+                <i class="bx bx-dots-vertical-rounded"></i>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end m-0" aria-labelledby="cardOpt3">
+                <button class="dropdown-item" href="#" onclick="event.preventDefault(); convertDivToImage('@OrderId');">أرسل التقرير الآن</button>
+                <a class="dropdown-item" href="javascript:void(0);">أرسل التقرير كل ساعة</a>
+                <a class="dropdown-item" href="javascript:void(0);">أرسل تقرير يومي</a>
+                <a class="dropdown-item" href="javascript:void(0);">أرسل التقرير أسبوعي</a>
+            </div>
+        </div>
+
+        <div class="row d-flex" data-repeater="true" data-holder="true">
+            <div class="col-lg-4 col-md-12 col-12">
+                <div class="border border-primary p-2 border-radius-3 mb-1" style="border-radius:10px;">
+                    <div>
+                        <div class="text-center mb-1">
+                            <span class="fs-6 fw-bold mb-1 badge bg-primary text-white"  data-holder="true" data-attribute="NAME_AR" data-format="">@DisplayedData</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <div class="d-flex">
+                                <i class="bx bx-sm bx-dollar-circle text-primary"></i>
+                                <span class="text-gray fs-6 fw-bold" data-holder="true" data-attribute="TotalActualWorth" data-format="">@DisplayedData</span>
+                            </div>
+
+                            <span class="text-gray fs-6 fw-bold" data-holder="true" data-attribute="PERCE" data-format="">@DisplayedData %</span>
+                        </div>
+                    </div>
+                    <div class="progress mb-0">
+                        <div class="progress-bar bg-primary shadow-none" role="progressbar" data-holder="true" data-attribute="PERCE" style="width: @DisplayedData%" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <div class="d-flex">
+                            <i class="bx bx-sm bx-transfer text-dark"></i>
+                            <span class="text-gray fs-6 fw-bold" data-holder="true" data-attribute="TotalCount" data-format="">@DisplayedData</span>
+                        </div>
+                        <div data-card="RTBusinessLineTranscationsIncome_@RecordIndex" data-card-filters="[{'GROUP_ID': '@GROUP_ID'},{'DURATION': '@DURATION'}]" data-holder="true">
+                            <div class="demo-inline-spacing">
+                                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

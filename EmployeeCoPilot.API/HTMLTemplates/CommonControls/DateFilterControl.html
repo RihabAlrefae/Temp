@@ -1,0 +1,10 @@
+﻿<div class="row g-2">
+    <div class="col mb-3">
+        <label for="nameSmall_@FILTER_CODE" class="form-label">[DISPLAY_NAME]</label>
+        <div class="d-flex justify-content-between">
+            <label class="text-gray fs-6" type="date" style="display:none;" id="date-input-value_@FILTER_CODE_@OrderId" date-value="[FILTER_CURRENT_VALUE]" data-filter-field="@FILTER_CODE"></label>
+            <input class="form-control m-1" type="date" id="date-input_from_@FILTER_CODE_@OrderId" orderId="@OrderId" filterCode="@FILTER_CODE" onchange="setDateRange(this);" value="[FILTER_CURRENT_VALUE_FROM]">
+            <input class="form-control m-1" type="date" id="date-input_to_@FILTER_CODE_@OrderId" orderId="@OrderId" filterCode="@FILTER_CODE" onchange="setDateRange(this);" value="[FILTER_CURRENT_VALUE_TO]">
+        </div>
+    </div>
+</div>

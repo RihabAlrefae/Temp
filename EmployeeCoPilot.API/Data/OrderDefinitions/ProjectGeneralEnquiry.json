@@ -1,0 +1,30 @@
+{
+  "OrderCode": "ProjectGeneralEnquiry",
+  "OrderExpression": "استعلم عن مشروع رقم 750",
+  "HelpingExpression": [ "استعلم عن مشروع رقم 760", "استعلم عن مشروع (...)" ],
+  "NextOrderHelpingExpression": [
+    "استعلم عن مشروع رقم 760؟"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "PROJ_NUMBER",
+      "IsRequired": false,
+      "Format": "\\b[1-9]\\d{0,4}\\b",
+      "Type": 0,
+      "LookupCode": null,
+      "GeneratedOrderParameter": null
+    },
+    {
+      "Code": "PROJ_NAME",
+      "IsRequired": false,
+      "Format": "(?<=\\().+?(?=\\))",
+      "Type": 0,
+      "LookupCode": null,
+      "GeneratedOrderParameter": null
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "SEND_EMAIL"
+  ]
+}

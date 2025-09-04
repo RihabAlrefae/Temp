@@ -1,0 +1,23 @@
+{
+  "OrderCode": "Top10DevelopersSalesValueLastMonth",
+  "OrderExpression": "اعلى مطورين مبايعات",
+  "HelpingExpression": [ "اعلى 5 مطورين مبايعات اليوم" ],
+  "NextOrderHelpingExpression": [
+    "اعلى 5 مطورين مبايعات؟"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DURATION",
+      "IsRequired": true,
+      "Format": null,
+      "Type": 1,
+      "DefaultValue": "0",
+      "LookupCode": "DURATIONS"
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "Top10AreasSalesValueLastMonth",
+    "SEND_EMAIL"
+  ]
+}

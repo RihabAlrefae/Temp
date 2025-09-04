@@ -1,0 +1,22 @@
+{
+  "OrderCode": "CustomerServicesPerformance",
+  "OrderExpression": "إجراءات مركز سعادة المتعاملين اليوم",
+  "HelpingExpression": [ "إجراءات مركز سعادة المتعاملين اليوم" ],
+  "NextOrderHelpingExpression": [
+    "إجراءات مركز سعادة المتعاملين اليوم"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DURATION",
+      "IsRequired": true,
+      "Format": null,
+      "Type": 1,
+      "DefaultValue": "0",
+      "LookupCode": "DURATIONS"
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "SEND_EMAIL"
+  ]
+}

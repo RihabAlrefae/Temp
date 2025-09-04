@@ -1,0 +1,24 @@
+{
+  "OrderCode": "Top10AreasSalesValueLastMonth",
+  "OrderExpression": "اعلى مناطق مبايعات",
+  "HelpingExpression": [ "اعلى 5 مناطق مبايعات اليوم" ],
+  "NextOrderHelpingExpression": [
+    "اعلى 5 مناطق مبايعات؟"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DURATION",
+      "IsRequired": true,
+      "Format": null,
+      "Type": 1,
+      "DefaultValue": "0",
+      "LookupCode": "DURATIONS"
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "Top10DevelopersSalesValueLastMonth",
+    "RTBusinessLineTranscationsOverallPerformance",
+    "SEND_EMAIL"
+  ]
+}

@@ -1,0 +1,327 @@
+[
+  {
+    "CardCode": "RegistrationTransactionDashboard",
+    "CardName": "Registration Transaction Dashboard",
+    "CardHTMLTemplatePath": "Workspaces\\RegistrationTransactionDashboard.html",
+    "QueryCode": "RT_OFFICES_PERFORMANCE"
+  },
+  {
+    "CardCode": "RegistrationCount",
+    "CardName": "RegistrationCount",
+    "CardHTMLTemplatePath": "Workspaces\\RegistrationCount.html",
+    "QueryCode": "RT_SUMMARY"
+  },
+  {
+    "CardCode": "RegistrationValue",
+    "CardName": "RegistrationValue",
+    "CardHTMLTemplatePath": "Workspaces\\RegistrationValue.html",
+    "QueryCode": "RT_SUMMARY"
+  },
+  {
+    "CardCode": "RegistrationAverage",
+    "CardName": "RegistrationAverage",
+    "CardHTMLTemplatePath": "Workspaces\\RegistrationAverage.html",
+    "QueryCode": "RT_SUMMARY"
+  },
+  {
+    "CardCode": "RTOfficePerformance",
+    "CardName": "RTOfficePerformance",
+    "CardHTMLTemplatePath": "Workspaces\\RTOfficePerformance.html",
+    "QueryCode": "RTOfficePerformance"
+  },
+  {
+    "CardCode": "RTOfficePerformanceAuditedAndCompletedTrx",
+    "CardName": "RTOfficePerformanceAuditedAndCompletedTrx",
+    "CardHTMLTemplatePath": "Workspaces\\RTOfficePerformanceAuditedAndCompletedTrx.html",
+    "QueryCode": "RTOffice_Performance_AuditedAndCompletedTrx"
+  },
+  {
+    "CardCode": "RTOfficePerformanceAuditedAndRejectedTrx",
+    "CardName": "RTOfficePerformanceAuditedAndRejectedTrx",
+    "CardHTMLTemplatePath": "Workspaces\\RTOfficePerformanceAuditedAndRejectedTrx.html",
+    "QueryCode": "RTOffice_Performance_AuditedAndRejectedTrx"
+  },
+  {
+    "CardCode": "RTOfficePerformanceInqueueTrx",
+    "CardName": "RTOfficePerformanceInqueueTrx",
+    "CardHTMLTemplatePath": "Workspaces\\RTOfficePerformanceInqueueTrx.html",
+    "QueryCode": "RTOffice_Performance_InqueueTrx"
+  },
+  {
+    "CardCode": "RTOfficePerformanceDraftTrx",
+    "CardName": "RTOfficePerformanceDraftTrx",
+    "CardHTMLTemplatePath": "Workspaces\\RTOfficePerformanceDraftTrx.html",
+    "QueryCode": "RTOfficePerformanceDraftTrx"
+  },
+  {
+    "CardCode": "RTBusinessLineTranscationsOverallPerformance",
+    "CardName": "RTBusinessLineTranscationsOverallPerformance",
+    "CardHTMLTemplatePath": "Workspaces\\RTBusinessLineTranscationsOverallPerformance.html",
+    "QueryCode": "RTBusinessLineTranscationsOverallPerformance"
+  },
+  {
+    "CardCode": "RTBusinessLineTranscationsIncome",
+    "CardName": "RTBusinessLineTranscationsIncome",
+    "CardHTMLTemplatePath": "Workspaces\\RTBusinessLineTranscationsIncome.html",
+    "QueryCode": "RTBusinessLineTranscationsIncome"
+  },
+  {
+    "CardCode": "RTBusinessLineHourlyRate",
+    "CardName": "RTBusinessLineHourlyRate",
+    "CardHTMLTemplatePath": "Workspaces\\RTBusinessLineHourlyRate.html",
+    "QueryCode": "RTBusinessLineHourlyRate"
+  },
+  {
+    "CardCode": "RTAuditorsPerformance",
+    "CardName": "RTAuditorsPerformance",
+    "CardHTMLTemplatePath": "Workspaces\\RTAuditorsPerformance.html",
+    "QueryCode": "RTAuditorsPerformance"
+  },
+  {
+    "CardCode": "RTAuditorsPerformanceRejection",
+    "CardName": "RTAuditorsPerformanceRejection",
+    "CardHTMLTemplatePath": "Workspaces\\RTAuditorsPerformanceRejection.html",
+    "QueryCode": "RTAuditorsPerformanceRejection"
+  },
+  {
+    "CardCode": "RTAuditorsPerformanceInQueue",
+    "CardName": "RTAuditorsPerformanceInQueue",
+    "CardHTMLTemplatePath": "Workspaces\\RTAuditorsPerformanceInQueue.html",
+    "QueryCode": "RTAuditorsPerformanceInQueue"
+  },
+  {
+    "CardCode": "DeveloperGeneralEnquiry",
+    "CardName": "DeveloperGeneralEnquiry",
+    "CardHTMLTemplatePath": "Enquiries\\DeveloperGeneralEnquiry.html",
+    "QueryCode": "DeveloperGeneralEnquiry"
+  },
+  {
+    "CardCode": "ProjectsGrowthPerMonth",
+    "CardName": "ProjectsGrowthPerMonth",
+    "CardHTMLTemplatePath": "Enquiries\\ProjectsGrowthPerMonth.html",
+    "QueryCode": "ProjectsGrowthPerMonth"
+  },
+  {
+    "CardCode": "SoldUnSoldPropertiesPerPropertyType",
+    "CardName": "SoldUnSoldPropertiesPerPropertyType",
+    "CardHTMLTemplatePath": "Enquiries\\SoldUnSoldPropertiesPerPropertyType.html",
+    "QueryCode": "SoldUnSoldPropertiesPerPropertyType"
+  },
+  {
+    "CardCode": "Top10AreasSalesValueLastMonth",
+    "CardName": "Top10AreasSalesValueLastMonth",
+    "CardHTMLTemplatePath": "Enquiries\\Top10AreasSalesValueLastMonth.html",
+    "QueryCode": "Top10AreasSalesValueLastMonth"
+  },
+  {
+    "CardCode": "Top10DevelopersSalesValueLastMonth",
+    "CardName": "Top10DevelopersSalesValueLastMonth",
+    "CardHTMLTemplatePath": "Enquiries\\Top10DevelopersSalesValueLastMonth.html",
+    "QueryCode": "Top10DevelopersSalesValueLastMonth"
+  },
+  {
+    "CardCode": "CustomerServicesPerformance",
+    "CardName": "CustomerServicesPerformance",
+    "CardHTMLTemplatePath": "Workspaces\\CustomerServicesPerformance.html",
+    "QueryCode": "CustomerServicesPerformance"
+  },
+  {
+    "CardCode": "LandEnquiry",
+    "CardName": "LandEnquiry",
+    "CardHTMLTemplatePath": "Enquiries\\LandEnquiry.html",
+    "QueryCode": "LandEnquiry"
+  },
+  {
+    "CardCode": "ServicesLinesList",
+    "CardName": "ServicesLinesList",
+    "CardHTMLTemplatePath": "Enquiries\\ServicesLinesList.html",
+    "QueryCode": "ServicesLinesList"
+  },
+  {
+    "CardCode": "ServiceLinePerformance",
+    "CardName": "ServiceLinePerformance",
+    "CardHTMLTemplatePath": "Enquiries\\ServiceLinePerformance.html",
+    "QueryCode": "ServiceLinePerformance"
+  },
+  {
+    "CardCode": "RTSubmissionSLAKPI",
+    "CardName": "RTSubmissionSLAKPI",
+    "CardHTMLTemplatePath": "Enquiries\\RTSubmissionSLAKPI.html",
+    "QueryCode": "RTSubmissionSLAKPI"
+  },
+  {
+    "CardCode": "RTOfficeSubmissionHourlyRate",
+    "CardName": "RTOfficeSubmissionHourlyRate",
+    "CardHTMLTemplatePath": "Enquiries\\RTOfficeSubmissionHourlyRate.html",
+    "QueryCode": "RTOfficeSubmissionHourlyRate"
+  },
+  {
+    "CardCode": "RTOfficeLateSubmission",
+    "CardName": "RTOfficeLateSubmission",
+    "CardHTMLTemplatePath": "Enquiries\\RTOfficeLateSubmission.html",
+    "QueryCode": "RTOfficeLateSubmission"
+  },
+  {
+    "CardCode": "TransactionsRevenueAnalysis",
+    "CardName": "TransactionsRevenueAnalysis",
+    "CardHTMLTemplatePath": "Enquiries\\TransactionsRevenueAnalysis.html",
+    "QueryCode": "TransactionsRevenueAnalysis"
+  },
+  {
+    "CardCode": "TransactionsRevenueAnalysisGroupBy",
+    "CardName": "TransactionsRevenueAnalysisGroupBy",
+    "CardHTMLTemplatePath": "Enquiries\\TransactionsRevenueAnalysisGroupBy.html",
+    "QueryCode": "TransactionsRevenueAnalysisGroupBy"
+  },
+  {
+    "CardCode": "DeveloperCollectionViolation",
+    "CardName": "DeveloperCollectionViolation",
+    "CardHTMLTemplatePath": "Enquiries\\DeveloperCollectionViolation.html",
+    "QueryCode": "DeveloperCollectionViolation"
+  },
+  {
+    "CardCode": "RTAuditorHourlyRate",
+    "CardName": "RTAuditorHourlyRate",
+    "CardHTMLTemplatePath": "Enquiries\\RTAuditorHourlyRate.html",
+    "QueryCode": "RTAuditorHourlyRate"
+  },
+  {
+    "CardCode": "DeveloperProjectsPerYear",
+    "CardName": "DeveloperProjectsPerYear",
+    "CardHTMLTemplatePath": "Enquiries\\DeveloperProjectsPerYear.html",
+    "QueryCode": "DeveloperProjectsPerYear"
+  },
+  {
+    "CardCode": "Top10ProjectsSalesValueLastMonth",
+    "CardName": "Top10ProjectsSalesValueLastMonth",
+    "CardHTMLTemplatePath": "Enquiries\\Top10ProjectsSalesValueLastMonth.html",
+    "QueryCode": "Top10ProjectsSalesValueLastMonth"
+  },
+  {
+    "CardCode": "ProjectEscrowFinancialStatus",
+    "CardName": "ProjectEscrowFinancialStatus",
+    "CardHTMLTemplatePath": "Enquiries\\ProjectEscrowFinancialStatus.html",
+    "QueryCode": "ProjectEscrowFinancialStatus"
+  },
+  {
+    "CardCode": "DeveloperInvestorsByNationality",
+    "CardName": "DeveloperInvestorsByNationality",
+    "CardHTMLTemplatePath": "Enquiries\\DeveloperInvestorsByNationality.html",
+    "QueryCode": "DeveloperInvestorsByNationality"
+  },
+  {
+    "CardCode": "DeveloperInventory",
+    "CardName": "DeveloperInventory",
+    "CardHTMLTemplatePath": "Enquiries\\DeveloperInventory.html",
+    "QueryCode": "DeveloperInventory"
+  },
+  {
+    "CardCode": "ParticipantEnquiry",
+    "CardName": "ParticipantEnquiry",
+    "CardHTMLTemplatePath": "Enquiries\\ParticipantEnquiry.html",
+    "QueryCode": "ParticipantEnquiry"
+  },
+  {
+    "CardCode": "InvestorsAnalysis",
+    "CardName": "InvestorsAnalysis",
+    "CardHTMLTemplatePath": "Enquiries\\InvestorsAnalysis.html",
+    "QueryCode": "InvestorsAnalysis"
+  },
+  {
+    "CardCode": "InvestorsAnalysisHighestAreas",
+    "CardName": "InvestorsAnalysisHighestAreas",
+    "CardHTMLTemplatePath": "Enquiries\\InvestorsAnalysis.html",
+    "QueryCode": "InvestorsAnalysisHighestAreas"
+  },
+  {
+    "CardCode": "ProjectGeneralEnquiry",
+    "CardName": "ProjectGeneralEnquiry",
+    "CardHTMLTemplatePath": "Enquiries\\ProjectGeneralEnquiry.html",
+    "QueryCode": "ProjectGeneralEnquiry"
+  },
+  {
+    "CardCode": "SingleProjectEscrowFinancialStatus",
+    "CardName": "SingleProjectEscrowFinancialStatus",
+    "CardHTMLTemplatePath": "Enquiries\\SingleProjectEscrowFinancialStatus.html",
+    "QueryCode": "ProjectEscrowFinancialStatus"
+  },
+  {
+    "CardCode": "PersonSameNameDifferentUAEIDWithNull",
+    "CardName": "PersonSameNameDifferentUAEIDWithNull",
+    "CardHTMLTemplatePath": "Enquiries\\PersonSameNameDifferentUAEIDWithNull.html",
+    "QueryCode": "PersonSameNameDifferentUAEIDWithNull"
+  },
+  {
+    "CardCode": "ProjectInspectionListSummary",
+    "CardName": "ProjectInspectionListSummary",
+    "CardHTMLTemplatePath": "Enquiries\\ProjectInspectionListSummary.html",
+    "QueryCode": "ProjectInspectionListSummary"
+  },
+  {
+    "CardCode": "DeveloperProjectList360",
+    "CardName": "DeveloperProjectList360",
+    "CardHTMLTemplatePath": "Enquiries\\DeveloperProjectList360.html",
+    "QueryCode": "DeveloperProjectList360"
+  },
+  {
+    "CardCode": "TABURevenueAnalysis",
+    "CardName": "TABURevenueAnalysis",
+    "CardHTMLTemplatePath": "Enquiries\\Revenue\\TABURevenueAnalysis.html",
+    "QueryCode": "TABURevenueAnalysis"
+  },
+  {
+    "CardCode": "TABURevenueDiscrepancies",
+    "CardName": "TABURevenueDiscrepancies",
+    "CardHTMLTemplatePath": "Enquiries\\Revenue\\TABURevenueDiscrepancies.html",
+    "QueryCode": "TABURevenueDiscrepancies"
+  },
+  {
+    "CardCode": "TABUVoucherNoReceipts",
+    "CardName": "TABUVoucherNoReceipts",
+    "CardHTMLTemplatePath": "Enquiries\\Revenue\\TABUVoucherNoReceipts.html",
+    "QueryCode": "TABUVoucherNoReceipts"
+  },
+  {
+    "CardCode": "NewProjectDecision",
+    "CardName": "NewProjectDecision",
+    "CardHTMLTemplatePath": "Enquiries\\TrustAccount\\NewProjectDecision.html",
+    "QueryCode": "NewProjectDecision"
+  },
+  {
+    "CardCode": "ProjectInspectionsList",
+    "CardName": "ProjectInspectionsList",
+    "CardHTMLTemplatePath": "Enquiries\\TrustAccount\\ProjectInspectionsList.html",
+    "QueryCode": "ProjectInspectionsList"
+  },
+  {
+    "CardCode": "ProjectLandsSummary",
+    "CardName": "ProjectLandsSummary",
+    "CardHTMLTemplatePath": "Enquiries\\TrustAccount\\ProjectLandsSummary.html",
+    "QueryCode": "ProjectLandsSummary"
+  },
+  {
+    "CardCode": "ProjectPropertiesSummary",
+    "CardName": "ProjectPropertiesSummary",
+    "CardHTMLTemplatePath": "Enquiries\\TrustAccount\\ProjectPropertiesSummary.html",
+    "QueryCode": "ProjectPropertiesSummary"
+  },
+  {
+    "CardCode": "ProjectFinancialRemarks",
+    "CardName": "ProjectFinancialRemarks",
+    "CardHTMLTemplatePath": "Enquiries\\TrustAccount\\ProjectFinancialRemarks.html",
+    "QueryCode": "ProjectFinancialRemarks"
+  },
+  {
+    "CardCode": "DepositStatement",
+    "CardName": "DepositStatement",
+    "CardHTMLTemplatePath": "Enquiries\\Financial\\DepositStatement.html",
+    "QueryCode": "DepositStatement"
+  },
+  //Start Internal Portal Report Cards
+  {
+    "CardCode": "InspectionCompletedVisit",
+    "CardName": "InspectionCompletedVisit",
+    "CardHTMLTemplatePath": "InspectionVisits\\Reports\\CompletedInspectionVisitReport.html",
+    "QueryCode": "InspectionCompletedVisit"
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "Key": "LAST_5_YEARS",
+    "Type": 0,
+    "StaticValues": [
+      {
+        "Id": "2024",
+        "DisplayValue": "2024",
+        "DisplaySubValue": "This Year"
+      },
+      {
+        "Id": "2023",
+        "DisplayValue": "2023"
+      }
+    ],
+    "SelectDataSource": ""
+  },
+  {
+    "Key": "ALL_DEVELOPERS",
+    "Type": 1,
+    "StaticValues": [],
+    "SelectDataSource": "AllDevelopers.txt"
+  },
+  {
+    "Key": "ALL_AREAS",
+    "Type": 1,
+    "StaticValues": [],
+    "SelectDataSource": "AllAreas.txt"
+  },
+  {
+    "Key": "ALL_OFFICES_BUSINESS_LINES",
+    "Type": 1,
+    "StaticValues": [],
+    "SelectDataSource": "AllOfficesBusinessLines.txt"
+  },
+  {
+    "Key": "ALL_TRANSCTIONS_BUSINESS_LINES",
+    "Type": 1,
+    "StaticValues": [],
+    "SelectDataSource": "AllTransactionsBusinessLines.txt"
+  },
+  {
+    "Key": "PAYMENT_PLAN_PER_UNTIL_COMP",
+    "Type": 1,
+    "StaticValues": [],
+    "SelectDataSource": "AllPaymentPlanTypesUntilCompletion.txt"
+  },
+  {
+    "Key": "YES_NO",
+    "Type": 1,
+    "StaticValues": [],
+    "SelectDataSource": "LookupYesNo.txt"
+  },
+  // Internal Portal System
+  {
+    "Key": "ALL_INSPECTORS",
+    "Type": 1,
+    "StaticValues": [],
+    "SelectDataSource": "AllInspectors.txt"
+  },
+  {
+    "Key": "ALL_INSPECTOR_SITES",
+    "Type": 2,
+    "StaticValues": [],
+    "SelectDataSource": "",
+    "CacheKeySource": "INSPECTION_SITE"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "OrderCode": "ServicesLinesList",
+  "OrderExpression": "آداء قنوات تقديم الخدمة",
+  "HelpingExpression": [ "آداء قنوات تقديم الخدمة" ],
+  "NextOrderHelpingExpression": [
+    "آداء قنوات تقديم الخدمة"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DURATION",
+      "IsRequired": false,
+      "Format": null,
+      "Type": 1,
+      "DefaultValue": "0",
+      "LookupCode": "DURATIONS"
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "RTSubmissionSLAKPI",
+    "SEND_EMAIL"
+  ]
+}

@@ -1,0 +1,277 @@
+﻿<span class="hidden-count" style="display: none" value="@TotalCount">@TotalCount</span>
+
+<div class="row">
+    <div class="col-9">
+        <div class="d-flex">
+            <div class="mt-2 w-75">
+                <input id="divScheduledInspectionVisitRequestsList_txtSearch" class="form-control search-input w-100" 
+                       type="text" placeholder="[@Resources:CommonLabels,SEARCH_TEXT]"
+                       autocomplete="off"
+                       data-value="@SearchText"
+                       value="@SearchText"
+                       onchange="searchScheduledRequests()">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div data-found="true">
+    <div class="table-responsive text-nowrap mt-4" view-type="table">
+        <table class="table table-hover dld-project-table" data-table-source="List" data-allow-paging="true"
+               data-page-index="0">
+            <thead>
+                <tr>
+                    <th>[@Resources:CommonLabels,REQUEST_ID]</th>
+                    <th></th>
+                    <th>[@Resources:CommonLabels,BUSINESS_TYPE_NAME]</th>
+                    <th>[@Resources:InspectionVisitResources,INSPECTION_SITE]</th>
+                    <th>[@Resources:InspectionVisitResources,INSPECTION_TYPE]</th>
+                    <th>[@Resources:InspectionVisitResources,SCHEDULED_DATE]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody data-template="true">
+                <tr>
+                    <td><span data-value="@WorkflowInstanceID" class="truncate-text">@WorkflowInstanceID</span></td>
+                    <td class="dld-expand-cell">
+                        <i class="bxr bx-chevron-right dld-expand-icon fs-4" data-bs-toggle="collapse"
+                           data-bs-target="#details_@WorkflowInstanceID"></i>
+                    </td>
+
+                    <td>
+                        <span data-value="@WorkflowDefinitionNameArabic"
+                              class="truncate-text">@WorkflowDefinitionNameArabic</span>
+                    </td>
+                    <td>
+                        <span class="d-block mb-1 truncate-text"
+                              data-value="@ArabicInspectionSiteName">@ArabicInspectionSiteName</span>
+                        <span class="truncate-text"
+                              data-value="@EnglishInspectionSiteName">@EnglishInspectionSiteName</span>
+                    </td>
+                    <td>
+                        <span class="d-block mb-1 truncate-text"
+                              data-value="@ArabicInspectionTypeName">@ArabicInspectionTypeName</span>
+                        <span class="truncate-text"
+                              data-value="@EnglishInspectionTypeName">@EnglishInspectionTypeName</span>
+                    </td>
+                    <td>
+                        <span data-value="@ScheduledDate" class="truncate-text">@ScheduledDate</span>
+                    </td>
+                    <td class="text-center">
+                        <button id="btnStart_@WorkflowInstanceID" class="dld-btn dld-btn-outline-primary dld-btn-sm"
+                                onclick="event.preventDefault(); authorizeAction(this);"
+                                data-action="START_INSPECTION_VISIT_REQUEST"
+                                data-action-authorize="InspectionVisitRequestDetails|EDIT"
+                                data-value="@WorkflowInstanceID" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                title="[@Resources:InspectionVisitResources,START_VISIT_BTN]">
+                            <i class='bx bx-cursor fs-5'></i>
+                        </button>
+                        <a data-bs-toggle="tooltip" data-bs-placement="bottom"
+                           title="[@Resources:CommonLabels,DETAIL]"
+                           class="dld-btn dld-btn-outline-secondary dld-btn-sm"
+                           href="MainView.html?o=InspectionVisitRequestDetails&id=@WorkflowInstanceID"
+                           data-action="VIEW" data-action-authorize="InspectionVisitRequestDetails|VIEW"
+                           class="d-inline-flex align-items-center justify-content-center">
+                            <i class='bx bx-file-detail fs-5'></i>
+                        </a>
+                    </td>
+                </tr>
+                <tr class="dld-details-row collapse" id="details_@WorkflowInstanceID">
+                    <td colspan="7" class="p-0">
+                        <div id="details_@WorkflowInstanceID" class="collapse dld-detail-view">
+                            <div class="row g-3 p-3">
+                                <!-- Request Data Card -->
+                                <div class="col-lg-6">
+                                    <div class="card dld-card h-100 shadow-sm">
+                                        <div class="card-header bg-gradient-primary text-white">
+                                            <h6 class="card-title mb-0">
+                                                <i class="fas fa-file-alt me-2"></i>
+                                                [@Resources:CommonLabels,REQUEST_DATA]
+                                            </h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row g-3">
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block">[@Resources:CommonLabels,REQUEST_ID]</small>
+                                                    <span class="fw-bold">#@WorkflowInstanceID</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block">[@Resources:CommonLabels,REQUEST_CREATION_DATE]</small>
+                                                    <span class="fw-bold" data-value="@WorkflowStepCreatedDate">@WorkflowStepCreatedDate</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block">[@Resources:CommonLabels,REQUEST_CREATOR_USER]</small>
+                                                    <span class="fw-bold" data-value="@WorkflowStepCreatorUserNameArabic">@WorkflowStepCreatorUserNameArabic</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block">[@Resources:CommonLabels,STEP_NAME]</small>
+                                                    <span class="fw-bold text-light-blue-700" data-value="@WorkflowStepNameArabic">
+                                                        <i class="fas fa-clock me-1"></i>@WorkflowStepNameArabic
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Visit Data Card -->
+                                <div class="col-lg-6">
+                                    <div class="card dld-card h-100 shadow-sm ">
+                                        <div class="card-header bg-success text-white bg-gradient-primary">
+                                            <h6 class="card-title mb-0">
+                                                <i class="fas fa-map-marker-alt me-2"></i>
+                                                [@Resources:InspectionVisitResources,VISIT_DATA]
+                                            </h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row g-3">
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block">[@Resources:InspectionVisitResources,INSPECTION_SITE_TYPE]</small>
+                                                    <span class="fw-bold" data-value="@ArabicInspectionSiteTypeName">@ArabicInspectionSiteTypeName</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block">[@Resources:InspectionVisitResources,SCHEDULED_DATE]</small>
+                                                    <span class="fw-bold">@ScheduledDate</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block">[@Resources:InspectionVisitResources,SCHEDULED_TIME_START]</small>
+                                                    <span class="fw-bold" data-value="@ScheduledTimeStart">@ScheduledTimeStart</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block">[@Resources:InspectionVisitResources,SCHEDULED_TIME_END]</small>
+                                                    <span class="fw-bold" data-value="@ScheduledTimeEnd">@ScheduledTimeEnd</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block">[@Resources:InspectionVisitResources,INSPECTION_SITE]</small>
+                                                    <span class="fw-bold" data-value="@ArabicInspectionSiteName">@ArabicInspectionSiteName</span>
+                                                </div>
+
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block">[@Resources:InspectionVisitResources,INSPECTION_TYPE]</small>
+                                                    <span class="fw-bold" data-value="@ArabicInspectionTypeName">@ArabicInspectionTypeName</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+            </tbody>
+            <tfoot></tfoot>
+        </table>
+    </div>
+
+    <div class="mt-4" view-type="card">
+        <div data-table-source="List" data-allow-paging="true" data-page-index="0">
+            <div class="row g-3" data-template="true">
+                <div class="col-md-6 col-lg-6">
+                    <div class="card h-100 dld-project-card" data-project-id="@WorkflowInstanceID">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="card-title" style="color: var(--primary-color) !important;" data-value="@WorkflowDefinitionNameArabic">@WorkflowDefinitionNameArabic</h5>
+                            <span class="badge badge-warning" data-value="@WorkflowStepStatusNameArabic"><i class="bi bi-circle-fill"></i>@WorkflowStepStatusNameArabic</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-2">
+                                <div class="col-lg-12">
+                                    <div class="h-100">
+                                        <h5 class="card-title" style="color: var(--secondary-color);"> [@Resources:CommonLabels,REQUEST_DATA]</h5>
+                                        <div class="">
+                                            <div class="row g-3">
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:CommonLabels,REQUEST_ID]</small>
+                                                    <i class="bx bx-hashtag"></i>
+                                                    <span class="fw-bold" data-value="@WorkflowInstanceID">@WorkflowInstanceID</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:CommonLabels,SEND_DATE]</small>
+                                                    <span class="fw-bold" data-value="@WorkflowStepCreatedDate">@WorkflowStepCreatedDate</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:CommonLabels,SENT_FROM_USER]</small>
+                                                    <span class="fw-bold" data-value="@WorkflowStepCreatorUserNameArabic">@WorkflowStepCreatorUserNameArabic</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr />
+                                <div class="col-lg-12">
+                                    <div class="h-100">
+                                        <h5 class="card-title" style="color: var(--secondary-color);"> [@Resources:InspectionVisitResources,VISIT_DATA]</h5>
+                                        <div class="">
+                                            <div class="row g-3">
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:InspectionVisitResources,INSPECTION_SITE_TYPE]</small>
+                                                    <span class="fw-bold" data-value="@ArabicInspectionSiteTypeName">@ArabicInspectionSiteTypeName</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:InspectionVisitResources,INSPECTION_SITE]</small>
+                                                    <span class="fw-bold" data-value="@ArabicInspectionSiteName">@ArabicInspectionSiteName</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:InspectionVisitResources,INSPECTION_TYPE]</small>
+                                                    <span class="fw-bold" data-value="@ArabicInspectionTypeName">@ArabicInspectionTypeName</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:InspectionVisitResources,SCHEDULED_DATE]</small>
+                                                    <span class="fw-bold" data-value="@ScheduledDate">@ScheduledDate</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:InspectionVisitResources,SCHEDULED_TIME_START]</small>
+                                                    <span class="fw-bold" data-value="@ScheduledTimeStart">@ScheduledTimeStart</span>
+                                                </div>
+                                                <div class="col-4">
+                                                    <small class="text-muted d-block label-border">[@Resources:InspectionVisitResources,SCHEDULED_TIME_END]</small>
+                                                    <span class="fw-bold" data-value="@ScheduledTimeEnd">@ScheduledTimeEnd</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a class="dld-btn dld-btn-sm dld-btn-outline-secondary dld-details-btn" href="MainView.html?o=InspectionVisitRequestDetails&id=@WorkflowInstanceID">
+                                <i class="bx bx-file-detail fs-5"></i> [@Resources:CommonLabels,DETAIL]
+                            </a>
+                            <button id="btnStart_@WorkflowInstanceID" class="dld-btn dld-btn-outline-primary dld-btn-sm"
+                                    onclick="event.preventDefault(); authorizeAction(this);"
+                                    data-action="START_INSPECTION_VISIT_REQUEST"
+                                    data-action-authorize="InspectionVisitRequestDetails|EDIT"
+                                    data-value="@WorkflowInstanceID" data-bs-toggle="tooltip" data-bs-placement="bottom">
+                                <i class='bx bx-cursor fs-5'></i> [@Resources:InspectionVisitResources,START_VISIT_BTN]
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div data-found="false" class="mt-5">
+    <div class="row">
+        <div class="col-md-12 text-center">
+            <i class="bx bx-folder-open text-secondary" style="font-size: 75px"></i>
+            <h6 class="text-secondary">[@Resources:CommonLabels,NO_RECORDS]</h6>
+            <a class="dld-btn dld-btn-outline-secondary dld-btn-sm gap-1" href="MainView.html?o=InspectionVisitEdit"
+               data-action-authorize="InspectionVisitEdit|EDIT">
+                [@Resources:InspectionVisitResources,NEW_VISIT_BTN]
+                <i class='bx bx-plus'></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+ <div class="d-none">
+    <button class="btn btn-primary" id="btnScheduledInspectionVisitRequestsFilter"
+        onclick="event.preventDefault(); authorizeAction(this);" data-action="SCHEDLUED_INSPECTION_VISIT_REQUESTS_LIST"
+        data-action-authorize="InspectionVisitRequestsList|VIEW" type="button">
+        <i class="fal fa-save"></i>
+        Filter
+    </button>
+</div> 

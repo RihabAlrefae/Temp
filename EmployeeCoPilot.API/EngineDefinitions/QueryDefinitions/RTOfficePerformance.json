@@ -1,0 +1,38 @@
+{
+  "Code": "RTOfficePerformance",
+  "BasicQueryStatement": "",
+  "QueryStatementSource": "RTOfficePerformance.txt",
+  "DefaultGroupBy": "OFFICE_NAME_GROUP_BY",
+  "DefaultChartType": "",
+  "GroupsBy": [
+    {
+      "Code": "OFFICE_NAME_GROUP_BY",
+      "GroupByStatement": "ROOT_PI_CREATED_BY_PART.NAME_AR, ROOT_PI_CREATED_BY_PART.PARTICIPANT_ID",
+      "DefaultAggregationCode": "COUNT",
+      "Aggregations": [
+        {
+          "Code": "COUNT",
+          "Statement": " Count(*) totalcount "
+        }
+      ],
+      "SubGroups": [],
+      "OrderByStatement": "COUNT(*) DESC"
+    }
+  ],
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(ROOT_PI.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "PlaceHolder": "DURATION_FILTER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": " TRUNC(TO_DATE('2024-09-24', 'YYYY-MM-DD')) AND TRUNC(TO_DATE('2024-09-24', 'YYYY-MM-DD')) ",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

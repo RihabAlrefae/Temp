@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تقرير العقارات</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f5f7fa; color: #2c3e50; direction: rtl; text-align: right;">
+
+    <table cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #f5f7fa;">
+        <tr>
+            <td style="padding: 20px;">
+
+                <table align="center" cellspacing="0" cellpadding="0" border="0" width="100%" style="max-width: 800px; margin: 0 auto; background-color: #ffffff;">
+
+                    <tr>
+                        <td style="background: #ffffff; padding: 25px; text-align: center;">
+                            <font size="6" color="black" face="Arial">
+                                <b>أعلى عشر تصرفات (مكتب المدير العام)</b>
+                            </font>
+                            <br><br>
+                            <font size="4" color="black" face="Arial">
+                                <span data-holder="true" data-attribute="REPORT_DATE">@DisplayedData</span>
+                            </font>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 30px;">
+
+                            <table cellspacing="0" cellpadding="0" border="1" width="100%" style="border-collapse: collapse; background-color: #ffffff; border: 1px solid #e1e8ed;">
+
+                                <tr style="background: #ffffff;">
+                                    <td style="padding: 15px 12px; text-align: center; border: 1px solid #3498db;">
+                                        <font size="4" color="black" face="Arial">
+                                            <b>المنطقة</b>
+                                        </font>
+                                    </td>
+                                    <td style="padding: 15px 12px; text-align: center; border: 1px solid #3498db;">
+                                        <font size="4" color="black" face="Arial">
+                                            <b>نوع العقار</b>
+                                        </font>
+                                    </td>
+                                    <td style="padding: 15px 12px; text-align: center; border: 1px solid #3498db;">
+                                        <font size="4" color="black" face="Arial">
+                                            <b>المساحة (قدم مربع)</b>
+                                        </font>
+                                    </td>
+                                    <td style="padding: 15px 12px; text-align: center; border: 1px solid #3498db;">
+                                        <font size="4" color="black" face="Arial">
+                                            <b>القيمة</b>
+                                        </font>
+                                    </td>
+                                </tr>
+
+                                <tbody data-repeater="true" data-holder="true" dir="rtl">
+                                    <tr style="border: 1px solid #ecf0f1;">
+                                        <td style="padding: 18px 12px; text-align: center; background-color: #ffffff; border: 1px solid #ecf0f1;">
+                                            <font size="5" color="#34495e" face="Arial" data-holder="true" data-attribute="AREA_AR" data-format="Currency">
+                                                @DisplayedData
+                                            </font>
+                                        </td>
+                                        <td style="padding: 18px 12px; text-align: center; background-color: #ffffff; border: 1px solid #ecf0f1;">
+                                            <font size="5" color="#34495e" face="Arial" data-holder="true" data-attribute="PROPERTY_TYPE_AR">
+                                                @DisplayedData
+                                            </font>
+                                            <font size="5" color="#34495e" face="Arial" data-holder="true" data-attribute="LAND_STATUS">
+                                                @DisplayedData
+                                            </font>
+                                        </td>
+                                        <td style="padding: 18px 12px; text-align: center; background-color: #ffffff; border: 1px solid #ecf0f1;">
+                                            <font size="5" color="#34495e" face="Arial" data-holder="true" data-attribute="ACTUAL_AREA" data-format="Currency">
+                                                @DisplayedData
+                                            </font>
+                                        </td>
+                                        <td style="padding: 18px 12px; text-align: center; background-color: #ffffff; border: 1px solid #ecf0f1;">
+                                            <font size="5" color="#e74c3c" face="Arial" data-holder="true" data-attribute="ACTUAL_WORTH">
+                                                <b>@DisplayedData</b>
+                                            </font>
+                                            <br>
+                                            <font size="3" color="#7f8c8d" face="Arial">
+                                                سعر القدم <font color="#27ae60" data-holder="true" data-attribute="SQFT_PRICE" data-format="Currency">@DisplayedData</font>
+                                            </font>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" style="padding: 18px 12px; text-align: right; background-color: #f7f9fc; border: 1px solid #ecf0f1; border-bottom: 1.5px solid #3498db; padding: 10px;">
+                                            <font size="4" color="#34495e" face="Arial">
+                                                <b>البائع: </b><br /><span data-holder="true" data-attribute="SELLERS">@DisplayedData</span>
+                                            </font>
+                                        </td>
+                                        <td colspan="2" style="padding: 18px 12px; text-align: right; background-color: #f7f9fc; border: 1px solid #ecf0f1; border-bottom: 1.5px solid #3498db; padding: 10px;">
+                                            <font size="4" color="#34495e" face="Arial">
+                                                <b>المشتري: </b><br /><span data-holder="true" data-attribute="BUYERS">@DisplayedData</span>
+                                            </font>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <br><br>
+
+                            <table cellspacing="0" cellpadding="0" border="0" width="100%" style="background: #ffffff;">
+                                <tr>
+                                    <td style="padding: 20px; text-align: center;">
+                                        <font size="4" color="black" face="Arial">
+                                            <b>📊 تقرير مُحدث تلقائياً من النظام</b>
+                                        </font>
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </td>
+                    </tr>
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "Code": "RTAuditorsPerformanceInQueue",
+  "BasicQueryStatement": "SELECT AUD.USER_ACCOUNT_ID,AUD.USER_NAME,COUNT(*) InQueueCount FROM DLDTABU.WM_WORKFLOW_INSTANCE_TASKS TS INNER JOIN SSO.USER_ACCOUNTS AUD ON AUD.USER_ACCOUNT_ID = TS.OWNER_USER_ACCOUNT_ID INNER JOIN DLDTABU.PROCEDURE_INSTANCES PI ON PI.WORKFLOW_INSTANCE_ID = TS.WM_WORKFLOW_INSTANCE_ID WHERE PI.APPLICATION_ID=2 and pi.row_status_code not in ('CANCELLED','COMMITTED','COMPLETED') and nvl(pi.is_emrtg_procedure,0)=0 AND TS.WM_WF_STATE_ID = 605 AND LOWER(TS.STATUS) ='pending' and pi.procedure_year>=2024 [WHERE_CLAUSE] GROUP BY AUD.USER_ACCOUNT_ID,AUD.USER_NAME ORDER BY COUNT(*) DESC",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "EMPLOYEE_USER_ACCOUNT_ID",
+      "FilterStatement": " AND (AUD.USER_ACCOUNT_ID = [VALUE] ) ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

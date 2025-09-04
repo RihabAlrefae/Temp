@@ -1,0 +1,228 @@
+[
+  {
+    "Key": "SERVICE_REQUEST_HEAD",
+    "ValueAr": "طلبات الخدمات",
+    "ValueEn": "Service Catalogue Requests"
+  },
+  {
+    "Key": "ASSIGNED_PENDING_SERVICE_REQUEST_HEAD",
+    "ValueAr": "طلبات قيد العمل",
+    "ValueEn": "Pending Requests"
+  },
+  {
+    "Key": "ASSIGNED_NOT_STARTED_SERVICE_REQUEST_HEAD",
+    "ValueAr": "طلبات مُسندة إلي",
+    "ValueEn": "Assigned Requests"
+  },
+  {
+    "Key": "INQUEUE_SERVICE_REQUEST_HEAD",
+    "ValueAr": "طلبات في الانتظار",
+    "ValueEn": "In Queue Requests"
+  },
+  {
+    "Key": "REQUEST_ID",
+    "ValueAr": "رقم الطلب",
+    "ValueEn": "Request ID"
+  },
+  {
+    "Key": "STEP_NAME",
+    "ValueAr": "الحالة",
+    "ValueEn": "Status"
+  },
+  {
+    "Key": "OWNER_NAME",
+    "ValueAr": "مالك الخدمة",
+    "ValueEn": "Owner Name"
+  },
+  {
+    "Key": "BUSINESS_TYPE_NAME",
+    "ValueAr": "نوع الطلب",
+    "ValueEn": "Request Type"
+  },
+  {
+    "Key": "SEND_DATE",
+    "ValueAr": "تاريخ الإرسال",
+    "ValueEn": "Send Date"
+  },
+  {
+    "Key": "SENT_FROM",
+    "ValueAr": "مُرسل من",
+    "ValueEn": "Sent From"
+  },
+  {
+    "Key": "ASSIGNED_TO",
+    "ValueAr": "مُسند إلى",
+    "ValueEn": "Assigned To"
+  },
+  {
+    "Key": "START_DATE",
+    "ValueAr": "تاريخ البدء",
+    "ValueEn": "Start Date"
+  },
+  {
+    "Key": "SERVICE_NAME",
+    "ValueAr": "اسم الخدمة",
+    "ValueEn": "Service Name"
+  },
+  {
+    "Key": "REQUEST_DATE",
+    "ValueAr": "تاريخ إنشاء الطلب",
+    "ValueEn": "Request Date"
+  },
+  {
+    "Key": "SENT_TO_ME",
+    "ValueAr": "أًرسلت إلي",
+    "ValueEn": "Sent to me"
+  },
+  {
+    "Key": "FROM_DATE",
+    "ValueAr": "من تاريخ",
+    "ValueEn": "From date"
+  },
+  {
+    "Key": "TO_DATE",
+    "ValueAr": "إلى تاريخ",
+    "ValueEn": "To Date"
+  },
+  {
+    "Key": "REQUEST_STATUS",
+    "ValueAr": "حالة الطلب",
+    "ValueEn": "Request Status"
+  },
+  {
+    "Key": "REQUEST_STAGE",
+    "ValueAr": "مرحلة الطلب",
+    "ValueEn": "Request Stage"
+  },
+  {
+    "Key": "REQUEST_TRAIL_HEAD",
+    "ValueAr": "الجدول الزمني للطلب",
+    "ValueEn": "Request Timline"
+  },
+  {
+    "Key": "REQUEST_TRAIL_DESCRIPTION",
+    "ValueAr": "الأحداث مرتبة من الأحدث إلى الأقدم",
+    "ValueEn": "Sorted by date, newest first"
+  },
+
+  {
+    "Key": "ADVANCE_SEARCH",
+    "ValueAr": "بحث متقدم",
+    "ValueEn": "Advanced Search"
+  },
+  {
+    "Key": "ADVANCE_SEARCH_INFO",
+    "ValueAr": "يمكنك البحث بأحد الحقول التالية أو جميعها",
+    "ValueEn": "You can search by one of more of the following feilds"
+  },
+
+  {
+    "Key": "SEARCH",
+    "ValueAr": "بحث",
+    "ValueEn": "Search"
+  },
+  {
+    "Key": "RESET",
+    "ValueAr": "إعادة تعيين",
+    "ValueEn": "Reset"
+  },
+
+  {
+    "Key": "NO_RECORDS",
+    "ValueAr": "لا يوجد بيانات",
+    "ValueEn": "No Service Requests Found"
+  },
+  {
+    "Key": "COMMENT_SECTION",
+    "ValueAr": "اعتماد الطلب",
+    "ValueEn": "Comment Section"
+  },
+  {
+    "Key": "ATTACHMENT",
+    "ValueAr": "ارفاق ملفات",
+    "ValueEn": "Attachment"
+  },
+  {
+    "Key": "NOTES",
+    "ValueAr": "ملاحظات",
+    "ValueEn": "Notes"
+  },
+  {
+    "Key": "NOTE",
+    "ValueAr": "الملاحظة",
+    "ValueEn": "Note"
+  },
+  {
+    "Key": "APPROVE",
+    "ValueAr": "موافقة",
+    "ValueEn": "Approve"
+  },
+  {
+    "Key": "RETURN",
+    "ValueAr": "اعادة",
+    "ValueEn": "Return"
+  },
+  {
+    "Key": "CANCEL",
+    "ValueAr": "الغاء",
+    "ValueEn": "Cancel"
+  },
+  {
+    "Key": "PICK_REQUEST_SUCCESS_MESSAGE",
+    "ValueAr": "تمت إضافة الطلب بنجاح إلى مهام عملك.",
+    "ValueEn": "The request has been successfully added to your workload."
+  },
+  {
+    "Key": "SERVICE_CARD_ARABIC",
+    "ValueAr": "معلومات الخدمة - عربي- ",
+    "ValueEn": "Service Card -Arabic-"
+  },
+  {
+    "Key": "SERVICE_CARD_ENGLISH",
+    "ValueAr": "معلومات الخدمة - انجليزي- ",
+    "ValueEn": "Service Card -English-"
+  },
+
+  {
+    "Key": "TABLE_VIEW",
+    "ValueAr": "جدول",
+    "ValueEn": "Table"
+  },
+
+  {
+    "Key": "CARDS_VIEW",
+    "ValueAr": "بطاقات",
+    "ValueEn": "Cards"
+  },
+  {
+    "Key": "DETAILS_BTN",
+    "ValueAr": "تفاصيل",
+    "ValueEn": "Details"
+  },
+
+  {
+    "Key": "START_REQUEST_BTN",
+    "ValueAr": "بدء العمل",
+    "ValueEn": "Start Work"
+  },
+  {
+    "Key": "PICK_REQUEST_BTN",
+    "ValueAr": "بدء العمل",
+    "ValueEn": "Start Work"
+  },
+  {
+    "Key": "DOWNLOAD_FILE",
+    "ValueAr": "تحميل الملف",
+    "ValueEn": "DOWNLOAD FILE"
+  },
+  {
+    "Key": "SERVICE_DATA",
+    "ValueAr": "بيانات الخدمة",
+    "ValueEn": "service data"
+  },
+  {
+    "Key": "COMMENTS",
+    "ValueAr": "اضف ملاحظات",
+    "ValueEn": "Add Comments"
+  }
+]

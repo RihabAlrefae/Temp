@@ -1,0 +1,35 @@
+{
+  "Code": "RTOfficeLateSubmission",
+  "BasicQueryStatement": "SELECT PRO.NAME_AR,(PI.PROCEDURE_NUMBER ||'-'||PI.PROCEDURE_YEAR) PI_NUMBER,PI.INSTANCE_DATE,ROUND((TS.COMPLETED_ON - TS.START_DATE) * 60*24,2) AS ENTER_MINUTES FROM dldtabu.procedure_instances PI INNER JOIN dldtabu.wm_workflow_instance_tasks TS ON ts.wm_workflow_instance_id = pi.workflow_instance_id INNER JOIN sso.user_accounts U ON u.user_account_id = ts.owner_user_account_id INNER JOIN DLDTABU.PROCEDURES PRO ON PRO.PROCEDURE_ID = PI.PROCEDURE_ID WHERE PI.APPLICATION_ID =2 AND TS.WM_WF_STATE_ID = 603 AND pi.row_status_code NOT IN ('CANCELLED') AND ts.wm_wf_state_id = 603 AND ts.status='Completed' AND PI.procedure_id NOT IN(63) AND TRUNC(SYSDATE) = TRUNC(PI.INSTANCE_DATE) AND (TS.COMPLETED_ON - TS.START_DATE) * 60*24 >30 [WHERE_CLAUSE] ",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(PI.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "OFFICE_PARTICIPANT_ID",
+      "FilterStatement": " AND (U.PARTICIPANT_ID = [VALUE] ) ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "-1",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

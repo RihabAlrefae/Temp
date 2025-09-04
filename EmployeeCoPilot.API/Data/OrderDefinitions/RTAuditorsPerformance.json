@@ -1,0 +1,28 @@
+{
+  "OrderCode": "RTAuditorsPerformance",
+  "OrderExpression": "ما هو أداء مدققين أمناء التسجيل اليوم؟",
+  "HelpingExpression": [
+    "ما هو أداء مدققين أمناء التسجيل أمس؟",
+    "ما هو أداء مدققين أمناء التسجيل الأسبوع الحالي؟"
+  ],
+  "NextOrderHelpingExpression": [
+    "ما هو أداء مدققين أمناء التسجيل؟"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DURATION",
+      "IsRequired": true,
+      "Format": null,
+      "Type": 1,
+      "DefaultValue": "0",
+      "LookupCode": "DURATIONS"
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "RTBusinessLineHourlyRate",
+    "RT_DELAYED_PROC_ENQUIRY",
+    "SEND_EMAIL"
+  ]
+
+}

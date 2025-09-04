@@ -1,0 +1,7 @@
+﻿SELECT     name_ar AS developer_name_ar,
+           name_en,
+           developer_number
+FROM       dldtabu.developer DEV
+INNER JOIN dldtabu.participants PART
+ON         dev.participant_id = part.participant_id
+WHERE      1 = 1 and rownum <= 30 [WHERE_CLAUSE]

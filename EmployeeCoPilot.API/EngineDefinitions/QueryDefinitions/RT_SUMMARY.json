@@ -1,0 +1,35 @@
+{
+  "Code": "RT_SUMMARY",
+  "BasicQueryStatement": "SELECT NVL(COUNT(*),0) TotalCount, NVL(Sum(Actual_Worth),0) TotalValue, cast(avg(nvl(actual_worth,0)) as decimal) AverageValue ,CREATED_BY.PARTICIPANT_ID  FROM DLDTABU.PROCEDURE_INSTANCES ROOT_PI    INNER JOIN SSO.USER_ACCOUNTS CREATED_BY ON CREATED_BY.USER_ACCOUNT_ID = ROOT_PI.CREATED_BY_USER_ID   WHERE ROOT_PI.APPLICATION_ID = 2 AND NVL(ROOT_PI.IS_EMRTG_PROCEDURE,0)=0  [WHERE_CLAUSE] GROUP BY CREATED_BY.PARTICIPANT_ID",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(ROOT_PI.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": " TRUNC(TO_DATE('2024-09-27', 'YYYY-MM-DD')) AND TRUNC(TO_DATE('2024-09-27', 'YYYY-MM-DD')) ",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "OFFICE_PARTICIPANT_ID",
+      "FilterStatement": " AND (CREATED_BY.PARTICIPANT_ID = [VALUE] ) ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

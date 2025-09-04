@@ -1,0 +1,20 @@
+﻿
+    <div class="modal fade" data-div="true" data-value="@WorkflowInstanceStepID" id="commentModal_[STEP_ID]" tabindex="-1" role="dialog" aria-hidden="true" >
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header d-flex justify-content-end align-items-center">
+                    <h6 class="text-2xl font-bold mb-0 text-gray-800 me-2">
+                        [@Resources:CommonLabels,TRAIL_NOTES]
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-start" style="padding: 0px;" data-table-source="List">
+                    <div class="flex flex-col space-y-3">
+                        <ul class="list-disc list-inside text-gray-700 mt-1" data-template="true">
+                            <li id="dataItem1" style="white-space: normal; overflow-wrap: break-word;" data-value="@WorkflowInstanceStepCommentText">@WorkflowInstanceStepCommentText</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

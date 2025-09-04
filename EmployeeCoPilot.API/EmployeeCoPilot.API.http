@@ -1,0 +1,6 @@
+@EmployeeCoPilot.API_HostAddress = http://localhost:5206
+
+GET {{EmployeeCoPilot.API_HostAddress}}/initialization/
+Accept: application/json
+
+###

@@ -1,0 +1,66 @@
+﻿<div class="card border border-info mb-2">
+    <div class="card-body">
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="d-flex justify-content-between mb-2">
+                    <div>
+                        <div class="d-flex">
+                            <img src="/Assets/img/icons/cards_icons/bank_2135928.png" height="32" width="32" />
+                            <h5 class="m-1 mt-2">
+                                إجراءات مركز سعادة المتعاملين
+                            </h5>
+                        </div>
+                    </div>
+                    <div>
+                        <button id="btnDownload" type="button" class="btn btn-sm btn-primary" onclick="event.preventDefault(); downloadTableExcelsheet('data_table_@OrderId','@CardCode');"><span class="bx bx-file"></span></button>
+                        <button class="btn btn-primary btn-sm"
+                                type="button"
+                                data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasStart_@OrderId"
+                                aria-controls="offcanvasStart">
+                            <span class="bx bx-slider-alt"></span>
+                        </button>
+
+
+                        <div data-side-group-by-and-filter="true">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr />
+        </div>
+
+        <div class="row">
+            <div class="col-lg-6 col-12" style="border-left: dotted 2px gray;">
+
+                <div class="table-responsive text-nowrap" id="data_table_@OrderId">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr class="text-nowrap fs-6 fw-bold">
+                                <th class="fs-6 fw-bold">#</th>
+                                <th class="fs-6 fw-bold">التصنيف</th>
+                                <th class="fs-6 fw-bold">المجموع</th>
+                            </tr>
+                        </thead>
+                        <tbody class="table-border-bottom-0" data-repeater="true" data-holder="true">
+                            <tr>
+                                <td><span data-holder="true" class="badge bg-primary">@RowIndex</span> <i class="fab fa-angular fa-lg text-danger me-3"></i></td>
+
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="GROUP_BY_FIELD_NAME" data-format="Text">@DisplayedData</span></td>
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="TOTAL_VALUE" data-format="Text">@DisplayedData</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+            </div>
+            <div class="col-lg-6 col-12">
+                <div id="customerServicesPerformanceChart_@UID" data-holder="true" data-barchart-card style="min-height:250px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+

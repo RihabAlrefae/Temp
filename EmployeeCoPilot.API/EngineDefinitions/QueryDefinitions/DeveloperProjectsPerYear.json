@@ -1,0 +1,52 @@
+{
+  "Code": "DeveloperProjectsPerYear",
+  "BasicQueryStatement": "with years as (SELECT (EXTRACT(YEAR FROM SYSDATE) - LEVEL + 1) AS year FROM dual CONNECT BY LEVEL <= NUM_OF_YEARS) select year, (select count(*) from dldtabu.projects proj inner join dldtabu.developer dev on dev.developer_id = proj.developer_id where EXTRACT(YEAR FROM proj.project_adoption_date) = year and dev.developer_number = DEV_NUMBER) as new_projects, (select count(*) from dldtabu.projects proj inner join dldtabu.developer dev on dev.developer_id = proj.developer_id where EXTRACT(YEAR FROM proj.completion_date) = year and dev.developer_number = DEV_NUMBER) as completed_projects from years",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "Horizontal": "true",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": "",
+      "PlaceHolder": "DURATION_FILTER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "False"
+      }
+    },
+    {
+      "Code": "DEV_NUM",
+      "FilterStatement": "",
+      "PlaceHolder": "DEV_NUMBER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "NUM_OF_YEARS",
+      "FilterStatement": "",
+      "PlaceHolder": "NUM_OF_YEARS",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

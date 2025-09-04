@@ -1,0 +1,25 @@
+{
+  "Code": "DeveloperInvestorsByNationality",
+  "QueryStatementSource": "DeveloperInvestorsByNationality.txt",
+  "BasicQueryStatement": "",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "stackedBar",
+  "Horizontal": "False",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DEV_PROJ_NUM",
+      "FilterStatement": "",
+      "PlaceHolder": "DEVELOPER_NUMBER_FILTER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

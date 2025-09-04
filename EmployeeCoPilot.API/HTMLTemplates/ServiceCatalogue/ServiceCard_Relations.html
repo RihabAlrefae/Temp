@@ -1,0 +1,144 @@
+﻿
+<button id="btnRefreshServiceDetails_[COMPONENT_UNIQUE_CODE]" class="btn btn-sm btn-primary"
+        onclick="event.preventDefault(); authorizeAction(this);"
+        data-action="GET_SERVICE_DETAILS" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" style="display:none;">
+</button>
+<div class="card-body">
+    <div class="card-title header-elements">
+        <h5 class="m-0 me-2">[@Resources:ServiceCatalogueResources,[THE_LOOKUP_VALUE]]</h5>
+        <div class="card-title-elements ms-auto">
+            <div class="form-check form-switch mb-0 me-n2">
+                <label for="toggleServiceDetailsExcludedStatus_[THE_LOOKUP_VALUE]">[@Resources:ServiceCatalogueResources,EXLCLUDE_SECTION_FROM_CARD]</label>
+                <input  id="toggleServiceDetailsExcludedStatus_[THE_LOOKUP_VALUE]"
+                        type="checkbox" class="form-check-input checkbox me-1 toggle-exclusion-service"
+                        data-toggle-for="[THE_LOOKUP_VALUE]"
+                        data-component-uniqueid="[COMPONENT_UNIQUE_CODE]"
+                        [ECLUDED_FROM_CARD_CHECK_VALUE]/>
+
+                <button class="d-none"
+                        id="btnServiceDetailsExcludedStatus_[THE_LOOKUP_VALUE]"
+                        onclick="event.preventDefault(); authorizeAction(this);"
+                        data-action="TOGGLE_SERVICE_ITEM_DETAIL_SECTION_DATA_ENTRY" 
+                        data-action-authorize="ServiceCatalogueItemEdit|EDIT"
+                        data-component-uniqueid="[COMPONENT_UNIQUE_CODE]"
+                        data-input="[THE_LOOKUP_VALUE]"></button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="mb-4" data-found="true">
+        <div class="row">
+            <div class="col-12">
+                <table class="table table-striped table-bordered" data-table-source="List" data-allow-paging="false" data-page-index="0">
+                    <thead>
+                        <tr>
+                            <th class="w-px-20">#</th>
+                            <th>[@Resources:ServiceCatalogueResources,SOURCE]</th>
+                            <th>[@Resources:ServiceCatalogueResources,NOTES]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody data-template="true">
+                        <tr id="serviceDetail_component_content_@ServiceDetailID_[THE_LOOKUP_VALUE]">
+                            <td><span data-value="@Record">@Record</span></td>
+                            <td>
+                                <select class="form-control" data-required="true" id="drpServiceDetailsSource_[THE_LOOKUP_VALUE]_@ServiceDetailID" data-lookup="[THE_LOOKUP_VALUE]"
+                                        data-select-option="true" oninput="showControl('btnSaveServiceDetails_[THE_LOOKUP_VALUE]@ServiceDetailID');"
+                                        data-input="ServiceDetailTypeID" value="@ServiceDetailTypeID" aria-label="Default select example">
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" class="form-control" id="txtServiceDetailsNote_[THE_LOOKUP_VALUE]_@ServiceDetailID" value="@Note" data-input="Note" maxlength="500" placeholder="Enter a description (max 500 characters)" oninput="showControl('btnSaveServiceDetails_[THE_LOOKUP_VALUE]@ServiceDetailID');">
+                            </td>
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnSaveServiceDetails_[THE_LOOKUP_VALUE]@ServiceDetailID" class="btn dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="SAVE_SERVICE_DETAIL" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" data-value="@ServiceDetailID"
+                                        data-component-content="serviceDetail_component_content_@ServiceDetailID_[THE_LOOKUP_VALUE]" data-component-uniqueid="[COMPONENT_UNIQUE_CODE]" style="display:none;">
+                                    <i class="bx bx-save"></i>
+                                </button>
+                                <button id="btnDeleteserviceDetails_[THE_LOOKUP_VALUE]@ServiceDetailID" class="btn btn-sm btn-danger delete-detail"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="DELETE_SERVICE_DETAIL" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" data-value="@ServiceDetailID"
+                                        data-component-content="serviceDetail_component_content_@ServiceDetailID_[THE_LOOKUP_VALUE]" data-component-uniqueid="[COMPONENT_UNIQUE_CODE]">
+                                    <i class="bx bx-trash"></i>
+
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot id="addNewRecord">
+                        <tr class="border border-info" id="serviceDetail_component_newcontent_[THE_LOOKUP_VALUE]" style="border: 2px rgb(105, 108, 255) solid !important;">
+                            <td></td>
+                            <td>
+                                <select class="form-control" data-required="true" id="drpNewServiceDetails_Source_[THE_LOOKUP_VALUE]" data-lookup="[THE_LOOKUP_VALUE]"
+                                        data-select-option="true"
+                                        data-input="ServiceDetailTypeID" value="" aria-label="Default select example">
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" class="form-control" id="txtServiceDetails_Notes_[THE_LOOKUP_VALUE]" value="" data-input="Note" maxlength="500" placeholder="Enter a description (max 500 characters)">
+                            </td>
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnNewServiceDetails_[THE_LOOKUP_VALUE]" class="btn dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="NEW_SERVICE_DETAIL" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" data-value="0"
+                                        data-component-content="serviceDetail_component_newcontent_[THE_LOOKUP_VALUE]" data-component-uniqueid="[COMPONENT_UNIQUE_CODE]">
+
+                                    <i class="bx bx-plus-circle"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-4" data-found="false">
+        <div class="row">
+            <div class="col-12">
+
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th class="w-px-20">#</th>
+                            <th>[@Resources:ServiceCatalogueResources,ITEM]</th>
+                            <th>[@Resources:ServiceCatalogueResources,NOTES]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody data-template="true">
+
+                        <tr class="border border-info" id="serviceDetail_component_newcontent_[THE_LOOKUP_VALUE]" style="border: 2px rgb(105, 108, 255) solid !important;">
+
+                            <td></td>
+
+                            <td>
+                                <select class="form-control" data-required="true" id="drpNewServiceDetails_Source_[THE_LOOKUP_VALUE]" data-lookup="[THE_LOOKUP_VALUE]"
+                                        data-select-option="true"
+                                        data-input="ServiceDetailTypeID" value="" aria-label="Default select example">
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" class="form-control" id="txtNewServiceDetails_Notes_[THE_LOOKUP_VALUE]" value="" data-input="Note" maxlength="500" placeholder="Enter a description (max 500 characters)">
+                            </td>
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnNewServiceDetails_[THE_LOOKUP_VALUE]"  class="btn dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="NEW_SERVICE_DETAIL" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" data-value="0"
+                                        data-component-content="serviceDetail_component_newcontent_[THE_LOOKUP_VALUE]" data-component-uniqueid="[COMPONENT_UNIQUE_CODE]">
+
+                                    <i class="bx bx-save"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

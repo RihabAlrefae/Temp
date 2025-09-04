@@ -1,0 +1,55 @@
+﻿WITH total_inflow
+     AS (SELECT Sum(payment_amount) amount,
+                ta.project_id
+         FROM   dldtabu.procedure_inst_ta_payment_reqs req
+                INNER JOIN dldtabu.ta_procedure_project ta
+                        ON ta.procedure_id = req.procedure_id
+                           AND ta.procedure_number = req.procedure_number
+                           AND ta.procedure_year = req.procedure_year
+         WHERE  1 = 1
+                AND payment_status = 'ACTIVE'
+                AND req.payment_type = 'INFLOW'
+         GROUP  BY ta.project_id),
+     total_outflow
+     AS (SELECT Sum(payment_amount) amount,
+                ta.project_id
+         FROM   dldtabu.procedure_inst_ta_payment_reqs req
+                INNER JOIN dldtabu.ta_procedure_project ta
+                        ON ta.procedure_id = req.procedure_id
+                           AND ta.procedure_number = req.procedure_number
+                           AND ta.procedure_year = req.procedure_year
+         WHERE  1 = 1
+                AND payment_status = 'ACTIVE'
+                AND req.payment_type = 'OUTFLOW'
+         GROUP  BY ta.project_id)
+SELECT part.name_ar                                                   AS
+       developer_name_ar,
+       part.name_en                                                   AS
+       developer_name_en,
+       developer_number,
+       proj.name_ar                                                   AS
+       project_name_ar,
+       proj.name_en                                                   AS
+       project_name_en,
+       proj.notes as project_notes,
+       proj.project_number,to_char(proj.project_start_date,'dd-MM-yyyy') as project_start_date,to_char(NVL(proj.completion_date,proj.project_end_date),'dd-MM-yyyy') project_end_date,to_char(proj.project_adoption_date,'dd-MM-yyyy') project_adoption_date 
+       ,proj.account_status,proj.percent_completed,
+       total_inflow.amount                                            AS
+       total_inflow_amount,
+       total_outflow.amount                                           AS
+       total_outflow_amount,
+       ( Nvl(total_inflow.amount, 0) - Nvl(total_outflow.amount, 0) ) AS Balance,
+              agentPart.name_ar as ESCROW_ACCOUNT_AGENT_NAME,proj.account_number,projStatus.Name_Ar Project_Status,nvl(proj.project_description_en,proj.project_description_ar) as project_description
+FROM   dldtabu.developer DEV
+       INNER JOIN dldtabu.participants PART
+               ON dev.participant_id = part.participant_id
+       INNER JOIN dldtabu.projects proj
+               ON proj.developer_id = dev.developer_id
+                              left outer join dldtabu.project_status projStatus on projStatus.Code = proj.project_status
+       LEFT OUTER JOIN total_inflow
+                    ON total_inflow.project_id = proj.project_id
+       LEFT OUTER JOIN total_outflow
+                    ON total_outflow.project_id = proj.project_id
+                     LEFT outer JOIN DLDTABU.ESCROW_AGENTS agents on agents.escrow_agent_id = proj.escrow_agent_id
+                    left outer join DLDTABU.participants agentPart on agentPart.participant_id = agents.participant_id
+WHERE  1 = 1 [WHERE_CLAUSE]

@@ -1,0 +1,51 @@
+{
+  "Code": "TABURevenueDiscrepancies",
+  "QueryStatementSource": "Revenue\\TABURevenueDiscrepancies.txt",
+  "BasicQueryStatement": "",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "Horizontal": "false",
+  "GroupsBy": [ ],
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(R.RECEIPT_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "True",
+        "DisplayName": "DURATION",
+        "DataIgnoreValue": "TRUNC(TO_DATE('', 'YYYY-MM-DD')) AND TRUNC(TO_DATE('', 'YYYY-MM-DD'))",
+        "FilterType": 1
+      },
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "BUSINESS_LINES_NAME",
+      "FilterStatement": " AND APP.NAME_AR LIKE '%[VALUE]%'",
+      "PlaceHolder": "",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "True",
+        "DisplayName": "BUSINESS_LINE",
+        "DataIgnoreValue": "",
+        "LookupKey": "ALL_TRANSCTIONS_BUSINESS_LINES",
+        "FilterType": 2
+      },
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "",
+        "IsRequired": "False"
+      }
+    }
+  ]
+}

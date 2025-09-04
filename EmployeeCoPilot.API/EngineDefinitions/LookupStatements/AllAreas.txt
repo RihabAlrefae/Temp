@@ -1,0 +1,3 @@
+﻿SELECT AR.NAME_AR as ID, AR.NAME_AR as DisplayValue , '' as DisplaySubValue from
+DLDTABU.AREAS AR
+ORDER BY AR.NAME_AR

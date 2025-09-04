@@ -1,0 +1,69 @@
+﻿<!-- <div class="d-flex align-items-center justify-content-end gap-3 my-4">
+    <div class="p-2 border-end border-2">
+        <span class=" mb-2  font-medium text-gray-600 fs-6 ">[@Resources:PageControl,SHOWING] {8} [@Resources:PageControl,TO] {9} [@Resources:PageControl,OF] {7} [@Resources:PageControl,RECORDS]</span>
+    </div>
+    <div class="btn-group mr-2" role="group" aria-label="Group B" data-div="true" class="dld-pagination-controls">
+        <button id="btnFirstPage" type="button" class=" btn border" style="border-color: black;"
+                onclick=" event.preventDefault(); authorizeAction(this);" data-action="[PAGING_ACTION]" data-page-index="0" {0} data-action-authorize="{FORM_CODE}|PAGING">
+            [@Resources:PageControl,FIRST]
+        </button>
+        <button id="btnPrevPage" type="button" class=" btn border"
+                onclick=" event.preventDefault(); authorizeAction(this);" data-action="[PAGING_ACTION]" data-page-index="{1}" {2} data-action-authorize="{FORM_CODE}|PAGING">
+            [@Resources:PageControl,PREVIOUS]
+        </button>
+        <button id="btnNextPage" type="button" class=" btn border"
+                onclick=" event.preventDefault(); authorizeAction(this);" data-action="[PAGING_ACTION]" data-page-index="{3}" {4} data-action-authorize="{FORM_CODE}|PAGING">
+            [@Resources:PageControl,NEXT]
+        </button>
+        <button id="btnLastPage" type="button" class=" btn border"
+                onclick=" event.preventDefault(); authorizeAction(this);" data-action="[PAGING_ACTION]" data-page-index="{5}" {6} data-action-authorize="{FORM_CODE}|PAGING">
+            [@Resources:PageControl,LAST]
+        </button>
+    </div>
+</div>
+
+
+ -->
+
+
+<div class="d-flex flex-column justify-content-center gap-2 align-items-center dld-pagination-container">
+    
+    <div role="group" aria-label="Group B" data-div="true" class="dld-pagination-controls">
+        <button id="btnFirstPage" type="button"
+            class=" btn btn-sm btn-outline-secondary d-inline-flex align-items-center justify-content-center btn-tooltip-pagination"
+            onclick=" event.preventDefault(); authorizeAction(this);" data-action="[PAGING_ACTION]" data-page-index="0"
+            {0} data-action-authorize="{FORM_CODE}|PAGING" data-bs-toggle="tooltip"
+            title="[@Resources:PageControl,FIRST] ">
+            <i class='bx bx-chevrons-left fs-5'></i>
+            <!-- [@Resources:PageControl,FIRST] -->
+        </button>
+        <button id="btnPrevPage" type="button"
+            class=" btn btn-sm btn-outline-secondary d-inline-flex align-items-center justify-content-center  btn-tooltip-pagination"
+            onclick=" event.preventDefault(); authorizeAction(this);" data-action="[PAGING_ACTION]"
+            data-page-index="{1}" {2} data-action-authorize="{FORM_CODE}|PAGING" data-bs-toggle="tooltip"
+            title="[@Resources:PageControl,PREVIOUS]">
+            <i class='bx bx-chevron-left fs-5'></i>
+            <!-- [@Resources:PageControl,PREVIOUS] -->
+        </button>
+        <button id="btnNextPage" type="button"
+            class=" btn btn-sm btn-outline-secondary d-inline-flex align-items-center justify-content-center  btn-tooltip-pagination"
+            onclick=" event.preventDefault(); authorizeAction(this);" data-action="[PAGING_ACTION]"
+            data-page-index="{3}" {4} data-action-authorize="{FORM_CODE}|PAGING" data-bs-toggle="tooltip"
+            title="[@Resources:PageControl,NEXT]">
+            <!-- [@Resources:PageControl,NEXT] -->
+            <i class='bx bx-chevron-right fs-5'></i>
+        </button>
+        <button id="btnLastPage" type="button"
+            class=" btn btn-sm btn-outline-secondary d-inline-flex align-items-center justify-content-center  btn-tooltip-pagination"
+            onclick=" event.preventDefault(); authorizeAction(this);" data-action="[PAGING_ACTION]"
+            data-page-index="{5}" {6} data-action-authorize="{FORM_CODE}|PAGING" data-bs-toggle="tooltip"
+            title="[@Resources:PageControl,LAST]">
+            <!-- [@Resources:PageControl,LAST] -->
+            <i class='bx bx-chevrons-right fs-5'></i>
+        </button>
+    </div>
+    <div class="p-2">
+        <span class=" mb-2  font-medium text-gray-600 fs-6 ">[@Resources:PageControl,SHOWING] {8}
+            [@Resources:PageControl,TO] {9} [@Resources:PageControl,OF] {7} [@Resources:PageControl,RECORDS]</span>
+    </div>
+</div>

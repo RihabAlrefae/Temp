@@ -1,0 +1,166 @@
+﻿
+<div class="card-header mb-4">
+    <h5 class="heading-2 text-brand-primary">[@Resources:ServiceCatalogueResources,SERVICE_CARD_DETAILS]</h5>
+    <small class="text-muted required-alert">
+        [@Resources:CommonLabels,REQUIRED_FIELDS] ( <span class="leftBorderRequired"></span> )
+    </small>
+    <!-- <small class="text-muted required-alert"> [@Resources:CommonLabels,REQUIRED_FIELDS] ( <span class="text-red-500 font-bold">*</span> )</small> -->
+</div>
+
+<div class="card-body collapse show">
+    <div class="row mb-6">
+        <div class="col-md-4 col-12">
+            <div class="form-group">
+                <label class="input-label heading-5 mb-2" for="drpBaseServiceName">[@Resources:ServiceCatalogueResources,BASESERVICENAME] </label>
+                <select class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2" data-required="true" id="drpBaseServiceName" data-lookup="BASE_SERVICES" data-select-option="true"
+                        data-input="BaseServiceID" value="@BaseServiceID" aria-label="Default select example">
+                </select>
+            </div>
+        </div>
+        <div class="col-md-4 col-12">
+
+            <div class="col-12 mb-4">
+                <div class="form-group">
+                    <label class="input-label heading-5 mb-2" for="drpBusinessOwners">[@Resources:ServiceCatalogueResources,SERVICE_BUSINESS_OWNER] </label>
+
+                    <input type="text" id="drpBusinessOwners" data-required="true" class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2"
+                           placeholder="[@Resources:BusinessRequirementsResources,SEARCH_DEP]" autocomplete="off"
+                           data-holder="@BusinessOwnerID"
+                           data-input="BusinessOwnerID" value="@ArabicBusinessOwnerName"
+                           oninput="event.preventDefault(); authorizeAction(this);"
+                           data-action="FILTER_BUSINESS_OWNERS" data-action-authorize="ServiceCatalogueItemEdit|VIEW">
+                    <div id="businessOwnersAutocompleteDropdown" class="autocomplete-dropdown"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-12">
+            <div class="form-group">
+                <label class="input-label heading-5 mb-2" for="txtServiceCode">[@Resources:ServiceCatalogueResources,SERVICE_CODE]</label>
+                <input type="text" class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2" id="txtServiceCode" value="@ServiceCode" data-input="ServiceCode" disabled>
+            </div>
+        </div>
+    </div>
+    <div class="row my-4" style="align-items: center;">
+        <div class="col-md-6 col-12">
+            <div class="form-group mb-6">
+                <label class="input-label heading-5 mb-2" for="txtServiceName">[@Resources:ServiceCatalogueResources,SERVICE_NAME] </label>
+                <input type="text" class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2" id="txtServiceName" value="@ServiceNameArabic" data-input="ServiceNameArabic" maxlength="100" data-required="true" data-pattern="^[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF0-9\u0660-\u0669\u06F0-\u06F9\s]+$">
+            </div>
+        </div>
+
+        <div class="col-md-6 col-12">
+            <div class="form-group mb-6">
+                <label class="input-label heading-5 mb-2" for="txtServiceNameEnglish">[@Resources:ServiceCatalogueResources,SERVICE_NAME_ENGLISH] </label>
+                <button id="btnTranslateServiceName" class=" dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                        onclick="event.preventDefault(); authorizeAction(this);"
+                        data-action="TRANSLATE_CONTENT"
+                        data-action-authorize="ServiceCatalogueItemEdit|EDIT"
+                        data-input-id="txtServiceName"
+                        data-result-id="txtServiceNameEnglish"
+                        type="button">
+                    <i class='bx bx-globe'></i>
+                </button>
+                <input type="text" class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2" id="txtServiceNameEnglish" value="@ServiceNameEnglish" data-input="ServiceNameEnglish" maxlength="100" data-required="true" placeholder="[@Resources:ServiceCatalogueResources,SERVICE_NAME_ENGLISH_PLACEHOLDER]" style="text-align: left; direction: ltr; " data-pattern="^[a-zA-Z0-9_\s]+$">
+            </div>
+        </div>
+    </div>
+    <div class="row my-4" style="align-items: center;">
+        <div class="col-md-6 col-12">
+            <div class="form-group mb-6">
+                <label class="input-label heading-5 mb-2" for="txtServiceDescription">[@Resources:ServiceCatalogueResources,SERVICE_DESCRIPTION] </label>
+                <textarea class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2" id="txtServiceDescription" value="@DescriptionArabic" data-input="DescriptionArabic" rows="7" cols="570" maxlength="1000" placeholder="[@Resources:ServiceCatalogueResources,SERVICE_DESCRIPTION_PLACEHOLDER]" data-required="true" data-pattern="^[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF0-9\u0660-\u0669\u06F0-\u06F9\s]+$">@DescriptionArabic</textarea>
+            </div>
+        </div>
+        <div class="col-md-6 col-12">
+            <div class="form-group mb-6">
+                <label class="input-label heading-5 mb-2" for="txtServiceDescriptionEnglish">[@Resources:ServiceCatalogueResources,SERVICE_DESCRIPTION_ENGLISH] </label>
+                <button id="btnTranslateServiceDescription" class=" dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                        onclick="event.preventDefault(); authorizeAction(this);"
+                        data-action="TRANSLATE_CONTENT"
+                        data-action-authorize="ServiceCatalogueItemEdit|EDIT"
+                        data-input-id="txtServiceDescription"
+                        data-result-id="txtServiceDescriptionEnglish"
+                        type="button">
+                    <i class='bx bx-globe'></i>
+                </button>
+                <textarea class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2" id="txtServiceDescriptionEnglish" value="@DescriptionEnglish" data-input="DescriptionEnglish" rows="7" cols="570" maxlength="1000" placeholder="[@Resources:ServiceCatalogueResources,SERVICE_DESCRIPTION_ENGLISH_PLACEHOLDER]" data-required="true" style="text-align: left; direction: ltr; " data-pattern="^[a-zA-Z0-9_\s]+$">@DescriptionEnglish</textarea>
+            </div>
+        </div>
+    </div>
+    <div class="row my-4">
+        <div class="col-md-4 col-12">
+            <div class="form-group mb-6">
+                <label class="input-label heading-5 mb-2" for="drpServiceClassifications">[@Resources:ServiceCatalogueResources,SERVICE_CLASSIFICATION] </label>
+                <select class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2" data-required="true" id="drpServiceClassifications" data-lookup="SERVICE_CLASSIFICATIONS" data-select-option="true"
+                        data-input="ClassificationID" value="@ClassificationID" aria-label="Default select example">
+                </select>
+            </div>
+        </div>
+        <div class="col-md-4 col-12">
+            <div class="form-group mb-6">
+                <label class="input-label heading-5 mb-2" for="drpServiceTypes">[@Resources:ServiceCatalogueResources,SERVICE_TYPE] </label>
+                <select class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2" data-required="true" id="drpServiceTypes" data-lookup="SERVICE_TYPES" data-select-option="true"
+                        data-input="TypeID" value="@TypeID" aria-label="Default select example">
+                </select>
+            </div>
+        </div>
+        <div class="col-md-4 col-12">
+            <div class="form-group mb-6">
+                <label class="input-label heading-5 mb-2" for="drpServicePackages">[@Resources:ServiceCatalogueResources,SERVICE_PACKAGE] </label>
+                <select class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2" id="drpServicePackages" data-lookup="SERVICE_PACKAGES" data-select-option="true"
+                        data-input="PackegeID" value="@PackegeID" aria-label="Default select example" data-required="true">
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="row my-4">
+        <div class="col-md-4 col-12">
+            <div class="form-group mb-6">
+                <label class="input-label heading-5 mb-2" for="drpServiceModes">[@Resources:ServiceCatalogueResources,SERVICE_MODE] </label>
+                <select class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2" id="drpServiceModes" data-lookup="SERVICE_MODES" data-select-option="true"
+                        data-input="ModeID" value="@ModeID" aria-label="Default select example" data-required="true">
+                </select>
+            </div>
+        </div>
+        <div class="col-md-4 col-12">
+            <div class="form-group mb-6">
+                <label class="input-label heading-5 mb-2" for="drpAVGProcessingTimes">[@Resources:ServiceCatalogueResources,SERVICE_AVG_PROCESSING_TIME] </label>
+                <select class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2" id="drpAVGProcessingTimes" data-lookup="SERVICE_AVGPROCESSINGTIMES" data-select-option="true"
+                        data-input="AvgProcessingTimeID" value="@AvgProcessingTimeID" aria-label="Default select example" data-required="true">
+                </select>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-12">
+            <div class="form-group mb-6">
+                <label class="input-label heading-5 mb-2" for="drpServiceServingTimes">[@Resources:ServiceCatalogueResources,SERVICE_SERVING_TIME] </label>
+                <select class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2" id="drpServiceServingTimes" data-lookup="SERVICE_SERVING_TIMES" data-select-option="true"
+                        data-input="ServingTimeID" value="@ServingTimeID" aria-label="Default select example" data-required="true">
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="row  my-4">
+        <div class="form-check form-check-inline mb-0" style="padding-right: 2.3em;">
+            <input class="form-check-input checkbox me-1" type="checkbox" data-input="IsCritical" value="@IsCritical" id="chkIsCritical"  style="width: 20px; height: 20px;">
+            <label class="input-label heading-5 mb-2" for="chkIsCritical">[@Resources:ServiceCatalogueResources,CRITICAL_SERVICE]</label>
+        </div>
+    </div>
+
+</div>
+<div class="card-footer text-center mt-3" >
+
+    <div id="divactions" class="d-flex justify-content-center align-items-center gap-2">
+        <button id="btnSaveServiceBasicDetails" class="dld-btn dld-btn-secondary dld-btn-md"
+                onclick="event.preventDefault(); authorizeAction(this);"
+                data-action="EDIT" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button">
+            [@Resources:CommonLabels,SAVE]
+            <i class="bx bx-save fs-5"></i>
+
+        </button>
+        <a class="btn btn-secondary dld-btn dld-btn-md rounded-sm" href="MainView.html?o=ServiceCatalogueList" data-action="VIEW" data-action-authorize="ServiceCatalogueItemEdit|VIEW">
+            [@Resources:CommonLabels,BACK]
+            <i class='bx  bx-arrow-left-stroke-circle fs-5'></i>
+        </a>
+    </div>
+</div>

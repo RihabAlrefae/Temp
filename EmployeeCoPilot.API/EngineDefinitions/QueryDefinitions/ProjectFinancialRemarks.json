@@ -1,0 +1,25 @@
+{
+  "Code": "ProjectFinancialRemarks",
+  "QueryStatementSource": "TrustAccount\\ProjectFinancialRemarks.txt",
+  "BasicQueryStatement": "",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "Horizontal": "False",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "PROJ_NUM",
+      "PlaceHolder": "",
+      "FilterStatement": " AND (PROJ.PROJECT_NUMBER = [VALUE]) ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+    {
+        "Key": "USER_PROFILE",
+        "ValueAr": "ملف تعريف المستخدم",
+        "ValueEn": "User Profile"
+    },
+    {
+        "Key": "USER_NAME",
+        "ValueAr": "اسم المستخدم",
+        "ValueEn": "User Name"
+    },
+    {
+        "Key": "EMAIL",
+        "ValueAr": "الايميل",
+        "ValueEn": "Email"
+    },
+    {
+        "Key": "FULL_NAME",
+        "ValueAr": "الاسم الكامل",
+        "ValueEn": "Full Name"
+    },
+    {
+        "Key": "ROLES",
+        "ValueAr": "الصلاحيات في النظام",
+        "ValueEn": "Roles In System"
+    },
+    {
+        "Key": "ROLE",
+        "ValueAr": "اسم الصلاحية",
+        "ValueEn": "Role Name"
+    }
+]

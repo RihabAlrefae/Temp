@@ -1,0 +1,13 @@
+POST https://localhost:7204/InspectionVisitRequests/GetInspectionVisitCriteriasByInstance
+userprofile: gKocyVjrpdgG1iZcC63t7JRiP8rQ/4T2VqgcCoVowM67mIrlFPndqOgWpbwLg57H
+Content-Type: application/json
+
+
+{
+  "formEncoder":"SNmACd/zx2/TL83ipHt/ZizgRayWO4LZQ3/6tMxOTYlZ6qahpwMmnD24X4spLvIS9Ke/QorQth1LF9Wg9z4wjacg6s0CA/BXGUcqyeLzXtzJWR4AVli6/rW37sYKSj1x",
+  "applicationFormComponentId":138,
+  "objectId":"",
+  "pageIndex":0,
+  "pageSize":10,
+  "commonRequestMessage":""
+}

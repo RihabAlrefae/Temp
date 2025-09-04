@@ -1,0 +1,23 @@
+{
+  "Code": "ProjectLandsSummary",
+  "QueryStatementSource": "TrustAccount\\ProjectLandsSummary.txt",
+  "BasicQueryStatement": "",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "bar",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "PROJ_NUMBER",
+      "FilterStatement": " AND (MASTER_PROP.project_number = [VALUE] ) ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

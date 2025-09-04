@@ -1,0 +1,216 @@
+﻿select  1 AS APPLICATION_ID,'EJARI' AS BUSINESS_LINE_NAME,
+COUNT(CASE WHEN ReferenceNumber IS NULL THEN 1 END) 
+as UNDER_AUDITING, 
+COUNT(CASE WHEN ReferenceNumber IS NOT NULL THEN 1 END) 
+as IN_QUEUE,
+    COUNT(CASE WHEN ReferenceNumber IS NULL THEN 1 END) 
+    + COUNT(CASE WHEN ReferenceNumber IS NOT NULL THEN 1 END) AS TOTAL
+        from (
+SELECT DISTINCT TC.TC_REQUESTNO               AS ReferenceNumber,
+                         'Contract Termination'        AS TransactionTypeEN,
+                         'إنهاء العقد'       AS TransactionTypeAR,
+                         TC.ACTUAL_TERMINATION_DATE    AS ReceivedOn,
+                         TO_CHAR (UAP.FIRST_NAME)      AS SenderNameEn,
+                         TO_CHAR (UAP.FIRST_NAME_AR)   AS SenderNameAr,
+                         'Tenant'                      AS senderTypeEN,
+                         'المستأجر'            AS senderTypeAR,
+                         ''                            AS UserNameEn,
+                         ''                            AS UserNameAr,
+                         'Auditor'                     AS UserTypeEn,
+                         'المدقق'                AS UserTypeAr,
+                         'In progress: Under Audit'        AS stateEn,
+                         'جاري التدقيق' AS stateAr
+           FROM EJARIN.TC_CERTIFICATE TC
+                INNER JOIN SSO.USER_ACCOUNTS TerminatedByUA
+                   ON TerminatedByUA.USER_ACCOUNT_ID = TC.TERMINATED_BY
+                INNER JOIN SSO.USER_IN_TYPES UNTypes
+                   ON UNTypes.USER_ACCOUNT_ID =
+                         TerminatedByUA.USER_ACCOUNT_ID
+                INNER JOIN SSO.PARENT_USER_IN_APPLICATION PU
+                   ON     PU.USER_ACCOUNT_ID = TerminatedByUA.USER_ACCOUNT_ID
+                      AND pu.APPLICATION_id = 1
+                INNER JOIN sso.USER_ACCOUNTS UAP
+                   ON UAP.USER_ACCOUNT_ID = PU.PARENT_USER_ACCOUNT_ID
+          WHERE     1 = 1
+                AND TC.TC_CERTIFICITATE_STATUS = 10
+                AND UNTYPES.USER_TYPE_ID IN (9, 10) AND EXTRACT(YEAR FROM TC.ACTUAL_TERMINATION_DATE) > =2025
+                AND (   TC.TERMINATED_BY != TC.TERMINATION_ACCEPTED_BY
+                     OR TC.TERMINATION_ACCEPTED_BY IS NULL)
+         UNION ALL
+         SELECT DISTINCT
+                iM.REQUEST_NUMBER                   AS ReferenceNumber,
+                'Initial Management'                AS TransactionTypeEN,
+                'الموافقة المبدئية' AS TransactionTypeAR,
+                iM.REQUEST_DATE                     AS ReceivedOn,
+                TO_CHAR (P.NAME_EN)                 AS SenderNameEn,
+                TO_CHAR (P.NAME_AR)                 AS SenderNameAr,
+                'Management Company'                AS senderTypeEN,
+                'شركة إدارة'               AS senderTypeAR,
+                ''                                  AS UserNameEn,
+                ''                                  AS UserNameAr,
+                'Auditor'                           AS UserTypeEn,
+                'المدقق'                      AS UserTypeAr,
+                'In progress: Under Audit'        AS stateEn,
+                         'جاري التدقيق' AS stateAr
+--                'Pending for Approval'              AS stateEn,
+--                'الموافقة معلقة'       AS stateAr
+           FROM EJARIN.INITIAL_MANAGEMENT_REQUESTS iM
+                INNER JOIN EJARIN.INITIAL_MANAGEMENT_PROPERTIES imp
+                   ON IMP.INITIAL_MANAGEMENT_REQUEST_ID =
+                         IM.INITIAL_MANAGEMENT_REQUEST_ID
+                INNER JOIN EJARIN.PROPERTIES PR
+                   ON PR.PROPERTY_ID = IMP.PROPERTY_ID
+                LEFT JOIN EJARIN.PARTICIPANTS P
+                   ON iM.MANAGEMENT_COMPANY_ID = P.PARTICIPANT_ID
+          WHERE     1 = 1
+                AND IM.REQUEST_STATUS_ID = 1 AND EXTRACT (YEAR FROM iM.REQUEST_DATE) >=2025
+         UNION ALL
+         SELECT DISTINCT mc.CONTRACT_NUMBER            AS ReferenceNumber,
+                         'Management Contract'         AS TransactionTypeEN,
+                         'عقد إدارة'           AS TransactionTypeAR,
+                         mc.CREATION_DATE              AS ReceivedOn,
+                         TO_CHAR (P.NAME_EN)           AS SenderNameEn,
+                         TO_CHAR (P.NAME_AR)           AS SenderNameAr,
+                         'Management Company'          AS senderTypeEN,
+                         'شركة إدارة'         AS senderTypeAR,
+                         ''                            AS UserNameEn,
+                         ''                            AS UserNameAr,
+                         'Auditor'                     AS UserTypeEn,
+                         'المدقق'                AS UserTypeAr,
+'In progress: Under Audit'        AS stateEn,
+                         'جاري التدقيق' AS stateAr                         
+--                         'Pending for Approval'        AS stateEn,
+--                         'الموافقة معلقة' AS stateAr
+           FROM ejarin.MANAGEMENT_CONTRACT mc
+                INNER JOIN EJARIN.PARTICIPANTS P
+                   ON mc.MANAGEMENT_COMP_ID = P.PARTICIPANT_ID
+          WHERE     1 = 1
+                AND MC.CONTRACT_STATUS = 1 AND EXTRACT (YEAR FROM mc.CREATION_DATE) >=2025
+         UNION ALL
+         SELECT DISTINCT mc.CONTRACT_NUMBER             AS ReferenceNumber,
+                         'Management Contract'          AS TransactionTypeEN,
+                         'عقد إدارة'            AS TransactionTypeAR,
+                         MCterm.ACTUAL_TERMINATION_DATE AS ReceivedOn,
+                         TO_CHAR (P.NAME_EN)            AS SenderNameEn,
+                         TO_CHAR (P.NAME_AR)            AS SenderNameAr,
+                         'Management Company'           AS senderTypeEN,
+                         'شركة إدارة'          AS senderTypeAR,
+                         ''                             AS UserNameEn,
+                         ''                             AS UserNameAr,
+                         'Auditor'                      AS UserTypeEn,
+                         'المدقق'                 AS UserTypeAr,
+                         'In progress: Under Audit'        AS stateEn,
+                         'جاري التدقيق' AS stateAr
+--                         'Pending for Approval'         AS stateEn,
+--                         'الموافقة معلقة'  AS stateAr
+           FROM ejarin.MANAGEMENT_CONTRACT mc
+                INNER JOIN EJARIN.PARTICIPANTS P
+                   ON mc.MANAGEMENT_COMP_ID = P.PARTICIPANT_ID
+                INNER JOIN EJARIN.MC_TERMINATION MCterm
+                   ON MCTERM.MANAGEMENT_CONTRACT_ID =
+                         MC.MANAGEMENT_CONTRACT_ID
+          WHERE     1 = 1
+                AND MC.CONTRACT_STATUS = 6
+                AND mc.PROPERTY_TYPE_ID IN (2, 4) AND EXTRACT (YEAR FROM MCterm.ACTUAL_TERMINATION_DATE) >=2025
+         UNION ALL
+         SELECT DISTINCT
+                rv.REQUEST_NUMBER             AS ReferenceNumber,
+                'Rental Evaluation'           AS TransactionTypeEN,
+                'تقييم الايجار' AS TransactionTypeAR,
+                rv.CREATION_DATE              AS ReceivedOn,
+                (CASE
+                    WHEN rvpf.MANGEMENT_COMP_NAME_EN IS NOT NULL
+                    THEN
+                       TO_CHAR (rvpf.MANGEMENT_COMP_NAME_EN)
+                    ELSE
+                       TO_CHAR (rvpf.PART_NAME_EN)
+                 END)
+                   AS SenderNameEn,
+                (CASE
+                    WHEN rvpf.MANGEMENT_COMP_NAME_AR IS NOT NULL
+                    THEN
+                       TO_CHAR (rvpf.MANGEMENT_COMP_NAME_AR)
+                    ELSE
+                       TO_CHAR (rvpf.PART_NAME_AR)
+                 END)
+                   AS SenderNameAr,
+                (CASE
+                    WHEN rvpf.MANGEMENT_COMP_NAME_EN IS NOT NULL
+                    THEN
+                       'Management Company'
+                    ELSE
+                       'Owner'
+                 END)
+                   AS senderTypeEN,
+                (CASE
+                    WHEN rvpf.MANGEMENT_COMP_NAME_EN IS NOT NULL
+                    THEN
+                       'شركة إدارة'
+                    ELSE
+                       'المالك'
+                 END)
+                   AS senderTypeAR,
+                ''                            AS UserNameEn,
+                ''                            AS UserNameAr,
+                (CASE
+                    WHEN (rv.REQUEST_STATUS_ID = 3 AND rv.AUDIT_STATUS_ID = 2)
+                    THEN
+                       'Evaluator'
+                    ELSE
+                       'Auditor'
+                 END)
+                   AS UserTypeEn,
+                (CASE
+                    WHEN (rv.REQUEST_STATUS_ID = 3 AND rv.AUDIT_STATUS_ID = 2)
+                    THEN
+                       'المدقق'
+                    ELSE
+                       'المدقق'
+                 END)
+                   AS UserTypeAr,
+                   'In progress: Under Audit'        AS stateEn,
+                         'جاري التدقيق' AS stateAr
+--                TO_CHAR (rvrs.NAME_EN)        AS stateEn,
+--                TO_CHAR (rvrs.NAME_AR)        AS stateAr
+           FROM ejarin.RV_requests rv
+                INNER JOIN EJARIN.RV_REQUEST_STATUSES rvrs
+                   ON rv.REQUEST_STATUS_ID = rvrs.REQUEST_STATUS_ID
+                LEFT JOIN EJARIN.RV_REQUEST_USER_PROFILE rvpf
+                   ON rvpf.USER_PROFILE_ID = rv.USER_PROFILE_ID
+                LEFT JOIN EJARIN.RV_AUDIT_STATUSES rvas
+                   ON rvas.AUDIT_STATUS_ID = rv.AUDIT_STATUS_ID
+          WHERE     1 = 1                     --and rve.REQUEST_ID is not null
+                AND (   (rv.REQUEST_STATUS_ID = 3 AND rv.AUDIT_STATUS_ID = 2)
+                     OR (rv.REQUEST_STATUS_ID = 1 AND rv.AUDIT_STATUS_ID = 1))
+               AND EXTRACT (YEAR FROM rv.CREATION_DATE) >=2025
+         UNION ALL
+         SELECT DISTINCT RR.TICKET_NUMBER              AS ReferenceNumber,
+                         'Registration Request'        AS TransactionTypeEN,
+                         'طلبات التسجيل'   AS TransactionTypeAR,
+                         RR.CREATEDATE                 AS ReceivedOn,
+                         RR.NAME_EN                    AS SenderNameEn,
+                         RR.NAME_AR                    AS SenderNameAr,
+                         rtype.NAME_EN                 AS senderTypeEN,
+                         rtype.NAME_AR                 AS senderTypeAR,
+                         ''                            AS UserNameEn,
+                         ''                            AS UserNameAr,
+                         'Auditor'                     AS UserTypeEn,
+                         'المدقق'                AS UserTypeAr,
+                         'In progress: Under Audit'        AS stateEn,
+                         'جاري التدقيق' AS stateAr
+--                         'Pending for Approval'        AS stateEn,
+--                         'الموافقة معلقة' AS stateAr
+           FROM EJARIN.REGISTRATION_REQUEST RR
+                INNER JOIN EJARIN.REGISTRATION_REQUEST_TYPES rtype
+                   ON rtype.PID = RR.REQUEST_TYPE
+          WHERE     1 = 1
+                AND RR.REQUEST_TYPE IN (0,
+                                        1,
+                                        2,
+                                        3,
+                                        11)
+                AND RR.REQUEST_STATUS IN (0)
+                AND RR.TICKET_NUMBER IS NOT NULL
+                AND NVL (RR.REGISTRATION_SOURCE, 0) IN (0, 1)
+                AND EXTRACT (YEAR FROM RR.CREATEDATE) >=2025
+                )

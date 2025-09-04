@@ -1,0 +1,35 @@
+{
+  "Code": "DeveloperGeneralEnquiry",
+  "BasicQueryStatement": "SELECT name_ar AS DEVELOPER_NAME_AR, name_en, developer_number FROM dldtabu.developer DEV INNER JOIN dldtabu.participants PART ON DEV.participant_id = PART.participant_id WHERE 1 = 1 [WHERE_CLAUSE]",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(ROOT_PI.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": " TRUNC(TO_DATE('2024-09-27', 'YYYY-MM-DD')) AND TRUNC(TO_DATE('2024-09-27', 'YYYY-MM-DD')) ",
+        "IsRequired": "false"
+      }
+    },
+    {
+      "Code": "DEV_NUMBER",
+      "FilterStatement": " AND (DEV.Developer_number = [VALUE] ) ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

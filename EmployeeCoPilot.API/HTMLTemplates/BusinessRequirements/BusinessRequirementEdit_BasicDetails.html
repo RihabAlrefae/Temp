@@ -1,0 +1,79 @@
+﻿<div class="card-header">
+    <div class="d-flex justify-content-between">
+        <div class="p-2 mt-2 d-flex" style="border-right: rgb(105, 108, 255) 4px solid;">
+            <span class="fw-bolder">[@Resources:BusinessTasksResources,TASK_DETAILS]</span>
+        </div>
+        <div>
+            <button id="btnSaveBasicDetails" class="btn btn-sm btn-primary"
+                    onclick="event.preventDefault(); authorizeAction(this);"
+                    data-action="EDIT" data-action-authorize="BusinessRequirementEdit|EDIT" type="button">
+                <i class="bx bx-save"></i>
+            </button>
+            <a class="btn btn-sm btn-dark" href="MainView.html">
+                <span class="text-white icon-base bx bx-log-out-circle icon-md"></span>
+            </a>
+        </div>
+    </div>
+</div>
+<div class="card-body">
+    <div class="row">
+        <div class="col-lg-8 col-md-6 col-12">
+            <div class="form-group mb-6">
+                <label class="form-label" for="txtBusinessRequirementTitle">[@Resources:BusinessRequirementsResources,BUSINESS_REQUIREMENT_TITLE]</label>
+                <input type="text" class="form-control" id="txtBusinessRequirementTitle" value="@Title" data-input="Title" data-required="true">
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12">
+            <div class="form-group mb-6">
+                <label class="form-label" for="drpPriorities">[@Resources:BusinessTasksResources,TASK_PRIORITY]</label>
+                <select class="form-control" data-required="true" id="drpPriorities" data-lookup="TASKS_PRIORITY" data-select-option="true"
+                        data-input="BusinessRequirementPriorityID" value="@BusinessRequirementPriorityID" aria-label="Default select example">
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="form-group mb-6">
+        <label class="form-label" for="txtTaskTitle">[@Resources:BusinessRequirementsResources,DESCRIPTION]</label>
+        <textarea class="form-control" id="txtBusinessRequirementDescription" value="@Description" data-input="Description" rows="7" cols="570" maxlength="4000">@Description</textarea>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-4 col-md-4 col-12">
+            <div class="form-group mb-6">
+                <label class="form-label" for="businessRequirementSector">[@Resources:BusinessRequirementsResources,SECTOR]</label>
+                <input type="text" id="businessRequirementSector" data-required="true" class="form-control" placeholder="[@Resources:BusinessRequirementsResources,SEARCH_SECTOR]" autocomplete="off" data-holder="@RequestedFromSectorID"
+                       data-input="RequestedFromSectorID" value="@ArabicSectorName"
+                       onfocus="event.preventDefault(); authorizeAction(this);"
+                       onkeyup="event.preventDefault(); authorizeAction(this);"
+                       data-action="SERACH_SECTORS" data-action-authorize="BusinessRequirementEdit|EDIT">
+                <div id="sectorAutocompleteDropdown" class="autocomplete-dropdown"></div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-12">
+            <div class="form-group mb-6">
+                <label class="form-label" for="businessRequirementDepartment">[@Resources:BusinessRequirementsResources,DEPARTMENT]</label>
+                <input type="text" id="businessRequirementDepartment" data-required="true" class="form-control" placeholder="[@Resources:BusinessRequirementsResources,SEARCH_DEP]" autocomplete="off" data-holder="@RequestedFromDepartmentID"
+                       data-input="RequestedFromDepartmentID" value="@ArabicDepartmentName"
+                       onfocus="event.preventDefault(); authorizeAction(this);"
+                       onkeyup="event.preventDefault(); authorizeAction(this);"
+                       data-action="SERACH_DEPARTMENTS" data-action-authorize="BusinessRequirementEdit|EDIT">
+                <div id="departmentAutocompleteDropdown" class="autocomplete-dropdown"></div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-12">
+            <div class="form-group mb-6">
+                <label class="form-label" for="businessRequirementSection">[@Resources:BusinessRequirementsResources,SECTION]</label>
+                <input type="text" id="businessRequirementSection" class="form-control" placeholder="[@Resources:BusinessRequirementsResources,SEARCH_SECTION]" autocomplete="off" data-holder="@RequestedFromSectionID"
+                       data-input="RequestedFromSectionID" value="@ArabicSectionName"
+                       onfocus="event.preventDefault(); authorizeAction(this);"
+                       onkeyup="event.preventDefault(); authorizeAction(this);"
+                       data-action="SERACH_SECTIONS" data-action-authorize="BusinessRequirementEdit|EDIT">
+                <div id="sectionAutocompleteDropdown" class="autocomplete-dropdown"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+

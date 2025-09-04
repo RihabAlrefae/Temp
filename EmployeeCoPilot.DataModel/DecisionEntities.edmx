@@ -1,0 +1,651 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="DecisionSystemModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="SystemCards">
+          <Key>
+            <PropertyRef Name="SystemCardID" />
+          </Key>
+          <Property Name="SystemCardID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="HTMLPath" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="QueryCode" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="CreatedByUserAccountID" Type="int" Nullable="false" />
+          <Property Name="CreationDate" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedByUserAccountID" Type="int" Nullable="false" />
+          <Property Name="ModificationDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SystemRoleCards">
+          <Key>
+            <PropertyRef Name="SystemRoleCardID" />
+          </Key>
+          <Property Name="SystemRoleCardID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SystemRoleID" Type="int" Nullable="false" />
+          <Property Name="SystemCardID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SystemRoles">
+          <Key>
+            <PropertyRef Name="SystemRoleID" />
+          </Key>
+          <Property Name="SystemRoleID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="CreatedByUserAccountID" Type="int" Nullable="false" />
+          <Property Name="CreationDate" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedByUserAccountID" Type="int" Nullable="false" />
+          <Property Name="ModificationDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="UserAccounts">
+          <Key>
+            <PropertyRef Name="UserAccountID" />
+          </Key>
+          <Property Name="UserAccountID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Username" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="CreatedByUserAccountID" Type="int" Nullable="false" />
+          <Property Name="CreationDate" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedByUserAccountID" Type="int" Nullable="false" />
+          <Property Name="ModificationDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="UserInSystemRoles">
+          <Key>
+            <PropertyRef Name="UserInSystemRoleID" />
+          </Key>
+          <Property Name="UserInSystemRoleID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserAccountID" Type="int" Nullable="false" />
+          <Property Name="SystemRoleID" Type="int" Nullable="false" />
+          <Property Name="CreatedByUserAccountID" Type="int" Nullable="false" />
+          <Property Name="CreationDate" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedByUserAccountID" Type="int" Nullable="false" />
+          <Property Name="ModificationDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_SystemCards_UserAccounts">
+          <End Role="UserAccounts" Type="Self.UserAccounts" Multiplicity="1" />
+          <End Role="SystemCards" Type="Self.SystemCards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccounts">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="SystemCards">
+              <PropertyRef Name="CreatedByUserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SystemCards_UserAccounts1">
+          <End Role="UserAccounts" Type="Self.UserAccounts" Multiplicity="1" />
+          <End Role="SystemCards" Type="Self.SystemCards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccounts">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="SystemCards">
+              <PropertyRef Name="ModifiedByUserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SystemRoleCards_SystemCards">
+          <End Role="SystemCards" Type="Self.SystemCards" Multiplicity="1" />
+          <End Role="SystemRoleCards" Type="Self.SystemRoleCards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SystemCards">
+              <PropertyRef Name="SystemCardID" />
+            </Principal>
+            <Dependent Role="SystemRoleCards">
+              <PropertyRef Name="SystemCardID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SystemRoleCards_SystemRoles">
+          <End Role="SystemRoles" Type="Self.SystemRoles" Multiplicity="1" />
+          <End Role="SystemRoleCards" Type="Self.SystemRoleCards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SystemRoles">
+              <PropertyRef Name="SystemRoleID" />
+            </Principal>
+            <Dependent Role="SystemRoleCards">
+              <PropertyRef Name="SystemRoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SystemRoles_UserAccounts">
+          <End Role="UserAccounts" Type="Self.UserAccounts" Multiplicity="1" />
+          <End Role="SystemRoles" Type="Self.SystemRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccounts">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="SystemRoles">
+              <PropertyRef Name="CreatedByUserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SystemRoles_UserAccounts1">
+          <End Role="UserAccounts" Type="Self.UserAccounts" Multiplicity="1" />
+          <End Role="SystemRoles" Type="Self.SystemRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccounts">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="SystemRoles">
+              <PropertyRef Name="ModifiedByUserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserAccounts_UserAccounts">
+          <End Role="UserAccounts" Type="Self.UserAccounts" Multiplicity="1" />
+          <End Role="UserAccounts1" Type="Self.UserAccounts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccounts">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="UserAccounts1">
+              <PropertyRef Name="CreatedByUserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserAccounts_UserAccounts2">
+          <End Role="UserAccounts" Type="Self.UserAccounts" Multiplicity="1" />
+          <End Role="UserAccounts1" Type="Self.UserAccounts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccounts">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="UserAccounts1">
+              <PropertyRef Name="ModifiedByUserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserInSystemRoles_UserAccounts">
+          <End Role="UserAccounts" Type="Self.UserAccounts" Multiplicity="1" />
+          <End Role="UserInSystemRoles" Type="Self.UserInSystemRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccounts">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="UserInSystemRoles">
+              <PropertyRef Name="UserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserInSystemRoles_UserAccounts1">
+          <End Role="UserAccounts" Type="Self.UserAccounts" Multiplicity="1" />
+          <End Role="UserInSystemRoles" Type="Self.UserInSystemRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccounts">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="UserInSystemRoles">
+              <PropertyRef Name="CreatedByUserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserInSystemRoles_UserAccounts2">
+          <End Role="UserAccounts" Type="Self.UserAccounts" Multiplicity="1" />
+          <End Role="UserInSystemRoles" Type="Self.UserInSystemRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccounts">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="UserInSystemRoles">
+              <PropertyRef Name="ModifiedByUserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserInSystemRoles_UserInSystemRoles">
+          <End Role="SystemRoles" Type="Self.SystemRoles" Multiplicity="1" />
+          <End Role="UserInSystemRoles" Type="Self.UserInSystemRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SystemRoles">
+              <PropertyRef Name="SystemRoleID" />
+            </Principal>
+            <Dependent Role="UserInSystemRoles">
+              <PropertyRef Name="SystemRoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DecisionSystemModelStoreContainer">
+          <EntitySet Name="SystemCards" EntityType="Self.SystemCards" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SystemRoleCards" EntityType="Self.SystemRoleCards" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SystemRoles" EntityType="Self.SystemRoles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserAccounts" EntityType="Self.UserAccounts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserInSystemRoles" EntityType="Self.UserInSystemRoles" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_SystemCards_UserAccounts" Association="Self.FK_SystemCards_UserAccounts">
+            <End Role="UserAccounts" EntitySet="UserAccounts" />
+            <End Role="SystemCards" EntitySet="SystemCards" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SystemCards_UserAccounts1" Association="Self.FK_SystemCards_UserAccounts1">
+            <End Role="UserAccounts" EntitySet="UserAccounts" />
+            <End Role="SystemCards" EntitySet="SystemCards" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SystemRoleCards_SystemCards" Association="Self.FK_SystemRoleCards_SystemCards">
+            <End Role="SystemCards" EntitySet="SystemCards" />
+            <End Role="SystemRoleCards" EntitySet="SystemRoleCards" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SystemRoleCards_SystemRoles" Association="Self.FK_SystemRoleCards_SystemRoles">
+            <End Role="SystemRoles" EntitySet="SystemRoles" />
+            <End Role="SystemRoleCards" EntitySet="SystemRoleCards" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SystemRoles_UserAccounts" Association="Self.FK_SystemRoles_UserAccounts">
+            <End Role="UserAccounts" EntitySet="UserAccounts" />
+            <End Role="SystemRoles" EntitySet="SystemRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SystemRoles_UserAccounts1" Association="Self.FK_SystemRoles_UserAccounts1">
+            <End Role="UserAccounts" EntitySet="UserAccounts" />
+            <End Role="SystemRoles" EntitySet="SystemRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserAccounts_UserAccounts" Association="Self.FK_UserAccounts_UserAccounts">
+            <End Role="UserAccounts" EntitySet="UserAccounts" />
+            <End Role="UserAccounts1" EntitySet="UserAccounts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserAccounts_UserAccounts2" Association="Self.FK_UserAccounts_UserAccounts2">
+            <End Role="UserAccounts" EntitySet="UserAccounts" />
+            <End Role="UserAccounts1" EntitySet="UserAccounts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserInSystemRoles_UserAccounts" Association="Self.FK_UserInSystemRoles_UserAccounts">
+            <End Role="UserAccounts" EntitySet="UserAccounts" />
+            <End Role="UserInSystemRoles" EntitySet="UserInSystemRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserInSystemRoles_UserAccounts1" Association="Self.FK_UserInSystemRoles_UserAccounts1">
+            <End Role="UserAccounts" EntitySet="UserAccounts" />
+            <End Role="UserInSystemRoles" EntitySet="UserInSystemRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserInSystemRoles_UserAccounts2" Association="Self.FK_UserInSystemRoles_UserAccounts2">
+            <End Role="UserAccounts" EntitySet="UserAccounts" />
+            <End Role="UserInSystemRoles" EntitySet="UserInSystemRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserInSystemRoles_UserInSystemRoles" Association="Self.FK_UserInSystemRoles_UserInSystemRoles">
+            <End Role="SystemRoles" EntitySet="SystemRoles" />
+            <End Role="UserInSystemRoles" EntitySet="UserInSystemRoles" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DecisionSystemModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="UserAccount">
+          <Key>
+            <PropertyRef Name="UserAccountID" />
+          </Key>
+          <Property Name="UserAccountID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Username" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Email" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedByUserAccountID" Type="Int32" Nullable="false" />
+          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedByUserAccountID" Type="Int32" Nullable="false" />
+          <Property Name="ModificationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="SystemCards" Relationship="DecisionSystemModel.FK_SystemCards_UserAccounts" FromRole="UserAccount" ToRole="SystemCard" />
+          <NavigationProperty Name="SystemCards1" Relationship="DecisionSystemModel.FK_SystemCards_UserAccounts1" FromRole="UserAccount" ToRole="SystemCard" />
+          <NavigationProperty Name="SystemRoles" Relationship="DecisionSystemModel.FK_SystemRoles_UserAccounts" FromRole="UserAccount" ToRole="SystemRole" />
+          <NavigationProperty Name="SystemRoles1" Relationship="DecisionSystemModel.FK_SystemRoles_UserAccounts1" FromRole="UserAccount" ToRole="SystemRole" />
+          <NavigationProperty Name="UserAccounts1" Relationship="DecisionSystemModel.FK_UserAccounts_UserAccounts" FromRole="UserAccount" ToRole="UserAccount1" />
+          <NavigationProperty Name="UserAccount1" Relationship="DecisionSystemModel.FK_UserAccounts_UserAccounts" FromRole="UserAccount1" ToRole="UserAccount" />
+          <NavigationProperty Name="UserAccounts11" Relationship="DecisionSystemModel.FK_UserAccounts_UserAccounts2" FromRole="UserAccount" ToRole="UserAccount1" />
+          <NavigationProperty Name="UserAccount2" Relationship="DecisionSystemModel.FK_UserAccounts_UserAccounts2" FromRole="UserAccount1" ToRole="UserAccount" />
+          <NavigationProperty Name="UserInSystemRoles" Relationship="DecisionSystemModel.FK_UserInSystemRoles_UserAccounts" FromRole="UserAccount" ToRole="UserInSystemRole" />
+          <NavigationProperty Name="UserInSystemRoles1" Relationship="DecisionSystemModel.FK_UserInSystemRoles_UserAccounts1" FromRole="UserAccount" ToRole="UserInSystemRole" />
+          <NavigationProperty Name="UserInSystemRoles2" Relationship="DecisionSystemModel.FK_UserInSystemRoles_UserAccounts2" FromRole="UserAccount" ToRole="UserInSystemRole" />
+        </EntityType>
+        <EntityContainer Name="DecisionSystemEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="UserAccounts" EntityType="Self.UserAccount" />
+          <EntitySet Name="SystemCards" EntityType="DecisionSystemModel.SystemCard" />
+          <EntitySet Name="SystemRoleCards" EntityType="DecisionSystemModel.SystemRoleCard" />
+          <EntitySet Name="SystemRoles" EntityType="DecisionSystemModel.SystemRole" />
+          <EntitySet Name="UserInSystemRoles" EntityType="DecisionSystemModel.UserInSystemRole" />
+          <AssociationSet Name="FK_SystemCards_UserAccounts" Association="DecisionSystemModel.FK_SystemCards_UserAccounts">
+            <End Role="UserAccount" EntitySet="UserAccounts" />
+            <End Role="SystemCard" EntitySet="SystemCards" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SystemCards_UserAccounts1" Association="DecisionSystemModel.FK_SystemCards_UserAccounts1">
+            <End Role="UserAccount" EntitySet="UserAccounts" />
+            <End Role="SystemCard" EntitySet="SystemCards" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SystemRoleCards_SystemCards" Association="DecisionSystemModel.FK_SystemRoleCards_SystemCards">
+            <End Role="SystemCard" EntitySet="SystemCards" />
+            <End Role="SystemRoleCard" EntitySet="SystemRoleCards" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SystemRoleCards_SystemRoles" Association="DecisionSystemModel.FK_SystemRoleCards_SystemRoles">
+            <End Role="SystemRole" EntitySet="SystemRoles" />
+            <End Role="SystemRoleCard" EntitySet="SystemRoleCards" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SystemRoles_UserAccounts" Association="DecisionSystemModel.FK_SystemRoles_UserAccounts">
+            <End Role="UserAccount" EntitySet="UserAccounts" />
+            <End Role="SystemRole" EntitySet="SystemRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SystemRoles_UserAccounts1" Association="DecisionSystemModel.FK_SystemRoles_UserAccounts1">
+            <End Role="UserAccount" EntitySet="UserAccounts" />
+            <End Role="SystemRole" EntitySet="SystemRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserInSystemRoles_UserInSystemRoles" Association="DecisionSystemModel.FK_UserInSystemRoles_UserInSystemRoles">
+            <End Role="SystemRole" EntitySet="SystemRoles" />
+            <End Role="UserInSystemRole" EntitySet="UserInSystemRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserAccounts_UserAccounts" Association="DecisionSystemModel.FK_UserAccounts_UserAccounts">
+            <End Role="UserAccount" EntitySet="UserAccounts" />
+            <End Role="UserAccount1" EntitySet="UserAccounts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserAccounts_UserAccounts2" Association="DecisionSystemModel.FK_UserAccounts_UserAccounts2">
+            <End Role="UserAccount" EntitySet="UserAccounts" />
+            <End Role="UserAccount1" EntitySet="UserAccounts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserInSystemRoles_UserAccounts" Association="DecisionSystemModel.FK_UserInSystemRoles_UserAccounts">
+            <End Role="UserAccount" EntitySet="UserAccounts" />
+            <End Role="UserInSystemRole" EntitySet="UserInSystemRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserInSystemRoles_UserAccounts1" Association="DecisionSystemModel.FK_UserInSystemRoles_UserAccounts1">
+            <End Role="UserAccount" EntitySet="UserAccounts" />
+            <End Role="UserInSystemRole" EntitySet="UserInSystemRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserInSystemRoles_UserAccounts2" Association="DecisionSystemModel.FK_UserInSystemRoles_UserAccounts2">
+            <End Role="UserAccount" EntitySet="UserAccounts" />
+            <End Role="UserInSystemRole" EntitySet="UserInSystemRoles" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="SystemCard">
+          <Key>
+            <PropertyRef Name="SystemCardID" />
+          </Key>
+          <Property Name="SystemCardID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="HTMLPath" Type="String" Nullable="false" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="QueryCode" Type="String" Nullable="false" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedByUserAccountID" Type="Int32" Nullable="false" />
+          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedByUserAccountID" Type="Int32" Nullable="false" />
+          <Property Name="ModificationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="UserAccount" Relationship="DecisionSystemModel.FK_SystemCards_UserAccounts" FromRole="SystemCard" ToRole="UserAccount" />
+          <NavigationProperty Name="UserAccount1" Relationship="DecisionSystemModel.FK_SystemCards_UserAccounts1" FromRole="SystemCard" ToRole="UserAccount" />
+          <NavigationProperty Name="SystemRoleCards" Relationship="DecisionSystemModel.FK_SystemRoleCards_SystemCards" FromRole="SystemCard" ToRole="SystemRoleCard" />
+        </EntityType>
+        <EntityType Name="SystemRoleCard">
+          <Key>
+            <PropertyRef Name="SystemRoleCardID" />
+          </Key>
+          <Property Name="SystemRoleCardID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SystemRoleID" Type="Int32" Nullable="false" />
+          <Property Name="SystemCardID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="SystemCard" Relationship="DecisionSystemModel.FK_SystemRoleCards_SystemCards" FromRole="SystemRoleCard" ToRole="SystemCard" />
+          <NavigationProperty Name="SystemRole" Relationship="DecisionSystemModel.FK_SystemRoleCards_SystemRoles" FromRole="SystemRoleCard" ToRole="SystemRole" />
+        </EntityType>
+        <EntityType Name="SystemRole">
+          <Key>
+            <PropertyRef Name="SystemRoleID" />
+          </Key>
+          <Property Name="SystemRoleID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedByUserAccountID" Type="Int32" Nullable="false" />
+          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedByUserAccountID" Type="Int32" Nullable="false" />
+          <Property Name="ModificationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="SystemRoleCards" Relationship="DecisionSystemModel.FK_SystemRoleCards_SystemRoles" FromRole="SystemRole" ToRole="SystemRoleCard" />
+          <NavigationProperty Name="UserAccount" Relationship="DecisionSystemModel.FK_SystemRoles_UserAccounts" FromRole="SystemRole" ToRole="UserAccount" />
+          <NavigationProperty Name="UserAccount1" Relationship="DecisionSystemModel.FK_SystemRoles_UserAccounts1" FromRole="SystemRole" ToRole="UserAccount" />
+          <NavigationProperty Name="UserInSystemRoles" Relationship="DecisionSystemModel.FK_UserInSystemRoles_UserInSystemRoles" FromRole="SystemRole" ToRole="UserInSystemRole" />
+        </EntityType>
+        <EntityType Name="UserInSystemRole">
+          <Key>
+            <PropertyRef Name="UserInSystemRoleID" />
+          </Key>
+          <Property Name="UserInSystemRoleID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserAccountID" Type="Int32" Nullable="false" />
+          <Property Name="SystemRoleID" Type="Int32" Nullable="false" />
+          <Property Name="CreatedByUserAccountID" Type="Int32" Nullable="false" />
+          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedByUserAccountID" Type="Int32" Nullable="false" />
+          <Property Name="ModificationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="SystemRole" Relationship="DecisionSystemModel.FK_UserInSystemRoles_UserInSystemRoles" FromRole="UserInSystemRole" ToRole="SystemRole" />
+          <NavigationProperty Name="UserAccount" Relationship="DecisionSystemModel.FK_UserInSystemRoles_UserAccounts" FromRole="UserInSystemRole" ToRole="UserAccount" />
+          <NavigationProperty Name="UserAccount1" Relationship="DecisionSystemModel.FK_UserInSystemRoles_UserAccounts1" FromRole="UserInSystemRole" ToRole="UserAccount" />
+          <NavigationProperty Name="UserAccount2" Relationship="DecisionSystemModel.FK_UserInSystemRoles_UserAccounts2" FromRole="UserInSystemRole" ToRole="UserAccount" />
+        </EntityType>
+        <Association Name="FK_SystemCards_UserAccounts">
+          <End Type="DecisionSystemModel.UserAccount" Role="UserAccount" Multiplicity="1" />
+          <End Type="DecisionSystemModel.SystemCard" Role="SystemCard" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccount">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="SystemCard">
+              <PropertyRef Name="CreatedByUserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SystemCards_UserAccounts1">
+          <End Type="DecisionSystemModel.UserAccount" Role="UserAccount" Multiplicity="1" />
+          <End Type="DecisionSystemModel.SystemCard" Role="SystemCard" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccount">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="SystemCard">
+              <PropertyRef Name="ModifiedByUserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SystemRoleCards_SystemCards">
+          <End Type="DecisionSystemModel.SystemCard" Role="SystemCard" Multiplicity="1" />
+          <End Type="DecisionSystemModel.SystemRoleCard" Role="SystemRoleCard" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SystemCard">
+              <PropertyRef Name="SystemCardID" />
+            </Principal>
+            <Dependent Role="SystemRoleCard">
+              <PropertyRef Name="SystemCardID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SystemRoleCards_SystemRoles">
+          <End Type="DecisionSystemModel.SystemRole" Role="SystemRole" Multiplicity="1" />
+          <End Type="DecisionSystemModel.SystemRoleCard" Role="SystemRoleCard" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SystemRole">
+              <PropertyRef Name="SystemRoleID" />
+            </Principal>
+            <Dependent Role="SystemRoleCard">
+              <PropertyRef Name="SystemRoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SystemRoles_UserAccounts">
+          <End Type="DecisionSystemModel.UserAccount" Role="UserAccount" Multiplicity="1" />
+          <End Type="DecisionSystemModel.SystemRole" Role="SystemRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccount">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="SystemRole">
+              <PropertyRef Name="CreatedByUserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SystemRoles_UserAccounts1">
+          <End Type="DecisionSystemModel.UserAccount" Role="UserAccount" Multiplicity="1" />
+          <End Type="DecisionSystemModel.SystemRole" Role="SystemRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccount">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="SystemRole">
+              <PropertyRef Name="ModifiedByUserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserInSystemRoles_UserInSystemRoles">
+          <End Type="DecisionSystemModel.SystemRole" Role="SystemRole" Multiplicity="1" />
+          <End Type="DecisionSystemModel.UserInSystemRole" Role="UserInSystemRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SystemRole">
+              <PropertyRef Name="SystemRoleID" />
+            </Principal>
+            <Dependent Role="UserInSystemRole">
+              <PropertyRef Name="SystemRoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserAccounts_UserAccounts">
+          <End Type="DecisionSystemModel.UserAccount" Role="UserAccount" Multiplicity="1" />
+          <End Type="DecisionSystemModel.UserAccount" Role="UserAccount1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccount">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="UserAccount1">
+              <PropertyRef Name="CreatedByUserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserAccounts_UserAccounts2">
+          <End Type="DecisionSystemModel.UserAccount" Role="UserAccount" Multiplicity="1" />
+          <End Type="DecisionSystemModel.UserAccount" Role="UserAccount1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccount">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="UserAccount1">
+              <PropertyRef Name="ModifiedByUserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserInSystemRoles_UserAccounts">
+          <End Type="DecisionSystemModel.UserAccount" Role="UserAccount" Multiplicity="1" />
+          <End Type="DecisionSystemModel.UserInSystemRole" Role="UserInSystemRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccount">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="UserInSystemRole">
+              <PropertyRef Name="UserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserInSystemRoles_UserAccounts1">
+          <End Type="DecisionSystemModel.UserAccount" Role="UserAccount" Multiplicity="1" />
+          <End Type="DecisionSystemModel.UserInSystemRole" Role="UserInSystemRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccount">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="UserInSystemRole">
+              <PropertyRef Name="CreatedByUserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserInSystemRoles_UserAccounts2">
+          <End Type="DecisionSystemModel.UserAccount" Role="UserAccount" Multiplicity="1" />
+          <End Type="DecisionSystemModel.UserInSystemRole" Role="UserInSystemRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccount">
+              <PropertyRef Name="UserAccountID" />
+            </Principal>
+            <Dependent Role="UserInSystemRole">
+              <PropertyRef Name="ModifiedByUserAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="DecisionSystemModelStoreContainer" CdmEntityContainer="DecisionSystemEntities">
+          <EntitySetMapping Name="UserAccounts">
+            <EntityTypeMapping TypeName="DecisionSystemModel.UserAccount">
+              <MappingFragment StoreEntitySet="UserAccounts">
+                <ScalarProperty Name="ModificationDate" ColumnName="ModificationDate" />
+                <ScalarProperty Name="ModifiedByUserAccountID" ColumnName="ModifiedByUserAccountID" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="CreatedByUserAccountID" ColumnName="CreatedByUserAccountID" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="UserAccountID" ColumnName="UserAccountID" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SystemCards">
+            <EntityTypeMapping TypeName="DecisionSystemModel.SystemCard">
+              <MappingFragment StoreEntitySet="SystemCards">
+                <ScalarProperty Name="ModificationDate" ColumnName="ModificationDate" />
+                <ScalarProperty Name="ModifiedByUserAccountID" ColumnName="ModifiedByUserAccountID" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="CreatedByUserAccountID" ColumnName="CreatedByUserAccountID" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="QueryCode" ColumnName="QueryCode" />
+                <ScalarProperty Name="HTMLPath" ColumnName="HTMLPath" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="SystemCardID" ColumnName="SystemCardID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SystemRoleCards">
+            <EntityTypeMapping TypeName="DecisionSystemModel.SystemRoleCard">
+              <MappingFragment StoreEntitySet="SystemRoleCards">
+                <ScalarProperty Name="SystemCardID" ColumnName="SystemCardID" />
+                <ScalarProperty Name="SystemRoleID" ColumnName="SystemRoleID" />
+                <ScalarProperty Name="SystemRoleCardID" ColumnName="SystemRoleCardID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SystemRoles">
+            <EntityTypeMapping TypeName="DecisionSystemModel.SystemRole">
+              <MappingFragment StoreEntitySet="SystemRoles">
+                <ScalarProperty Name="ModificationDate" ColumnName="ModificationDate" />
+                <ScalarProperty Name="ModifiedByUserAccountID" ColumnName="ModifiedByUserAccountID" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="CreatedByUserAccountID" ColumnName="CreatedByUserAccountID" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="SystemRoleID" ColumnName="SystemRoleID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserInSystemRoles">
+            <EntityTypeMapping TypeName="DecisionSystemModel.UserInSystemRole">
+              <MappingFragment StoreEntitySet="UserInSystemRoles">
+                <ScalarProperty Name="ModificationDate" ColumnName="ModificationDate" />
+                <ScalarProperty Name="ModifiedByUserAccountID" ColumnName="ModifiedByUserAccountID" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="CreatedByUserAccountID" ColumnName="CreatedByUserAccountID" />
+                <ScalarProperty Name="SystemRoleID" ColumnName="SystemRoleID" />
+                <ScalarProperty Name="UserAccountID" ColumnName="UserAccountID" />
+                <ScalarProperty Name="UserInSystemRoleID" ColumnName="UserInSystemRoleID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

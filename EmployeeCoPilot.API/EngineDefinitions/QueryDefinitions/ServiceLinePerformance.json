@@ -1,0 +1,51 @@
+{
+  "Code": "ServiceLinePerformance",
+  "BasicQueryStatement": "WITH avg_per_hour AS (SELECT pi.application_id, Cast(Count(*) / 7 AS INTEGER) * case DUR_DAYS when 0 then 1 else DUR_DAYS end avg_per_hour, Cast(To_char(instance_date, 'HH24') AS INTEGER) hourly FROM dldtabu.procedure_instances pi WHERE pi.application_id IN( 2, 4, 18 ) AND instance_date >= Trunc(SYSDATE) - interval '7' day and to_number(To_char(instance_date, 'HH24')) between 7 and 15 GROUP BY pi.application_id, To_char(instance_date, 'HH24')) SELECT pi.application_id, Count(*) count_per_hour, avg_per_hour.avg_per_hour, case avg_per_hour.avg_per_hour when 0 then 100 else Cast(Round(Count(*) * 100 / avg_per_hour.avg_per_hour, 2) AS DECIMAL) end AS PMI, Cast(To_char(instance_date, 'HH24') AS INTEGER) hourly FROM dldtabu.procedure_instances pi inner join avg_per_hour ON avg_per_hour.application_id = pi.application_id AND avg_per_hour.hourly = To_char(pi.instance_date, 'HH24') WHERE pi.application_id IN( 2, 4, 18 ) [WHERE_CLAUSE] GROUP BY pi.application_id, To_char(instance_date, 'HH24'), avg_per_hour.avg_per_hour ORDER BY To_char(instance_date, 'HH24')",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "stackedBar",
+  "BarCategoryColumn": "HOURLY",
+  "BarColumns": [ "PMI" ],
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "APPLICATION",
+      "FilterStatement": " AND PI.APPLICATION_ID = [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(pi.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "False"
+      }
+    },
+    {
+      "Code": "DUR_DAYS",
+      "FilterStatement": "",
+      "PlaceHolder": "DUR_DAYS",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+﻿SELECT ROWNUM, DATASET.*, SYSDATE AS REPORT_DATE FROM (
+                                    WITH RankedPIP AS (
+                                        SELECT 
+                                            PIP.*,VW.*,
+                                            ROW_NUMBER() OVER (
+                                                PARTITION BY PIP.PROCEDURE_ID, PIP.PROCEDURE_NUMBER, PIP.PROCEDURE_YEAR 
+                                                ORDER BY PIP.PROPERTY_ID
+                                            ) AS rn
+                                        FROM DLDTABU.PROCEDURE_INSTANCE_PROPERTIES PIP
+                                        LEFT OUTER JOIN DLDTABU.VW_PROP_FULL_DETAILS_PER_TYPE VW ON VW.ID = PIP.PROPERTY_ID
+                                    ),
+                                    SELLER_PARTIES AS(
+                                    SELECT 
+                                        LISTAGG(' ' || PART.NAME_AR||' ', '    -    ') WITHIN GROUP (ORDER BY PART.NAME_AR) AS NAMES_CONCATENATED
+                                        ,PI.PROCEDURE_ID,PI.PROCEDURE_YEAR,PI.PROCEDURE_NUMBER
+                                    FROM 
+                                        DLDTABU.PROCEDURE_INSTANCES PI
+                                        INNER JOIN DLDTABU.PROCEDURE_INSTANCE_PARTIES PIP 
+                                            ON PIP.PROCEDURE_ID = PI.PROCEDURE_ID 
+                                           AND PIP.PROCEDURE_YEAR = PI.PROCEDURE_YEAR 
+                                           AND PIP.PROCEDURE_NUMBER = PI.PROCEDURE_NUMBER
+                                        INNER JOIN DLDTABU.PARTICIPANTS PART 
+                                            ON PART.PARTICIPANT_ID = PIP.PARTICIPANT_ID
+                                            INNER JOIN DLDTABU.PROCEDURE_ROLES PR ON PR.PROCEDURE_ROLE_ID = PIP.PROCEDURE_ROLE_ID
+                                            WHERE PR.ROLE_ORDER=1
+                                            GROUP BY PI.PROCEDURE_ID,PI.PROCEDURE_YEAR,PI.PROCEDURE_NUMBER
+                                    ),
+                                    BUYERS_PARTIES AS(
+                                    SELECT  
+                                        LISTAGG(' ' || PART.NAME_AR||' ', '    -    ') WITHIN GROUP (ORDER BY PART.NAME_AR) AS BUYERS_CONCATENATED
+                                        ,PI.PROCEDURE_ID,PI.PROCEDURE_YEAR,PI.PROCEDURE_NUMBER
+                                    FROM 
+                                        DLDTABU.PROCEDURE_INSTANCES PI
+                                        INNER JOIN DLDTABU.PROCEDURE_INSTANCE_PARTIES PIP 
+                                            ON PIP.PROCEDURE_ID = PI.PROCEDURE_ID 
+                                           AND PIP.PROCEDURE_YEAR = PI.PROCEDURE_YEAR 
+                                           AND PIP.PROCEDURE_NUMBER = PI.PROCEDURE_NUMBER
+                                        INNER JOIN DLDTABU.PARTICIPANTS PART 
+                                            ON PART.PARTICIPANT_ID = PIP.PARTICIPANT_ID
+                                            INNER JOIN DLDTABU.PROCEDURE_ROLES PR ON PR.PROCEDURE_ROLE_ID = PIP.PROCEDURE_ROLE_ID
+                                            WHERE PR.ROLE_ORDER=2
+                                            GROUP BY PI.PROCEDURE_ID,PI.PROCEDURE_YEAR,PI.PROCEDURE_NUMBER
+                                    )
+                                    SELECT distinct 
+                                    PRO.PROCEDURE_ID,PRO.NAME_AR PROCEDURE_NAME,PI.PROCEDURE_NUMBER,PI.PROCEDURE_YEAR,TO_CHAR(PI.INSTANCE_DATE,'DD-MM-YYYY') INSTANCE_DATE
+                                    ,TO_CHAR(PI.MODIFIED_DATE,'DD-MM-YYYY') COMPLETION_DATE,
+                                    PI.ACTUAL_WORTH,RPIP.ID,RPIP.LAND_NUMBER,RPIP.AREA_AR, NVL(RPIP.PROJECT_NAME_AR,'-') PROJECT_NAME_AR, NVL(RPIP.DEVELOPER_NAME_AR,'-') DEVELOPER_NAME_AR,
+                                    NVL(RPIP.BUILDING_NAME_AR,'-') BUILDING_NAME_AR, NVL(RPIP.UNIT_NUMBER,'-') UNIT_NUMBER,PT.NAME_AR PROPERTY_TYPE_AR,APP.NAME_AR APPLICATION_NAME,ROUND(RPIP.ACTUAL_AREA * 10.7639,2) ACTUAL_AREA, ROUND(PI.ACTUAL_WORTH /(RPIP.ACTUAL_AREA * 10.7639),2) SQFT_PRICE,
+                                    OFFICE.NAME_AR OFFICE_NAME,RPIP.STATUS_CODE , nvl(CASE PT.PROPERTY_TYPE_ID WHEN 1 THEN ' - ' || lds.name_ar end,' ') AS LAND_STATUS,SELLER_PARTIES.NAMES_CONCATENATED SELLERS
+                                    ,BUYERS_PARTIES.BUYERS_CONCATENATED BUYERS
+                                    FROM DLDTABU.PROCEDURE_INSTANCES PI
+                                    INNER JOIN SSO.APPLICATIONS APP 
+                                        ON APP.APPLICATION_ID = PI.APPLICATION_ID
+                                    INNER JOIN SSO.USER_ACCOUNTS COUNTER ON COUNTER.USER_ACCOUNT_ID = PI.CREATED_BY_USER_ID
+                                    INNER JOIN DLDTABU.PARTICIPANTS OFFICE ON OFFICE.PARTICIPANT_ID = COUNTER.PARTICIPANT_ID
+                                    INNER JOIN DLDTABU.PROCEDURES PRO 
+                                        ON PRO.PROCEDURE_ID = PI.PROCEDURE_ID
+                                    INNER JOIN RESR.RESR_TRANS_GROUP_PROCEDURES PGR 
+                                        ON PGR.PROCEDURE_ID = PI.PROCEDURE_ID
+                                    INNER JOIN RankedPIP RPIP 
+                                        ON RPIP.PROCEDURE_ID = PI.PROCEDURE_ID 
+                                       AND RPIP.PROCEDURE_NUMBER = PI.PROCEDURE_NUMBER 
+                                       AND RPIP.PROCEDURE_YEAR = PI.PROCEDURE_YEAR
+                                       AND RPIP.rn = 1
+                                      INNER JOIN SELLER_PARTIES ON SELLER_PARTIES.PROCEDURE_ID = PI.PROCEDURE_ID AND
+                                      SELLER_PARTIES.PROCEDURE_NUMBER = PI.PROCEDURE_NUMBER AND
+                                      SELLER_PARTIES.PROCEDURE_YEAR = PI.PROCEDURE_YEAR
+                                      INNER JOIN BUYERS_PARTIES ON BUYERS_PARTIES.PROCEDURE_ID = PI.PROCEDURE_ID AND
+                                      BUYERS_PARTIES.PROCEDURE_NUMBER = PI.PROCEDURE_NUMBER AND
+                                      BUYERS_PARTIES.PROCEDURE_YEAR = PI.PROCEDURE_YEAR
+                                       LEFT OUTER JOIN DLDTABU.PROPERTY_TYPES PT ON PT.PROPERTY_TYPE_ID = RPIP.PROPERTY_TYPE_ID
+                                       left outer join dldtabu.land_status_type lds on lds.code = RPIP.STATUS_CODE
+                                       WHERE PI.INSTANCE_DATE >= TRUNC(SYSDATE)
+                                            AND PI.INSTANCE_DATE < TRUNC(SYSDATE) + 1
+                                       AND ((PGR.GROUP_ID=1))
+                                       AND PI.ROW_STATUS_CODE IN ('COMMITTED','COMPLETED')
+                                       ORDER BY PI.ACTUAL_WORTH DESC) DATASET
+                                       WHERE ROWNUM<11

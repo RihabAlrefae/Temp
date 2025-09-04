@@ -1,0 +1,23 @@
+{
+  "OrderCode": "TransactionsRevenueAnalysis",
+  "OrderExpression": "تحليل إيراد التصرفات اليوم",
+  "HelpingExpression": [ "تحليل إيراد التصرفات", "تحليل إيراد التصرفات الأسبوع الماضي", "تحليل إيراد التصرفات أمس" ],
+  "NextOrderHelpingExpression": [
+    "تحليل إيراد التصرفات اليوم"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DURATION",
+      "IsRequired": true,
+      "Format": null,
+      "Type": 1,
+      "DefaultValue": "0",
+      "LookupCode": "DURATIONS"
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "DeveloperCollectionViolation",
+    "SEND_EMAIL"
+  ]
+}

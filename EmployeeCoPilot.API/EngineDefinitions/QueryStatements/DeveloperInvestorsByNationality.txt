@@ -1,0 +1,42 @@
+﻿WITH total_nat
+     AS (SELECT nat_count,
+                name_ar
+         FROM   (SELECT Count(*) NAT_COUNT,
+                        NAT.name_ar
+                 FROM   dldtabu.procedure_instances PI
+                        INNER JOIN dldtabu.procedure_instance_parties PIP
+                                ON PI.procedure_id = PIP.procedure_id
+                                   AND PI.procedure_number =
+                                       PIP.procedure_number
+                                   AND PI.procedure_year = PIP.procedure_year
+                        INNER JOIN dldtabu.properties PROP
+                                ON PROP.property_id = PIP.property_id
+                        INNER JOIN dldtabu.projects PROJ
+                                ON PROJ.project_id = PROP.project_id
+                        INNER JOIN dldtabu.developer DEV
+                                ON DEV.developer_id = PROJ.developer_id
+                        INNER JOIN dldtabu.persons PER
+                                ON PER.participant_id = PIP.participant_id
+                        INNER JOIN dldtabu.countries NAT
+                                ON NAT.country_id = PER.country_id
+                        INNER JOIN resr.resr_trans_group_procedures PG
+                                ON PG.procedure_id = PI.procedure_id
+                 WHERE  PI.row_status_code NOT IN( 'CANCELLED' )
+                        AND PG.group_id IN ( 1 )
+                        AND Extract(year FROM sysdate) - Extract(
+                            year FROM PI.instance_date) <=
+                            3
+                        AND developer_number_filter
+                 GROUP  BY NAT.name_ar
+                 ORDER  BY Count(*) DESC)
+         WHERE  rownum < 11)
+SELECT C.name_ar,
+       Round(total_nat.nat_count / (SELECT Sum(nat_count)
+                                    FROM   total_nat), 2) * 100 AS NAT_COUNT
+FROM   dldtabu.countries C
+       INNER JOIN total_nat
+               ON total_nat.name_ar = C.name_ar
+GROUP  BY C.name_ar,
+          total_nat.nat_count
+ORDER  BY Round(total_nat.nat_count / (SELECT Sum(nat_count)
+                                       FROM   total_nat), 2) * 100 DESC 

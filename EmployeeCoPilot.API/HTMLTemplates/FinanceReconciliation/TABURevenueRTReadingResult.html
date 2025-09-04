@@ -1,0 +1,68 @@
+﻿<div class="row mb-4">
+    <div class="col-lg-3 col-md-6 col-12">
+        <div class="card">
+            <div class="card-header text-center">
+                <span class="fs-6 fw-bold">[@Resources:FinanceRecon,TOTAL_RT_TABU_RECORDS]</span>
+            </div>
+            <div class="card-body text-center">
+                <span class="fs-5 m-1 mt-0 mb-0" data-holder="true" data-attribute="@TotalCount">@TotalCount</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-12">
+        <div class="card">
+            <div class="card-header text-center">
+                <span class="fs-6 fw-bold">[@Resources:FinanceRecon,TOTAL_RT_TABU_AMOUNT]</span>
+            </div>
+            <div class="card-body text-center">
+                <span class="fs-5 m-1 mt-0 mb-0" data-holder="true" data-attribute="@TotalAmount:N2">@TotalAmount:N2</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-12">
+        <div class="card">
+            <div class="card-header text-center">
+                <span class="fs-6 fw-bold">[@Resources:FinanceRecon,TOTAL_RT_TABU_OFFICES]</span>
+            </div>
+            <div class="card-body text-center">
+                <span class="fs-5 m-1 mt-0 mb-0" data-holder="true" data-attribute="@TotalOffices">@TotalOffices</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-12">
+        <div class="card">
+            <div class="card-header text-center">
+                <span class="fs-6 fw-bold">[@Resources:FinanceRecon,TOTAL_RT_TABU_PROCEDURES]</span>
+            </div>
+            <div class="card-body text-center">
+                <span class="fs-5 m-1 mt-0 mb-0" data-holder="true" data-attribute="@TotalProcedures">@TotalProcedures</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<hr />
+
+<div class="card">
+    <div class="card-body">
+        <div class="row mt-6">
+            <div class="col-lg-9 col-12">
+                <div class="form-group mb-4">
+                    <span class="badge bg-primary fs-6 mb-2">2</span> <label class="form-label" for="txtTaskTitle">[@Resources:FinanceRecon,RT_REVENU_SHEET]</label>
+                    <input class="form-control" type="file" id="officesExcelFile" multiple="">
+                </div>
+            </div>
+            <div class="col-lg-3 col-12 text-center pt-3">
+                <div class="pt-6">
+                    <button id="btnUploadTabuRevenue" class="btn btn-sm btn-primary d-block" onclick="uploadOfficesFiles()">[@Resources:FinanceRecon,RECONCILE]</button>
+                </div>
+            </div>
+        </div>
+
+       
+        <div id="officeRevenueResult">
+
+        </div>
+    </div>
+</div>

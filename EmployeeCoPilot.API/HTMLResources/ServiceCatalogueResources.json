@@ -1,0 +1,491 @@
+[
+  {
+    "Key": "SERVICECODE",
+    "ValueAr": "رمز الخدمة",
+    "ValueEn": "Service Code"
+  },
+  {
+    "Key": "NAME",
+    "ValueAr": "اسم الخدمة",
+    "ValueEn": "Service Name"
+  },
+  {
+    "Key": "BASESERVICENAME",
+    "ValueAr": "اسم الخدمة الرئيسية",
+    "ValueEn": "Base Service Name"
+  },
+  {
+    "Key": "OWNERNAME",
+    "ValueAr": "المالك",
+    "ValueEn": "Owner Name"
+  },
+  {
+    "Key": "VERSION",
+    "ValueAr": "اخر اصدار",
+    "ValueEn": "Last version"
+  },
+  {
+    "Key": "NO_RECORDS",
+    "ValueAr": "لا يوجد بيانات",
+    "ValueEn": "No Services"
+  },
+  /////////////////////////
+  {
+    "Key": "SERVICE_CARD_DETAILS",
+    "ValueAr": "التفاصيل الاساسية للخدمة",
+    "ValueEn": "Service Basic Details"
+  },
+  {
+    "Key": "SERVICE_CODE",
+    "ValueAr": "رمز الخدمة",
+    "ValueEn": "Service Code"
+  },
+  {
+    "Key": "SERVICE_NAME",
+    "ValueAr": "الخدمة الفرعية",
+    "ValueEn": "Service Name"
+  },
+  {
+    "Key": "SERVICE_NAME_ENGLISH",
+    "ValueAr": "الخدمة الفرعية (اللغة الانكليزية)",
+    "ValueEn": "English Service Name"
+  },
+  {
+    "Key": "SERVICE_NAME_ENGLISH_PLACEHOLDER",
+    "ValueAr": "اضغط زر الترجمة أو أدخل المحتوى بنفسك",
+    "ValueEn": "Press Translate Button or write content by yourself"
+  },
+  {
+    "Key": "SERVICE_BUSINESS_OWNER",
+    "ValueAr": "مالك الخدمة",
+    "ValueEn": "Service Business Owner"
+  },
+  {
+    "Key": "SERVICE_DESCRIPTION",
+    "ValueAr": "وصف الخدمة",
+    "ValueEn": "Service Description"
+  },
+  {
+    "Key": "SERVICE_DESCRIPTION_PLACEHOLDER",
+    "ValueAr": "أدخل وصف الخدمة (لا يزيد عن 1000 حرف)",
+    "ValueEn": "Enter Service Description (Max 1000 characters)"
+  },
+  {
+    "Key": "SERVICE_DESCRIPTION_ENGLISH",
+    "ValueAr": "وصف الخدمة (اللغة الانكليزية)",
+    "ValueEn": "English Service Description"
+  },
+  {
+    "Key": "SERVICE_DESCRIPTION_ENGLISH_PLACEHOLDER",
+    "ValueAr": "اضغط زر الترجمة أو أدخل المحتوى بنفسك",
+    "ValueEn": "Press translate or wirte content by yourself"
+  },
+
+  {
+    "Key": "SERVICE_CLASSIFICATION",
+    "ValueAr": "تصنيف الخدمة",
+    "ValueEn": "Service Classification"
+  },
+  {
+    "Key": "SERVICE_TYPE",
+    "ValueAr": "نوع الخدمة",
+    "ValueEn": "Service Type"
+  },
+  {
+    "Key": "SERVICE_PACKAGE",
+    "ValueAr": "باقة الخدمة",
+    "ValueEn": "Service Package"
+  },
+  {
+    "Key": "SERVICE_MODE",
+    "ValueAr": "فئة الخدمة",
+    "ValueEn": "Service Mode"
+  },
+  {
+    "Key": "SERVICE_AVG_PROCESSING_TIME",
+    "ValueAr": "متوسط وقت انجاز الخدمة",
+    "ValueEn": "Service Avg Processing Time"
+  },
+  {
+    "Key": "SERVICE_SERVING_TIME",
+    "ValueAr": "اوقات تقديم الخدمة",
+    "ValueEn": "Service Serving Time"
+  },
+  /////////////////
+  {
+    "Key": "SERVICE_RELATIONS",
+    "ValueAr": "ترابط الخدمة",
+    "ValueEn": "Service Relations"
+  },
+  {
+    "Key": "SERVICE_THIRD_PARTIES",
+    "ValueAr": "ترابط الخدمة مع جهات اخرى",
+    "ValueEn": "Service Relations with other parties"
+  },
+  {
+    "Key": "SOURCE",
+    "ValueAr": "الجهة",
+    "ValueEn": "Source"
+  },
+  {
+    "Key": "NOTES",
+    "ValueAr": "ملاحظات",
+    "ValueEn": "Notes"
+  },
+  {
+    "Key": "SERVICE_INTERNAL_PARTIES",
+    "ValueAr": "ترابط الخدمة داخليا",
+    "ValueEn": "Service Internal Relations"
+  },
+  {
+    "Key": "SERVICE_PARTNERS",
+    "ValueAr": "شركاء الخدمة",
+    "ValueEn": "Service Partners"
+  },
+  {
+    "Key": "SERVICE_BENEFICIARIES",
+    "ValueAr": "الفئات المستفيدة من الخدمة",
+    "ValueEn": "Service Beneficiaries"
+  },
+  {
+    "Key": "SERVICE_FEES",
+    "ValueAr": "رسوم الخدمة",
+    "ValueEn": "Service Fees"
+  },
+  {
+    "Key": "FEES",
+    "ValueAr": "رسوم",
+    "ValueEn": "Fees"
+  },
+  {
+    "Key": "PAYMONT_METHOD",
+    "ValueAr": "الطريقة",
+    "ValueEn": "Method"
+  },
+  {
+    "Key": "SERVICE_OUTPUTS",
+    "ValueAr": "مخرجات الخدمة",
+    "ValueEn": "Method"
+  },
+  {
+    "Key": "SERVICE_TERMS",
+    "ValueAr": "الشروط والاحكام",
+    "ValueEn": "Method"
+  },
+  {
+    "Key": "ITEM",
+    "ValueAr": "البند",
+    "ValueEn": "Method"
+  },
+  {
+    "Key": "SERVICE_REQUIREMENTS_INDIVIDUALS",
+    "ValueAr": "متطلبات استكمال الخدمة - الأفراد",
+    "ValueEn": "Method"
+  },
+  {
+    "Key": "SERVICE_REQUIREMENTS_COMPANIES",
+    "ValueAr": "متطلبات استكمال الخدمة - الشركات",
+    "ValueEn": "Method"
+  },
+  {
+    "Key": "SERVICE_TEMRMS_CONDITIONS",
+    "ValueAr": "الشروط والاحكام",
+    "ValueEn": "Method"
+  },
+  {
+    "Key": "SERVICE_DELIVIRY_CHANNELS",
+    "ValueAr": "قنوات التقديم على الخدمة",
+    "ValueEn": "Deliviry Channels"
+  },
+  {
+    "Key": "SERVICE_PAYMONT_METHODS",
+    "ValueAr": "طرق الدفع",
+    "ValueEn": "Method"
+  },
+  {
+    "Key": "SERVICE_PROCEDURES",
+    "ValueAr": "اجراءات الخدمة",
+    "ValueEn": "Procedures"
+  },
+  {
+    "Key": "STEPS",
+    "ValueAr": "سيناريو الحصول على الخدمة",
+    "ValueEn": "Steps"
+  },
+  {
+    "Key": "STEPS_ENGLISH",
+    "ValueAr": "سيناريو الحصول على الخدمة (اللغة الانكليزية)",
+    "ValueEn": "Steps"
+  },
+
+  {
+    "Key": "SEARCH_SERVICES",
+    "ValueAr": "ابحث عن خدمة فرعية",
+    "ValueEn": "Search"
+  },
+  {
+    "Key": "SERVICE_INTERNAL_RELATIONS",
+    "ValueAr": "ترابط الخدمة داخليا",
+    "ValueEn": "Internal Relations"
+  },
+  {
+    "Key": "SERVICE_INTERNAL_RELATIONS",
+    "ValueAr": "ترابط الخدمة داخليا",
+    "ValueEn": "Internal Relations"
+  },
+  {
+    "Key": "BASE_SERVICE",
+    "ValueAr": "الخدمة الرئيسية",
+    "ValueEn": "Base Service"
+  },
+  {
+    "Key": "SERVICE_OWNER",
+    "ValueAr": "مالك الخدمة",
+    "ValueEn": "Service Owner"
+  },
+  {
+    "Key": "SERVICE_TYPE",
+    "ValueAr": "نوع الخدمة",
+    "ValueEn": "Service Type"
+  },
+  {
+    "Key": "SHOW_LAST_VERSIONS",
+    "ValueAr": "اظهار اخر اصدار فقط",
+    "ValueEn": "Show last version"
+  },
+  {
+    "Key": "SAVE",
+    "ValueAr": "حفظ",
+    "ValueEn": "Save"
+  },
+  {
+    "Key": "BACK",
+    "ValueAr": "رجوع",
+    "ValueEn": "Back"
+  },
+  {
+    "Key": "CRITICAL_SERVICE",
+    "ValueAr": "خدمة حرجة",
+    "ValueEn": "Critical Service"
+  },
+  {
+    "Key": "SUPPORTING_DOCUMENTS",
+    "ValueAr": "المستندات الداعمة",
+    "ValueEn": "Supporting documents"
+  },
+  {
+    "Key": "EXLCLUDE_SECTION_FROM_CARD",
+    "ValueAr": "استثناء من البطاقة",
+    "ValueEn": "Exclude from card"
+  },
+  {
+    "Key": "DOCUMENT_TYPE",
+    "ValueAr": "نوع المرفق",
+    "ValueEn": "Document Type"
+  },
+  {
+    "Key": "DOCUMENT",
+    "ValueAr": "المرفق",
+    "ValueEn": "Document"
+  },
+  {
+    "Key": "ACTIVATION_DATE",
+    "ValueAr": "تاريخ التفعيل",
+    "ValueEn": "Activation Date"
+  },
+  {
+    "Key": "PROPERTY_NAME",
+    "ValueAr": "اسم الحقل",
+    "ValueEn": "property name"
+  },
+  {
+    "Key": "ACTION",
+    "ValueAr": "نوع التعديل",
+    "ValueEn": "Action"
+  },
+  {
+    "Key": "OLD_VALUE",
+    "ValueAr": "القيمة السابقة",
+    "ValueEn": "Before"
+  },
+  {
+    "Key": "NEW_VALUE",
+    "ValueAr": "القيمة الجديدة",
+    "ValueEn": "after"
+  },
+  {
+    "Key": "COMPARISION_DATE",
+    "ValueAr": "تاريخ التعديل",
+    "ValueEn": "Date"
+  },
+  {
+    "Key": "ServiceNameArabic",
+    "ValueAr": "اسم الخدمة الفرعية(عربي)",
+    "ValueEn": "Arabic Service Name"
+  },
+  {
+    "Key": "ServiceNameEnglish",
+    "ValueAr": "اسم الخدمة الفرعية(انجليزي)",
+    "ValueEn": "English Service Name"
+  },
+  {
+    "Key": "BusinessOwnerID",
+    "ValueAr": "مالك الخدمة ",
+    "ValueEn": "Service Owner"
+  },
+  {
+    "Key": "BaseServiceID",
+    "ValueAr": "الخدمة الرئيسية ",
+    "ValueEn": "Base Service"
+  },
+  {
+    "Key": "DescriptionArabic",
+    "ValueAr": "وصف الخدمة عربي ",
+    "ValueEn": "Base Service"
+  },
+  {
+    "Key": "DescriptionEnglish",
+    "ValueAr": "وصف الخدمة انجليزي ",
+    "ValueEn": "Base Service"
+  },
+  {
+    "Key": "ClassificationID",
+    "ValueAr": "تصنيف الخدمة ",
+    "ValueEn": "Base Service"
+  },
+  {
+    "Key": "TypeID",
+    "ValueAr": "نوع الخدمة ",
+    "ValueEn": "Base Service"
+  },
+  {
+    "Key": "PackegeID",
+    "ValueAr": "باقة الخدمة ",
+    "ValueEn": "Base Service"
+  },
+  {
+    "Key": "ModeID",
+    "ValueAr": "فئة الخدمة ",
+    "ValueEn": "Base Service"
+  },
+  {
+    "Key": "AvgProcessingTimeID",
+    "ValueAr": "متوسط وقت الانجاز ",
+    "ValueEn": "Base Service"
+  },
+  {
+    "Key": "ServingTimeID",
+    "ValueAr": "اوقات تقديم الخدمة",
+    "ValueEn": "Base Service"
+  },
+  {
+    "Key": "IsCritical",
+    "ValueAr": "الخدمة حرجة",
+    "ValueEn": "Base Service"
+  },
+  {
+    "Key": "ServiceDetail_SERVICE_RELATIONS",
+    "ValueAr": "ترابط الخدمة ",
+    "ValueEn": "شركاء الخدمة"
+  },
+  {
+    "Key": "ServiceDetail_SERVICE_PARTNERS",
+    "ValueAr": "شركاء الخدمة",
+    "ValueEn": "شركاء الخدمة"
+  },
+  {
+    "Key": "ServiceDetail_SERVICE_FEES",
+    "ValueAr": "رسوم الخدمة",
+    "ValueEn": "رسوم الخدمة"
+  },
+  {
+    "Key": "ServiceDetail_SERVICE_TEMRMS_CONDITIONS",
+    "ValueAr": "الشروط والاحكام",
+    "ValueEn": "رسوم الخدمة"
+  },
+  {
+    "Key": "ServiceDetail_SERVICE_DELIVIRY_CHANNELS_DescriptionArabic",
+    "ValueAr": "قنوات التقديم على الخدمة - الخطوات",
+    "ValueEn": "قنوات التقديم على الخدمة - الخطوات"
+  },
+  {
+    "Key": "ServiceDetail_SERVICE_DELIVIRY_CHANNELS_DescriptionEnglish",
+    "ValueAr": "قنوات التقديم على الخدمة - الخطوات",
+    "ValueEn": "قنوات التقديم على الخدمة - الخطوات"
+  },
+  {
+    "Key": "ServiceDetail_SERVICE_DELIVIRY_CHANNELS",
+    "ValueAr": "قنوات التقديم على الخدمة ",
+    "ValueEn": "قنوات التقديم على الخدمة "
+  },
+  {
+    "Key": "ServiceDetail_SERVICE_PROCEDURES",
+    "ValueAr": "الاجراءات ",
+    "ValueEn": "الااجراءات "
+  },
+  {
+    "Key": "ServiceDetail_SERVICE_BENEFICIARIES",
+    "ValueAr": "المستفيدين ",
+    "ValueEn": "المستفيدين "
+  },
+  {
+    "Key": "ServiceDetail_SERVICE_PAYMONT_METHODS",
+    "ValueAr": "طرق الدفع ",
+    "ValueEn": "طرق الدفع"
+  },
+  {
+    "Key": "ServiceDetail_SERVICE_OUTPUTS",
+    "ValueAr": "مخرجات الخدمة ",
+    "ValueEn": "طرق الدفع"
+  },
+  {
+    "Key": "ServiceDetail_SERVICE_REQUIREMENTS_INDIVIDUALS",
+    "ValueAr": "متطلبات الخدمة للافراد ",
+    "ValueEn": "طرق الدفع"
+  },
+  {
+    "Key": "ServiceDetail_SERVICE_REQUIREMENTS_COMPANIES",
+    "ValueAr": "متطلبات الخدمة للشركات ",
+    "ValueEn": "طرق الدفع"
+  },
+  {
+    "Key": "Modified",
+    "ValueAr": "تعديل ",
+    "ValueEn": "Modified"
+  },
+  {
+    "Key": "Added",
+    "ValueAr": "اضافة ",
+    "ValueEn": "Added"
+  },
+  {
+    "Key": "Deleted",
+    "ValueAr": "حذف ",
+    "ValueEn": "Deleted"
+  },
+  {
+    "Key": "ServiceRelation",
+    "ValueAr": "ترابط الخدمة داخليا ",
+    "ValueEn": "ServiceRelation"
+  },
+  {
+    "Key": "UPLOAD",
+    "ValueAr": "تحميل ملف",
+    "ValueEn": "Upload file"
+  },
+  {
+    "Key": "DOWNLOAD",
+    "ValueAr": "تنزيل",
+    "ValueEn": "Download"
+  },
+  {
+    "Key": "SEARCH_DOCUMENT_TYPE",
+    "ValueAr": "اختر نوع الملف",
+    "ValueEn": "Choose Document type"
+  },
+  {
+    "Key": "EXPORT_TO_EXCEL",
+    "ValueAr": "تصدير إلى Excel",
+    "ValueEn": "Excel Export"
+  }
+]

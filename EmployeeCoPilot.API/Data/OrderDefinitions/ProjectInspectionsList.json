@@ -1,0 +1,30 @@
+{
+  "OrderCode": "ProjectInspectionsList",
+  "OrderExpression": "التقارير الفنية",
+  "HelpingExpression": [ "التقارير الفنية للمشاريع" ],
+  "NextOrderHelpingExpression": [
+    "التقارير الفنية للمشاريع"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DEV_NAME",
+      "IsRequired": false,
+      "Format": "(?<=\\().+?(?=\\))",
+      "Type": 0,
+      "LookupCode": null,
+      "GeneratedOrderParameter": null
+    },
+    {
+      "Code": "DEV_NUMBER",
+      "IsRequired": false,
+      "Format": "\\b[1-9]\\d{0,4}\\b",
+      "Type": 0,
+      "LookupCode": null,
+      "GeneratedOrderParameter": null
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "SEND_EMAIL"
+  ]
+}

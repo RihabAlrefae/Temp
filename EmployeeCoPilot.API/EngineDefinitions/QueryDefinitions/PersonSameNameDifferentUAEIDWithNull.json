@@ -1,0 +1,24 @@
+{
+  "Code": "PersonSameNameDifferentUAEIDWithNull",
+  "QueryStatementSource": "PersonSameNameDifferentUAEIDWithNull.txt",
+  "BasicQueryStatement": "",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "PART_NAME_FILTER",
+      "FilterStatement": "",
+      "PlaceHolder": "NAME_FILTER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "false"
+      }
+    }
+  ]
+}

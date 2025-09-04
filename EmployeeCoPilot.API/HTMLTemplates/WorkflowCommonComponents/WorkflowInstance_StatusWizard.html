@@ -1,0 +1,31 @@
+﻿<div data-found="true">
+    <div class="bs-stepper wizard-icons mt-2 rounded-sm" data-table-source="List" >
+        <div class="bs-stepper-header d-flex align-items-center justify-content-around" data-template="true"  style="padding-block: 0px; padding-inline: 0px">
+            <div class="step @ActiveCssClass" data-value="@ActiveCssClass">
+                <span class="step-trigger d-flex flex-column align-items-center" aria-selected="true" style="padding:.5rem">
+                    <span class="bs-stepper-icon position-relative">
+                        <i class="@StageIcon" style="font-size: 50px" data-value="@StageIcon"></i>
+                        <i class="wizard-stage-icon d-inline-flex p-1 align-items-center justify-content-center bg-green-600" data-value="@StageStatusIcon">@StageStatusIcon</i>
+                    </span>
+                    <span class="bs-stepper-label font-medium" data-value="@StageName">@StageName</span>
+                    <span class="badge badge-warning font-bold" style="font-size: 10px" data-value="@StageStatusText">@StageStatusText</span>
+                </span>
+            </div>
+            <div class="line" id="@LastStep" data-value="@LastStep">
+                <!-- <i class="icon-base bx bx-right-arrow-alt icon-md scaleX-n1-rtl"></i> -->
+                <!-- <i class='bx  bx-arrow-right fs-2'  ></i>  -->
+                <i class='bx  bx-arrow-right-stroke fs-3 text-muted'  ></i> 
+            </div>
+        </div>
+     </div>
+   
+</div>
+
+
+<div data-found="false">
+    <div class="row">
+        <div class="col-12 text-center">
+            <p>[@Resources:ServiceCatalogueRequestsResource,NO_RECORDS]</p>
+        </div>
+    </div>
+</div>

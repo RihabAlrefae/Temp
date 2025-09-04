@@ -1,0 +1,22 @@
+{
+  "OrderCode": "DeveloperCollectionViolation",
+  "OrderExpression": "مخالفات تحصيلات المطورين",
+  "HelpingExpression": [ "مخالفات تحصيلات المطورين" ],
+  "NextOrderHelpingExpression": [
+    "مخالفات تحصيلات المطورين؟"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "GROUP_BY_FILTER",
+      "IsRequired": true,
+      "Format": "-",
+      "Type": 0,
+      "DefaultValue": "PART.NAME_AR",
+      "LookupCode": ""
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "SEND_EMAIL"
+  ]
+}

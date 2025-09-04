@@ -1,0 +1,35 @@
+{
+  "Code": "RTBusinessLineTranscationsIncome",
+  "BasicQueryStatement": "SELECT SUM(R.AMOUNT) TotalAmount FROM DLDTABU.RECEIPTS R INNER JOIN DLDTABU.VOUCHERS V ON V.VOUCHER_NUMBER = R.VOUCHER_NUMBER AND V.VOUCHER_YEAR = R.VOUCHER_YEAR INNER JOIN DLDTABU.PROCEDURE_INSTANCES PI ON PI.PROCEDURE_ID = V.PROCEDURE_ID AND PI.PROCEDURE_YEAR = V.PROCEDURE_YEAR AND PI.PROCEDURE_NUMBER = V.PROCEDURE_NUMBER INNER JOIN RESR.RESR_TRANS_GROUP_PROCEDURES PGR ON PGR.PROCEDURE_ID = PI.PROCEDURE_ID INNER JOIN RESR.RESR_TRANS_GROUPS GR ON GR.GROUP_ID = PGR.GROUP_ID WHERE NVL(R.IS_DELETED,0)=0 [WHERE_CLAUSE]",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(pi.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "GROUP_ID",
+      "FilterStatement": " AND (GR.GROUP_ID = [VALUE] ) ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

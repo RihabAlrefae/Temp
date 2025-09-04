@@ -1,0 +1,264 @@
+[
+  {
+    "Key": "DEVELOPER_NAME_AR",
+    "Value": "إسم المطور بالعربية"
+  },
+  {
+    "Key": "DEVELOPER_NUMBER",
+    "Value": "رقم المطور"
+  },
+  {
+    "Key": "COMPLETED_PROJECTS",
+    "Value": "المشاريع المكتملة"
+  },
+  {
+    "Key": "CANCELLED_PROJECTS",
+    "Value": "المشاريع الملغية"
+  },
+  {
+    "Key": "NEW_PROJECTS",
+    "Value": "المشاريع الجديدة"
+  },
+  {
+    "Key": "FINES",
+    "Value": "المخالقات"
+  },
+  {
+    "Key": "COMPLIANCE_PERCENTGAE",
+    "Value": "مؤشر إلتزام التسجيل"
+  },
+  {
+    "Key": "IN_QUEUE_FOR_AUDIT",
+    "Value": "بإنتظار التدقيق"
+  },
+  {
+    "Key": "DRAFT",
+    "Value": "لم يرسل"
+  },
+  {
+    "Key": "AUDITED",
+    "Value": "مدقق"
+  },
+  {
+    "Key": "UNSOLD_PERCENTAGE",
+    "Value": "نسبة الغير مباع"
+  },
+  {
+    "Key": "SOLD_PERCENTAGE",
+    "Value": "نسبة المباع"
+  },
+  {
+    "Key": "PROJECT_COUNT",
+    "Value": "عدد المشاريع"
+  },
+  {
+    "Key": "GROWTH_PERCENTAGE",
+    "Value": "نسبة النمو"
+  },
+  {
+    "Key": "SOLD_PER",
+    "Value": "نسبة المباع"
+  },
+  {
+    "Key": "UNSOLD_PER",
+    "Value": "نسبة غير المباع"
+  },
+  {
+    "Key": "PROCEDURE_NAME",
+    "Value": "الإجراء"
+  },
+  {
+    "Key": "COUNT",
+    "Value": "العدد"
+  },
+  {
+    "Key": "EMPLOYEE_NAME",
+    "Value": "الموظف"
+  },
+  {
+    "Key": "SUBMISSION_HOUR",
+    "Value": "وقت التسجيل"
+  },
+  {
+    "Key": "HOURLY_AVG",
+    "Value": "المتوسط لكل ساعة"
+  },
+  {
+    "Key": "NATIONALITY_NAME",
+    "Value": "الجنسية"
+  },
+  {
+    "Key": "INVESTMENT_VALUE",
+    "Value": "قيمة الإستثمار"
+  },
+  {
+    "Key": "RESIDENCY_STATUS",
+    "Value": "حالة الإقامة"
+  },
+  {
+    "Key": "GENDER_STATUS",
+    "Value": "ذكر \\ أنثي"
+  },
+  {
+    "Key": "YEAR",
+    "Value": "السنة"
+  },
+  {
+    "Key": "DEVELOPER_NAME",
+    "Value": "المطور"
+  },
+  {
+    "Key": "AMOUNT_SUM",
+    "Value": "مجموع القيم"
+  },
+  {
+    "Key": "PROJECT_NAME",
+    "Value": "المشروع"
+  },
+  {
+    "Key": "PROJECT_NUMBER",
+    "Value": "رقم المشروع"
+  },
+  {
+    "Key": "TOTAL_INFLOW",
+    "Value": "قيمة الإيداع"
+  },
+  {
+    "Key": "TOTAL_OUTFLOW",
+    "Value": "قيمة المصرفات"
+  },
+  {
+    "Key": "BALANCE",
+    "Value": "الفائض"
+  },
+  {
+    "Key": "PERCENT_COMPLETED",
+    "Value": "نسبة الإنجاز"
+  },
+  {
+    "Key": "PROJECT_ADOPTION_DATE",
+    "Value": "تاريخ إعتماد المشروع"
+  },
+  {
+    "Key": "PROJECT_START_DATE",
+    "Value": "تاريخ بداية المشروع"
+  },
+  {
+    "Key": "PROJECT_END_DATE",
+    "Value": "تاريخ إنجاز المشروع"
+  },
+  {
+    "Key": "ESCROW_AGENT_NAME",
+    "Value": "إسم حساب الضمان"
+  },
+  {
+    "Key": "ACCOUNT_NUMBER",
+    "Value": "رقم الحساب"
+  },
+  {
+    "Key": "ACCOUNT_STATUS",
+    "Value": "حالة الحساب"
+  },
+  {
+    "Key": "PROJECT_STATUS",
+    "Value": "حالة المشروع"
+  },
+  {
+    "Key": "AREA_NAME",
+    "Value": "المنطقة"
+  },
+  {
+    "Key": "DURATION",
+    "Value": "الفترة"
+  },
+  {
+    "Key": "REVENUE_SUM",
+    "Value": "مجموع الإيراد"
+  },
+  {
+    "Key": "REVENUE_MONTH",
+    "Value": "شهر الإيراد"
+  },
+  {
+    "Key": "BUSINESS_LINE",
+    "Value": "قناة التقديم"
+  },
+  {
+    "Key": "FEE_NAME",
+    "Value": "إسم الرسم"
+  },
+  {
+    "Key": "OFFICE_NAME",
+    "Value": "إسم المكتب"
+  },
+  {
+    "Key": "PROPERTY_SUB_TYPE",
+    "Value": "نوع العقار - الإستخدام"
+  },
+  {
+    "Key": "PAYMENT_METHOD",
+    "Value": "طريقة الدفع"
+  },
+  {
+    "Key": "REJECTED_DECISION",
+    "Value": "مرفوض"
+  },
+  {
+    "Key": "ACCEPTED_DECISION",
+    "Value": "مقبول"
+  },
+  {
+    "Key": "TOTAL_PROJECT_COUNT",
+    "Value": "عدد المشاريع"
+  },
+  {
+    "Key": "TOTAL_AFFECTED_PROJECT_COUNT",
+    "Value": "عدد المشاريع المتأثرة ماليا"
+  },
+  {
+    "Key": "SOLVENCY",
+    "Value": "الملاءة المالية"
+  },
+  {
+    "Key": "RECOMMENDATION",
+    "Value": "التوصية"
+  },
+  {
+    "Key": "RECOMMENDED_BANK_GUARANTEE",
+    "Value": "توصية الضمان البنكي"
+  },
+  {
+    "Key": "CONDITIONAL_ACCEPTED_DECISION",
+    "Value": "مقبول بشروط"
+  },
+  {
+    "Key": "PAYMENT_PLAN_PER_UNTIL_COMP",
+    "Value": "خطة الدفع حتى الإنجاز"
+  },
+  {
+    "Key": "PROJECT_NOTES",
+    "Value": "ملاحظات المشروع"
+  },
+  {
+    "Key": "RED_FLAGGED",
+    "Value": "حالة المشروع متوقف؟"
+  },
+  {
+    "Key": "LATE_INSPECTION",
+    "Value": "تقارير متأخرة"
+  },
+  {
+    "Key": "PROJECT_DESCRIPTION",
+    "Value": "وصف المشروع"
+  },
+  // Internal Portal System
+  {
+    "Key": "INSPECTOR_NAME",
+    "Value": "المفتّش"
+  },
+  {
+    "Key": "INSPECTOR_SITE_NAME",
+    "Value": "المركز"
+  }
+
+]

@@ -1,0 +1,1113 @@
+﻿<!--<!DOCTYPE html>
+<html data-skin="bordered" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+
+    <title>بطاقة خدمة</title>-->
+
+    <!-- Favicon -->
+    <!--<link rel="icon" type="image/x-icon" href="/assets/img/favicon/favicon.ico" />-->
+
+    <!-- Fonts -->
+    <!--<link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
+          rel="stylesheet" />-->
+
+    <!-- Icons. Uncomment required icon fonts -->
+    <!--<link rel="stylesheet" href="/assets/vendor/fonts/boxicons.css" />-->
+
+    <!-- Core CSS -->
+    <!--<link href="/Assets/css/copilot_ar.css" rel="stylesheet" />
+    <link href="/Assets/css/stepper.css" rel="stylesheet" />
+    <link href="/Assets/css/select2.css" rel="stylesheet" />
+    <link href="/Assets/css/tagify.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+    <link rel="stylesheet" href="/assets/css/demo.css" />
+    <link rel="stylesheet" href="/assets/vendor/libs/apex-charts/apex-charts.css" />
+    <link href="/assets/css/copliot.css" rel="stylesheet" />-->
+
+    <!-- Vendors CSS -->
+    <!--<link rel="stylesheet" href="/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+    <script src="/assets/vendor/libs/jquery/jquery.js"></script>
+    <script src="/Assets/js/Recap-js-1.0.8.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="/Assets/Js/Copilot.js"></script>
+    <script src="/Assets/Js/ApplicationForm-02.js"></script>
+    <style>
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .header img {
+                height: 80px;
+            }
+
+        .repeater-row + .repeater-row {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body dir="rtl">
+    <div class="card">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <img src="Assets/img/images/dubai_government_logo.png" alt="Land Department" height="50">
+                <div class="p-2 mt-2 d-flex">
+                    <span class="fw-bolder">بطاقة خدمة</span>
+                </div>
+                <img src="Assets/img/images/land_department_logo.png" alt="Government of Dubai" height="50">
+            </div>
+        </div>
+        <div class="card-body">
+            <form id="serviceForm">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">الخدمة الرئيسية:</label>
+                        <select class="form-control">
+                            <option>خدمات التصرفات العقارية</option>
+                            <option>خدمة أخرى</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">رمز الخدمة:</label>
+                        <input type="text" class="form-control" value="DLD-RSTS-09" readonly>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">الخدمة الفرعية:</label>
+                        <input type="text" class="form-control" value="طلب تسجيل البيع">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">مالك الخدمة:</label>
+                        <select class="form-control">
+                            <option>إدارة ريادة الخدمات العقارية</option>
+                            <option>إدارة أخرى</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">وصف الخدمة:</label>
+                    <textarea class="form-control" rows="3" placeholder="تتيح هذه الخدمة التقدم بطلب تسجيل عملية البيع (الكلي \ الجزئي) بين طرفي العقد البائع والمشتري أو من ينوب عنهم بشكل قانوني عن طريق شراء أرض أو عقار أو وحدة عقارية (مكتملة أو قيد الإنشاء)."></textarea>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">تصنيف الخدمة (فرعي/تكميلي):</label>
+                        <select class="form-control">
+                            <option>فرعية</option>
+                            <option>تكميلي</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">نوع الخدمة:</label>
+                        <select class="form-control">
+                            <option>إجرائية</option>
+                            <option>نوع آخر</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">الباقة:</label>
+                        <select class="form-control">
+                            <option>باقة المستثمر</option>
+                            <option>باقة المتعامل</option>
+                            <option>باقة الوسيط العقاري</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">ترابط الخدمة داخلياً:</label>
+                    <div class="row g-2">
+                        <div class="col-md-6"><input class="form-control" placeholder="العنوان"></div>
+                        <div class="col-md-6"><input class="form-control" placeholder="الوصف"></div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">ترابط الخدمة مع جهات اخرى:</label>
+                    <div class="row g-2">
+                        <div class="col-md-6"><input class="form-control" placeholder="العنوان"></div>
+                        <div class="col-md-6"><input class="form-control" placeholder="الوصف"></div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">شركاء الخدمة:</label>
+                    <br /><input type="checkbox" name="partners" value="البنوك"> البنوك
+                    <br /><input type="checkbox" name="partners" value="الجهات التمويلية"> الجهات التمويلية
+                    <br /><input type="checkbox" name="partners" value="الجهات الحكومية"> الجهات الحكومية
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">فئة الخدمة (G2G/G2C/G2B):</label>
+                    <select class="form-control">
+                        <option value="">اختر فئة الخدمة</option>
+                        <option>G2G</option>
+                        <option>G2C</option>
+                        <option>G2B</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">الفئة المستفيدة من الخدمة:</label>
+                    <input type="text" class="form-control" value="" placeholder="اختر الفئة">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">متوسط وقت الإنجاز:</label>
+                    <input type="text" class="form-control" value="">
+                </div>               <div class="mb-3">
+                    <label class="form-label">رسوم الخدمة:</label>
+                    <div id="feeRepeater">
+                        <div class="row g-2 repeater-row">
+                            <div class="col-md-6">
+                                <input class="form-control" placeholder="اسم الرسوم">
+                            </div>
+                            <div class="col-md-5">
+                                <input class="form-control" placeholder="القيمة / ملاحظات">
+                            </div>
+                            <div class="col-md-1 d-flex align-items-center">
+                                <button type="button" class="btn btn-sm btn-danger" onclick="removeFeeRow(this)">X</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-end mt-2">
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="addFeeRow()">إضافة</button>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">طرق الدفع:</label>
+                    <br /><input type="checkbox" name="payment_methods" value="الدفع الذكي ePay"> الدفع الذكي ePay
+                    <br /><input type="checkbox" name="payment_methods" value="نقودي"> نقودي
+                    <br /><input type="checkbox" name="payment_methods" value="منصة سداد دبي"> منصة سداد دبي
+                    <br /><input type="checkbox" name="payment_methods" value="شيك مدير باسم دائرة الأراضي والأملاك"> شيك مدير باسم دائرة الأراضي والأملاك
+                </div>
+                <div class="mb-3">
+                    <br /><label class="form-label">قنوات الحصول على الخدمة:</label>
+                    <br /><input type="checkbox" name="service_channels" value="مكاتب أمناء التسجيل العقاري"> مكاتب أمناء التسجيل العقاري
+                    <br /><input type="checkbox" name="service_channels" value="تطبيق دبي ريست"> تطبيق دبي ريست
+                    <br /><input type="checkbox" name="service_channels" value="الموقع الإلكتروني للدائرة"> الموقع الإلكتروني للدائرة
+                    <br /><input type="checkbox" name="service_channels" value="تطبيق دبي الآن"> تطبيق دبي الآن
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">مخرجات الخدمة:</label>
+                    <textarea class="form-control" rows="3" placeholder="شهادة ملكية الكترونية /ملكية حق المنفعة الكترونية / عقد بيع مبدئي (شهادة بيان)/عقد تسجيل مبدئي، أرصدة الرسوم، خارطة الكترونية"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">متطلبات استكمال الخدمة - الأفراد:</label>
+                    <textarea class="form-control" rows="3" placeholder="أدخل متطلبات الأفراد"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">متطلبات استكمال الخدمة - الشركات:</label>
+                    <textarea class="form-control" rows="3" placeholder="أدخل متطلبات الشركات"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">سيناريوهات الحصول على الخدمة - عبر مركز الخدمة:</label>
+                    <textarea class="form-control" rows="3" placeholder="أدخل الخطوات عند التقديم من خلال مركز الخدمة"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">سيناريوهات الحصول على الخدمة - عبر التطبيق:</label>
+                    <textarea class="form-control" rows="3" placeholder="أدخل الخطوات عند التقديم من خلال التطبيق"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">الشروط والأحكام:</label>
+                    <textarea class="form-control" rows="3" placeholder="أدخل الشروط والأحكام"></textarea>
+                </div>
+                <div class="d-flex justify-content-end gap-2">
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                    <button type="button" class="btn btn-secondary" onclick="document.getElementById('serviceForm').reset();">إعادة تعيين</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        function addFeeRow() {
+            const container = document.getElementById('feeRepeater');
+            const newRow = document.createElement('div');
+            newRow.className = 'row g-2 repeater-row';
+            newRow.innerHTML = `
+                        <div class="col-md-6">
+                            <input class="form-control" placeholder="اسم الرسوم">
+                        </div>
+                        <div class="col-md-5">
+                            <input class="form-control" placeholder="القيمة / ملاحظات">
+                        </div>
+                        <div class="col-md-1 d-flex align-items-center">
+                            <button type="button" class="btn btn-sm btn-danger" onclick="removeFeeRow(this)">X</button>
+                        </div>
+                    `;
+            container.appendChild(newRow);
+        }
+
+        function removeFeeRow(button) {
+            const row = button.closest('.repeater-row');
+            row.remove();
+        }
+    </script>
+</body>
+</html>-->
+<!DOCTYPE html>
+<html data-skin="bordered" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+
+    <title>نظام الداخلي للدائرة</title>
+
+    <meta name="description" content="" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/img/favicon/favicon.ico" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
+          rel="stylesheet" />
+
+    <!-- Icons. Uncomment required icon fonts -->
+    <link rel="stylesheet" href="/assets/vendor/fonts/boxicons.css" />
+
+    <!-- Core CSS -->
+    <link href="/Assets/css/copilot_ar.css" rel="stylesheet" />
+    <link href="/Assets/css/stepper.css" rel="stylesheet" />
+    <link href="/Assets/css/select2.css" rel="stylesheet" />
+    <link href="/Assets/css/tagify.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+    <link rel="stylesheet" href="/assets/css/demo.css" />
+    <link rel="stylesheet" href="/assets/vendor/libs/apex-charts/apex-charts.css" />
+    <link href="/assets/css/copliot.css" rel="stylesheet" />
+    <link href="/Assets/css/sweetalert2.css" rel="stylesheet" />
+    <!-- Vendors CSS -->
+    <link rel="stylesheet" href="/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+    <script src="/assets/vendor/libs/jquery/jquery.js"></script>
+    <script src="/Assets/Js/ui-toasts.js"></script>
+    <script src="/Assets/js/Recap-js-1.0.8.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="/Assets/Js/Copilot.js"></script>
+    <script src="/Assets/Js/ApplicationUIHelper.1.0.js"></script>
+    <script src="/Assets/Js/ApplicationForm-02.js"></script>
+    <script src="/Assets/vendor/js/sweetalert2.bundle.js"></script>
+</head>
+<body dir="rtl">
+    <div class="layout-wrapper layout-content-navbar layout-menu-fixed">
+        <div class="layout-container">
+            <!-- Menu -->
+
+            <div id="applicationSideMenu">
+
+            </div>
+            <!-- / Menu -->
+            <!-- Layout container -->
+            <div class="layout-page">
+                <!-- Navbar -->
+                <div id="topNavigation">
+                    <div class='card border border-info m-2 w-100'>
+                        <div class='card-body'>
+                            <div class='demo-inline-spacing text-center'>
+                                <div class='spinner-grow text-success' role='status'>
+                                    <span class='visually-hidden'>Loading...</span>
+                                </div> <div class='spinner-grow text-danger' role='status'>
+                                    <span class='visually-hidden'>Loading...</span>
+                                </div> <div class='spinner-grow text-warning' role='status'>
+                                    <span class='visually-hidden'>Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- / Navbar -->
+                <!-- Content wrapper -->
+                <div class="content-wrapper">
+                    <!-- Content -->
+                    <div class="flex-grow-1 container-p-y container-fluid">
+                        <div id="errorsDiv"></div>
+                        <div id="mainContent1">
+                            <form id="serviceForm">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <div class="d-flex justify-content-between">
+                                            <div class="p-2 mt-2 d-flex"
+                                                 style="border-right: rgb(105, 108, 255) 4px solid; cursor: pointer;"
+                                                 data-bs-toggle="collapse"
+                                                 data-bs-target="#serviceDetails"
+                                                 aria-expanded="true"
+                                                 aria-controls="serviceDetails">
+                                                <span class="fw-bolder">تفاصيل الخدمة</span>
+                                                <i class="ms-2 fas fa-chevron-down"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="serviceDetails" class="collapse show">
+                                        <div class="card-body">
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <label class="form-label">الخدمة الرئيسية:</label>
+                                                    <select class="form-control">
+                                                        <option>خدمات التصرفات العقارية</option>
+                                                        <option>خدمة أخرى</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label">رمز الخدمة:</label>
+                                                    <input type="text" class="form-control" value="DLD-RSTS-09" readonly>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <label class="form-label">الخدمة الفرعية:</label>
+                                                    <input type="text" class="form-control" placeholder="طلب تسجيل البيع">
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label">مالك الخدمة:</label>
+                                                    <select class="form-control">
+                                                        <option>إدارة ريادة الخدمات العقارية</option>
+                                                        <option>إدارة أخرى</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">وصف الخدمة:</label>
+                                                <textarea class="form-control" rows="3" placeholder="تتيح هذه الخدمة التقدم بطلب تسجيل عملية البيع (الكلي \ الجزئي) بين طرفي العقد البائع والمشتري أو من ينوب عنهم بشكل قانوني عن طريق شراء أرض أو عقار أو وحدة عقارية (مكتملة أو قيد الإنشاء)."></textarea>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <label class="form-label">تصنيف الخدمة (فرعي/تكميلي):</label>
+                                                    <select class="form-control">
+                                                        <option>فرعية</option>
+                                                        <option>تكميلي</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label">نوع الخدمة:</label>
+                                                    <select class="form-control">
+                                                        <option>إجرائية</option>
+                                                        <option>نوع آخر</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">الباقة:</label>
+                                                <select class="form-control">
+                                                    <option>باقة المستثمر</option>
+                                                    <option>باقة المتعامل</option>
+                                                    <option>باقة الوسيط العقاري</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="p-2 mt-2 d-flex"
+                                                 style="border-right: rgb(105, 108, 255) 4px solid; cursor: pointer;"
+                                                 data-bs-toggle="collapse"
+                                                 data-bs-target="#serviceInterconnection"
+                                                 aria-expanded="false"
+                                                 aria-controls="serviceInterconnection">
+                                                <span class="fw-bolder">ترابط الخدمة</span>
+                                                <i class="ms-2 fas fa-chevron-down"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="serviceInterconnection" class="collapse">
+                                        <div class="card-body">
+                                            <div class="table-responsive text-nowrap">
+                                                <label class="form-label">ترابط الخدمة داخلياً:</label>
+                                                <table id="table1" class="table table-striped table-bordered" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="w-px-20">#</th>
+                                                            <th>الخدمة</th>
+                                                            <th>ملاحظات</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td></td>
+                                                            <td>
+                                                                <select class="form-control" aria-label="Default select example">
+                                                                    <option value="">اختر الخدمة</option>
+                                                                    <option>خدمة 1</option>
+                                                                    <option>خدمة 2</option>
+                                                                </select>
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" class="form-control" />
+                                                            </td>
+                                                            <td class="d-flex justify-content-end pb-6">
+                                                                <button class="btn btn-sm btn-danger"
+                                                                        onclick="removeRow(this,'table1')"
+                                                                        type="button">
+                                                                    <i class="bx bx-trash"></i>
+                                                                </button>
+                                                                <button id="btnNewBusinessRequirementObjective" class="btn btn-sm btn-primary"
+                                                                        onclick="addRow('table1')" type="button" data-value="0">
+                                                                    <i class="bx bx-plus-circle"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="table-responsive text-nowrap">
+                                                <label class="form-label">ترابط الخدمة مع جهات اخرى:</label>
+                                                <table id="table2" class="table table-striped table-bordered" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="w-px-20">#</th>
+                                                            <th>الجهة</th>
+                                                            <th>ملاحظات</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td></td>
+                                                            <td>
+                                                                <select class="form-control" aria-label="Default select example">
+                                                                    <option value="">اختر الجهة</option>
+                                                                    <option>جهة 1</option>
+                                                                    <option>جهة 2</option>
+                                                                </select>
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" class="form-control" />
+                                                            </td>
+                                                            <td class="d-flex justify-content-end pb-6">
+                                                                <button class="btn btn-sm btn-danger"
+                                                                        onclick="removeRow(this,'table2')"
+                                                                        type="button">
+                                                                    <i class="bx bx-trash"></i>
+                                                                </button>
+                                                                <button id="btnNewBusinessRequirementObjective" class="btn btn-sm btn-primary"
+                                                                        onclick="addRow('table2')" type="button" data-value="0">
+                                                                    <i class="bx bx-plus-circle"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="table-responsive text-nowrap">
+                                                <label class="form-label">شركاء الخدمة:</label>
+                                                <table id="table3" class="table table-striped table-bordered" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="w-px-20">#</th>
+                                                            <th>شركاء الخدمة</th>
+                                                            <th>ملاحظات</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td></td>
+                                                            <td>
+                                                                <select class="form-control" aria-label="Default select example">
+                                                                    <option value="">اختر شركاء الخدمة</option>
+                                                                    <option>البنوك</option>
+                                                                    <option>الجهات التمويلية</option>
+                                                                    <option>الجهات الحكومية</option>
+                                                                </select>
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" class="form-control" />
+                                                            </td>
+                                                            <td class="d-flex justify-content-end pb-6">
+                                                                <button class="btn btn-sm btn-danger"
+                                                                        onclick="removeRow(this,'table3')"
+                                                                        type="button">
+                                                                    <i class="bx bx-trash"></i>
+
+                                                                </button>
+                                                                <button id="btnNewBusinessRequirementObjective" class="btn btn-sm btn-primary"
+                                                                        onclick="addRow('table3')" type="button" data-value="0">
+                                                                    <i class="bx bx-plus-circle"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">فئة الخدمة (G2G/G2C/G2B):</label>
+                                                <select class="form-control">
+                                                    <option value="">اختر فئة الخدمة</option>
+                                                    <option>G2G</option>
+                                                    <option>G2C</option>
+                                                    <option>G2B</option>
+                                                </select>
+                                            </div>
+                                            <div class="table-responsive text-nowrap">
+                                                <label class="form-label">الفئة المستفيدة من الخدمة:</label>
+                                                <table id="table4" class="table table-striped table-bordered" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="w-px-20">#</th>
+                                                            <th>الفئة</th>
+                                                            <th>ملاحظات</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td></td>
+                                                            <td>
+                                                                <select class="form-control" aria-label="Default select example">
+                                                                    <option value="">اختر الفئة المستفيدة </option>
+                                                                    <option>فئة 1</option>
+                                                                    <option>فئة 2</option>
+                                                                </select>
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" class="form-control" />
+                                                            </td>
+                                                            <td class="d-flex justify-content-end pb-6">
+                                                                <button class="btn btn-sm btn-danger"
+                                                                        onclick="removeRow(this,'table4')"
+                                                                        type="button">
+                                                                    <i class="bx bx-trash"></i>
+
+                                                                </button>
+                                                                <button id="btnNewBusinessRequirementObjective" class="btn btn-sm btn-primary"
+                                                                        onclick="addRow('table4')" type="button" data-value="0">
+                                                                    <i class="bx bx-plus-circle"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="p-2 mt-2 d-flex"
+                                                 style="border-right: rgb(105, 108, 255) 4px solid; cursor: pointer;"
+                                                 data-bs-toggle="collapse"
+                                                 data-bs-target="#achievementDetails"
+                                                 aria-expanded="false"
+                                                 aria-controls="achievementDetails">
+                                                <span class="fw-bolder">تفاصيل الانجاز</span>
+                                                <i class="ms-2 fas fa-chevron-down"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="achievementDetails" class="collapse">
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label class="form-label">متوسط وقت الإنجاز:</label>
+                                                <select class="form-control">
+                                                    <option value="">اختر متوسط وقت الإنجاز</option>
+                                                    <option>فوري</option>
+                                                    <option>أقل من ساعة</option>
+                                                    <option>1 - 3 ساعات</option>
+                                                    <option>نفس اليوم</option>
+                                                    <option>1 - 2 أيام عمل</option>
+                                                    <option>3 - 5 أيام عمل</option>
+                                                    <option>أكثر من 5 أيام عمل</option>
+                                                </select>
+                                            </div>
+                                            <div class="table-responsive text-nowrap">
+                                                <label class="form-label">رسوم الخدمة:</label>
+                                                <table id="table5" class="table table-striped table-bordered" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="w-px-20">#</th>
+                                                            <th>اسم الرسوم</th>
+                                                            <th>القيمة</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td></td>
+                                                            <td>
+                                                                <input type="text" class="form-control" />
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" class="form-control" />
+                                                            </td>
+                                                            <td class="d-flex justify-content-end pb-6">
+                                                                <button class="btn btn-sm btn-danger"
+                                                                        onclick="removeRow(this,'table5')"
+                                                                        type="button">
+                                                                    <i class="bx bx-trash"></i>
+
+                                                                </button>
+                                                                <button id="btnNewBusinessRequirementObjective" class="btn btn-sm btn-primary"
+                                                                        onclick="addRow('table5')" type="button" data-value="0">
+                                                                    <i class="bx bx-plus-circle"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="table-responsive text-nowrap">
+                                                <label class="form-label">طرق الدفع :</label>
+                                                <table id="table6" class="table table-striped table-bordered" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="w-px-20">#</th>
+                                                            <th>الطريقة</th>
+                                                            <th>الملاحظات</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td></td>
+                                                            <td>
+                                                                <select class="form-control" aria-label="Default select example">
+                                                                    <option value="">اختر طريقة الدفع </option>
+                                                                    <option>الدفع الذكي ePay</option>
+                                                                    <option>نقودي</option>
+                                                                    <option>منصة سداد دبي</option>
+                                                                    <option>شيك مدير باسم دائرة الأراضي والأملاك</option>
+                                                                </select>
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" class="form-control" />
+                                                            </td>
+                                                            <td class="d-flex justify-content-end pb-6">
+                                                                <button class="btn btn-sm btn-danger"
+                                                                        onclick="removeRow(this,'table6')"
+                                                                        type="button">
+                                                                    <i class="bx bx-trash"></i>
+
+                                                                </button>
+                                                                <button id="btnNewBusinessRequirementObjective" class="btn btn-sm btn-primary"
+                                                                        onclick="addRow('table6')" type="button" data-value="0">
+                                                                    <i class="bx bx-plus-circle"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="table-responsive text-nowrap">
+                                                <label class="form-label">قنوات الحصول على الخدمة :</label>
+                                                <table id="table7" class="table table-striped table-bordered" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="w-px-20">#</th>
+                                                            <th>القناه</th>
+                                                            <th>الملاحظات</th>
+                                                            <th>سيناريو الحصول على الخدمة</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td></td>
+                                                            <td>
+                                                                <select class="form-control" aria-label="Default select example">
+                                                                    <option value="">اختر قناه الحصول على الخدمة </option>
+                                                                    <option>تطبيق دبي ريست</option>
+                                                                    <option>الموقع الإلكتروني للدائرة</option>
+                                                                    <option>تطبيق دبي الآن</option>
+                                                                </select>
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" class="form-control" />
+                                                            </td>
+                                                            <td>
+                                                                <textarea class="form-control" rows="3" placeholder="أدخل خطوات التقديم"></textarea>
+                                                            </td>
+                                                            <td class="d-flex justify-content-end pb-6">
+                                                                <button class="btn btn-sm btn-danger"
+                                                                        onclick="removeRow(this,'table7')"
+                                                                        type="button">
+                                                                    <i class="bx bx-trash"></i>
+
+                                                                </button>
+                                                                <button id="btnNewBusinessRequirementObjective" class="btn btn-sm btn-primary"
+                                                                        onclick="addRow('table7')" type="button" data-value="0">
+                                                                    <i class="bx bx-plus-circle"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+
+
+                                            <div class="table-responsive text-nowrap">
+                                                <label class="form-label">مخرجات الخدمة:</label>
+                                                <table id="table8" class="table table-striped table-bordered" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="w-px-20">#</th>
+                                                            <th>المستند الصادر</th>
+                                                            <th>الملاحظات</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td></td>
+                                                            <td>
+                                                                <select class="form-control">
+                                                                    <option value="">اختر المستند الصادر</option>
+                                                                    <option>شهادة ملكية الكترونية /ملكية حق المنفعة الكترونية / عقد بيع مبدئي (شهادة بيان)/عقد تسجيل مبدئي</option>
+                                                                    <option>أرصدة الرسوم</option>
+                                                                    <option>خارطة الكترونية</option>
+                                                                </select>
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" class="form-control" />
+                                                            </td>
+                                                            <td class="d-flex justify-content-end pb-6">
+                                                                <button class="btn btn-sm btn-danger"
+                                                                        onclick="removeRow(this,'table8')"
+                                                                        type="button">
+                                                                    <i class="bx bx-trash"></i>
+
+                                                                </button>
+                                                                <button id="btnNewBusinessRequirementObjective" class="btn btn-sm btn-primary"
+                                                                        onclick="addRow('table8')" type="button" data-value="0">
+                                                                    <i class="bx bx-plus-circle"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="table-responsive text-nowrap">
+                                                <label class="form-label">متطلبات استكمال الخدمة - الأفراد:</label>
+                                                <table id="table9" class="table table-striped table-bordered" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="w-px-20">#</th>
+                                                            <th>الوثائق المطلوبة</th>
+                                                            <th>الملاحظات</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td></td>
+                                                            <td>
+                                                                <select class="form-control">
+                                                                    <option value="">اختر الوثيقة</option>
+                                                                    <option>شهادة عدم ممانعة الكترونية من المطور في مناطق التملك الحر</option>
+                                                                    <option>الهوية الإماراتية للبائع والمشتري </option>
+                                                                    <option>وكالة قانونيه </option>
+                                                                </select>
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" class="form-control" />
+                                                            </td>
+                                                            <td class="d-flex justify-content-end pb-6">
+                                                                <button class="btn btn-sm btn-danger"
+                                                                        onclick="removeRow(this,'table9')"
+                                                                        type="button">
+                                                                    <i class="bx bx-trash"></i>
+
+                                                                </button>
+                                                                <button id="btnNewBusinessRequirementObjective" class="btn btn-sm btn-primary"
+                                                                        onclick="addRow('table9')" type="button" data-value="0">
+                                                                    <i class="bx bx-plus-circle"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="table-responsive text-nowrap">
+                                                <label class="form-label">متطلبات استكمال الخدمة - الشركات:</label>
+                                                <table id="table10" class="table table-striped table-bordered" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="w-px-20">#</th>
+                                                            <th>الوثائق المطلوبة</th>
+                                                            <th>الملاحظات</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td></td>
+                                                            <td>
+                                                                <select class="form-control">
+                                                                    <option value="">اختر الوثيقة</option>
+                                                                    <option>الرخصة التجارية</option>
+                                                                </select>
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" class="form-control" />
+                                                            </td>
+                                                            <td class="d-flex justify-content-end pb-6">
+                                                                <button class="btn btn-sm btn-danger"
+                                                                        onclick="removeRow(this,'table10')"
+                                                                        type="button">
+                                                                    <i class="bx bx-trash"></i>
+
+                                                                </button>
+                                                                <button id="btnNewBusinessRequirementObjective" class="btn btn-sm btn-primary"
+                                                                        onclick="addRow('table10')" type="button" data-value="0">
+                                                                    <i class="bx bx-plus-circle"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <!--<div class="table-responsive text-nowrap">
+                                                <label class="form-label">سيناريوهات الحصول على الخدمة - عبر مركز الخدمة:</label>
+                                                <table id="table11" class="table table-striped table-bordered" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="w-px-20">#</th>
+                                                            <th>الخطوة</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td></td>
+                                                            <td>
+                                                                <input type="text" class="form-control" placeholder="أدخل الخطوة عند التقديم من خلال مركز الخدمة" />
+                                                            </td>
+                                                            <td class="d-flex justify-content-end pb-6">
+                                                                <button class="btn btn-sm btn-danger"
+                                                                        onclick="removeRow(this,'table11')"
+                                                                        type="button">
+                                                                    <i class="bx bx-trash"></i>
+
+                                                                </button>
+                                                                <button id="btnNewBusinessRequirementObjective" class="btn btn-sm btn-primary"
+                                                                        onclick="addRow('table11')" type="button" data-value="0">
+                                                                    <i class="bx bx-plus-circle"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="table-responsive text-nowrap">
+                                                <label class="form-label">سيناريوهات الحصول على الخدمة - عبر التطبيق:</label>
+                                                <table id="table12" class="table table-striped table-bordered" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="w-px-20">#</th>
+                                                            <th>الخطوة</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td></td>
+                                                            <td>
+                                                                <input type="text" class="form-control" placeholder="أدخل الخطوة عند التقديم من خلال مركز الخدمة" />
+                                                            </td>
+                                                            <td class="d-flex justify-content-end pb-6">
+                                                                <button class="btn btn-sm btn-danger"
+                                                                        onclick="removeRow(this,'table12')"
+                                                                        type="button">
+                                                                    <i class="bx bx-trash"></i>
+
+                                                                </button>
+                                                                <button id="btnNewBusinessRequirementObjective" class="btn btn-sm btn-primary"
+                                                                        onclick="addRow('table12')" type="button" data-value="0">
+                                                                    <i class="bx bx-plus-circle"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>-->
+                                            
+                                            <div class="mb-3">
+                                                <label class="form-label">أوقات تقديم الخدمة:</label>
+                                                <select class="form-control">
+                                                    <option value="">اختر وقت التقديم</option>
+                                                    <option>من 8 صباحاً إلى 2 ظهراً</option>
+                                                    <option>من 8 صباحاً إلى 4 عصراً</option>
+                                                    <option>من 9 صباحاً إلى 5 مساءً</option>
+                                                    <option>24/7 (خدمة إلكترونية)</option>
+                                                </select>
+                                                <small class="form-text text-muted">يرجى اختيار الفترة الزمنية المتاحة لتقديم الخدمة</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="p-2 mt-2 d-flex"
+                                                 style="border-right: rgb(105, 108, 255) 4px solid; cursor: pointer;"
+                                                 data-bs-toggle="collapse"
+                                                 data-bs-target="#termsAndConditions"
+                                                 aria-expanded="false"
+                                                 aria-controls="termsAndConditions">
+                                                <span class="fw-bolder">الشروط والاحكام</span>
+                                                <i class="ms-2 fas fa-chevron-down"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="termsAndConditions" class="collapse">
+                                        <div class="card-body">
+                                            <div class="table-responsive text-nowrap">
+                                                <label class="form-label">الشروط والاحكام:</label>
+                                                <table id="table11" class="table table-striped table-bordered" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="w-px-20">#</th>
+                                                            <th>الشروط والاحكام</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td></td>
+                                                            <td>
+                                                                <select class="form-control">
+                                                                    <option value="">اختر الشروط والاحكام المطبقة</option>
+                                                                    <option>في حال عدم تسجيل الجهة مسبقاً يتوجب تسجيل الجهة عبر التقدم بطلب تسجيل شركة</option>
+                                                                </select>
+                                                            </td>
+                                                            <td class="d-flex justify-content-end pb-6">
+                                                                <button class="btn btn-sm btn-danger"
+                                                                        onclick="removeRow(this,'table11')"
+                                                                        type="button">
+                                                                    <i class="bx bx-trash"></i>
+
+                                                                </button>
+                                                                <button id="btnNewBusinessRequirementObjective" class="btn btn-sm btn-primary"
+                                                                        onclick="addRow('table11')" type="button" data-value="0">
+                                                                    <i class="bx bx-plus-circle"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-end gap-2">
+                                    <button type="submit" class="btn btn-primary">حفظ</button>
+                                    <button type="button" class="btn btn-secondary" onclick="document.getElementById('serviceForm').reset();">إعادة تعيين</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+                <div id="mainContent" hidden></div>
+            </div>
+            <!-- / Content -->
+            <!-- Footer -->
+            <footer class="content-footer footer bg-footer-theme">
+                <!--<p>Hello from footer</p>-->
+
+            </footer>
+            <!-- / Footer -->
+
+            <div class="content-backdrop fade"></div>
+        </div>
+                <!-- Content wrapper -->
+    </div>
+
+    <!-- Overlay -->
+    <div class="layout-overlay layout-menu-toggle"></div>
+    <script src="/assets/vendor/js/helpers.js"></script>
+
+    <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
+    <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
+    <script src="/assets/js/config.js"></script>
+    <!-- Core JS -->
+    <!-- build:js assets/vendor/js/core.js -->
+
+    <script src="/assets/vendor/libs/popper/popper.js"></script>
+    <script src="/assets/vendor/js/bootstrap.js"></script>
+    <script src="/assets/js/bs-steppr.js"></script>
+    <script src="/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+
+    <script src="/Assets/Js/ApexChart.1.0.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/easy-pie-chart/2.1.6/jquery.easypiechart.min.js"></script>
+
+
+    <script src="/assets/vendor/js/menu.js"></script>
+    <script src="/assets/js/select2.js"></script>
+
+    <script src="/assets/js/tagify.js"></script>
+    <!-- endbuild -->
+    <!-- Vendors JS -->
+    <!-- Main JS -->
+    <script src="/assets/js/main.js"></script>
+
+    <script>
+        initForm('MainApplicationMenu', populateApplicationMenu, populateApplicationMenu, null, false);
+        initForm('TopNavigation', populateTopNavigation, populateTopNavigation, null, false);
+        initForm();
+        function addRow(tableId) {
+            const table = document.querySelector(`#${tableId} tbody`);
+            const lastRow = table.querySelector("tr:last-child");
+            const newRow = lastRow.cloneNode(true); // deep clone
+
+            // Clear inputs in cloned row
+            newRow.querySelectorAll('select, input').forEach(input => {
+                if (input.tagName === "SELECT") {
+                    input.selectedIndex = 0;
+                } else {
+                    input.value = '';
+                }
+            });
+
+            table.appendChild(newRow);
+            updateRowNumbers(tableId);
+        }
+
+        function removeRow(button, tableId) {
+            const row = button.closest("tr");
+            const tableBody = document.querySelector(`#${tableId} tbody`);
+
+            if (tableBody.rows.length > 1) {
+                row.remove();
+                updateRowNumbers(tableId);
+            } else {
+                alert("لا يمكن حذف الصف الأخير.");
+            }
+        }
+
+        function updateRowNumbers(tableId) {
+            if (tableId != '') {
+
+            const table = document.querySelector(`#${tableId} tbody`);
+            const rows = table.querySelectorAll("tr");
+            rows.forEach((row, index) => {
+                const numberCell = row.querySelector("td:first-child");
+                numberCell.textContent = index + 1;
+            });
+            }
+        }
+
+        // Optional: Initialize row numbers for all tables on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll("table[data-table-source='List']").forEach(table => {
+                updateRowNumbers(table.id);
+            });
+        });
+
+</script>
+</body>
+</html>

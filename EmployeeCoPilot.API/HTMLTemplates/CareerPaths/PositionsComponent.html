@@ -1,0 +1,206 @@
+﻿<div data-found="true">
+    <div class="stepper-container horizontal-stepper mb-5" data-table-source="List">
+        <div class="stepper-wrapper"  data-template style="margin-bottom: 40px;">
+                <!-- Important for framework to work -->
+                <div class="text-center" data-step="@Record" aria-selected="true">
+                    <button type="button" class="stepper-item btn" onclick="showPosition(this)" data-record="@Record"
+                        data-value="@OrganizationPositionID">
+                        
+                        <div class="stepper-label mt-2" data-value="@PositionTitleArabic">@PositionTitleArabic</div>
+                    </button>
+                </div>
+                <!-- <div class="stepper-line"></div> -->
+                 <i id="OrganizationPosition_@Record" class='bx  bx-arrow-back stepper-icon fs-3'  style="color:var(--cp-primary-color)"></i> 
+        </div>
+    </div>
+    <div id="stepPanels" data-table-source="List">
+        <div data-template>
+            <div class="step-panel d-none" id="step-@Record">
+                <div class="fs-4" style="font-weight: bold; color: rgb(67 56 202);"
+                    data-value="@PositionTitleArabic">
+                    @PositionTitleArabic
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem;"
+                    class="mt-4">
+
+                    <!-- الدرجة الوظيفية -->
+                    <div class="d-flex align-items-center gap-2">
+                        <i class='bx bx-star' style="font-size: 24px; color: rgb(59 130 246 )"></i>
+                        <div class="d-flex flex-column">
+                            <div style="color: rgb(59 130 246 ); font-weight: bold;">
+                                الدرجة الوظيفية:
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 6px; margin-top: 4px;">
+                                <span class="text-gray-700" data-value="@JobGrade">@JobGrade</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class='bx bx-book-open' style="font-size: 24px; color: rgb(59 130 246 );"></i>
+                        <div class="d-flex flex-column">
+                            <div style="color: rgb(59 130 246 ); font-weight: bold;"> المؤهل العلمي: </div>
+                            <div style="display: flex; align-items: center; gap: 6px; margin-top: 4px;">
+                                <span class="text-gray-700"
+                                    data-value="@QualificationArabic">@QualificationArabic</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class='bx bx-time-five' style="font-size: 24px; color: rgb(59 130 246 );"></i>
+                        <div class="d-flex flex-column">
+                            <div style="color: rgb(59 130 246 ); font-weight: bold;"> الخبرة: </div>
+                            <div style="display: flex; align-items: center; gap: 6px; margin-top: 4px;">
+                                <span class="text-gray-700" data-value="@ExperienceYears">@ExperienceYears سنوات</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div data-found="false">
+
+    <div class="nav-align-top">
+        <h2 class="mb-6 animate-fadeIn text-center tajawal-bold fs-2" style="color: var(--cp-primary-color);">
+            برنامج المسار
+            الوظيفي
+        </h2>
+        <ul class="nav nav-tabs nav-fill" id="requestsTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button type="button" class="nav-link active d-flex flex-wrap" role="tab" data-bs-toggle="tab" data-bs-target="#div1"
+                    aria-selected="true">
+                    <span class="d-none d-sm-inline-flex align-items-center text-wrap">
+                        <i class="icon-base bx bx-git-branch icon-sm me-1_5"></i>تعريف المسار الوظيفي
+                    </span>
+                   
+                </button>
+            </li>
+
+            <li class="nav-item" role="presentation">
+                <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#div2"
+                    aria-controls="divServiceAssignedNotStartedCatalogueRequestList" aria-selected="false"
+                    tabindex="-1">
+                    <span class="d-none d-sm-inline-flex align-items-center text-wrap">
+                        <i class="icon-base bx bx-table icon-sm me-1_5"></i>أنواع المسارات الوظيفية 
+                    </span>
+                </button>
+            </li>
+
+            <li class="nav-item" role="presentation">
+                <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#div3"
+                    aria-controls="divServiceInQueueCatalogueRequestList" aria-selected="false" tabindex="-1">
+                    <span class="d-none d-sm-inline-flex align-items-center text-wrap">
+                        <i class="icon-base bx bxs-star icon-sm me-1_5"></i>أهمية المسار الوظيفي
+                    </span>
+                </button>
+            </li>
+
+            <li class="nav-item" role="presentation">
+                <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#div4"
+                    aria-controls="divServiceInQueueCatalogueRequestList" aria-selected="false" tabindex="-1">
+                    <span class="d-none d-sm-inline-flex align-items-center text-wrap">
+                        <i class="icon-base bx bxs-calendar icon-sm me-1_5"></i>متطلبات التدرج الوظيفي
+                    </span>
+                </button>
+            </li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane fade active show" id="div1" role="tabpanel">
+                <div id="definition_of_carrer_path ">
+                    <h4 class="mb-4 tajawal-bold" style="color:var(--cp-primary-color);font-size: 1.250rem;">ماهو المسار
+                        الوظيفي؟
+                    </h4>
+                    <p class="text-gray-600 text-sm sm:text-base mb-3 font-arabic">
+                        المسار الوظيفي هو مجموعة الوظائف
+                        المتتابعة التي يتدرج فيها الموظف، والذي تتحدد بموجبه مستويات الوظائف ذات التخصص المتماثل، بحسب
+                        المؤهلات والخبرات وحجم المسؤوليات الخاصة بكل وظيفة.
+                    </p>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="div2" role="tabpanel">
+                <div id="types">
+                    <h4 class="mb-4 tajawal-bold" style="color:var(--cp-primary-color);font-size: 1.250rem;">
+                        أنواع المسارات الوظيفية
+                    </h4>
+                    <div class="space-y-6">
+                        <div>
+                            <div>
+                                <h5 class="text-base sm:text-lg font-medium text-gray-800 mb-2 font-arabic">
+                                    المسار الوظيفي التصاعدي
+                                    (الرأسي):
+                                </h5>
+                            </div>
+                            <p class="text-gray-600 text-sm sm:text-base leading-relaxed font-arabic">
+                                هو التدرج في السلم الوظيفي إلى وظائف ذات مستوى أعلى من حيث:
+                            </p>
+                            <ul
+                                class="list-disc mr-4 sm:mr-6 mt-2 text-gray-600 text-sm sm:text-base space-y-1 font-arabic">
+                                <li>المسؤوليات والمهام.</li>
+                                <li>الصلاحيات.</li>
+                                <li>الراتب والمزايا.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="text-base sm:text-lg font-medium text-gray-800 mb-2 font-arabic">
+                                المسار الوظيفي الأفقي
+                                (الجانبي)
+                            </h5>
+                            <p class="text-gray-600 text-sm sm:text-base leading-relaxed font-arabic">
+                                هو الانتقال إلى وظيفة مختلفة ولكن على نفس المستوى الوظيفي، ولا يشمل بالضرورة ترقية في
+                                الدرجة أو
+                                الراتب بهدف اكتساب مهارات وخبرات جديدة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="div3" role="tabpanel">
+                <div id="importance">
+                    <h4 class="mb-4 tajawal-bold" style="color:var(--cp-primary-color);font-size: 1.250rem;">
+                        أهمية المسار الوظيفي
+                    </h4>
+                    <ul class="list-decimal mr-4 sm:mr-6 text-gray-600 text-sm sm:text-base space-y-2 font-arabic">
+                        <li>المساهمة في تحقيق أهداف الموظفين والدائرة من حيث السعادة الوظيفية والارتقاء بالأداء المؤسسي.
+                        </li>
+                        <li>
+                            خطة المسار الوظيفي تساعد في التدرج الوظيفي للأعمال واحتياجات الفرد خلال كل مرحلة على طول
+                            المسار
+                            للتدريب لزيادة مهاراته وأيضاً معارفه واتجاهاته لكي يكون مناسباً للوظيفة التي سيشغلها.
+                        </li>
+                        <li>تخطيط عمليات النقل الداخلي والترقية بناء على الاحتياجات الفعلية في الوحدات التنظيمية.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="div4" role="tabpanel">
+                <div id="requirements">
+                    <h4 class="mb-4 tajawal-bold" style="color:var(--cp-primary-color);font-size: 1.250rem;">
+                        متطلبات التدرج في المسارات
+                        الوظيفية
+                    </h4>
+                    <p class="text-gray-600 text-sm sm:text-base mb-3 font-arabic">
+                        التدرج في المسارات الوظيفية يتطلب مجموعة من المتطلبات والعوامل التي تُمكّن الموظف من الانتقال من
+                        مستوى
+                        وظيفي إلى مستوى أعلى. وفيما يلي أبرز متطلبات التدرج في المسارات الوظيفية:
+                    </p>
+                    <ul class="list-disc mr-4 sm:mr-6 text-gray-600 text-sm sm:text-base space-y-1 font-arabic">
+                        <li>المؤهلات العلمية</li>
+                        <li>الخبرة العملية</li>
+                        <li>المهارات المهنية والشخصية</li>
+                        <li>الأداء الوظيفي</li>
+                        <li>برامج التدريب والتطوير</li>
+                        <li>الكفاءات السلوكية</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+
+</style>

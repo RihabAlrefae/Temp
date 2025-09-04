@@ -1,0 +1,36 @@
+{
+  "Code": "ProjectGeneralEnquiry",
+  "QueryStatementSource": "ProjectGeneralEnquiry.txt",
+  "BasicQueryStatement": "",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "PROJ_NUMBER",
+      "FilterStatement": " AND (proj.project_number = [VALUE] ) ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "False"
+      }
+    },
+    {
+      "Code": "PROJ_NAME",
+      "FilterStatement": " AND ( (UPPER(proj.name_en) like '%[VALUE]%') OR (UPPER(Proj.name_ar) like '%[VALUE]%') ) ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "False"
+      }
+    }
+  ]
+}

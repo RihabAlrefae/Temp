@@ -1,0 +1,20 @@
+﻿<div data-found="true">
+    <label class="fw-bold font-secondary mb-2">[@Resources:AppointmentResources,AVAILABLE_TIMING]</label>
+    <div data-table-source="List">
+        <div data-template="true">
+            <div class=" d-flex align-items-center mb-1">
+                <input data-value="@Value" class="form-check-input mx-2" value="@Value" type="radio"
+                    name="RequestedTime" id="time_@Value" onchange="setRequestedTimeSlots('@Value')">
+                <label class="form-check-label fw-medium font-secondary-dark" for="time_@Value">
+                    <span data-value="@Text">@Text</span>
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+<div data-found="false" class="mb-5 mb-md-0">
+    <div style="position: absolute; top: 40%;">
+        <label class="fw-bold text-danger">[@Resources:AppointmentResources,TIMING_NOT_AVAILABLE]</label>
+
+    </div>
+</div>

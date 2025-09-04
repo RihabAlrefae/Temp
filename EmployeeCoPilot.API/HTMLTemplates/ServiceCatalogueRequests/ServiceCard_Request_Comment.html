@@ -1,0 +1,32 @@
+﻿
+    <div class="card-body">
+        <div class="mb-4">
+            <label for="uplAttachmentFile" class="form-label">[@Resources:ServiceCatalogueRequestsResource,ATTACHMENT]</label>
+            <input type="file" class="form-control" value="@AttachmentFilePath" id="uplAttachmentFile" data-input="AttachmentFilePath" accept=".png, .jpg, .jpeg, .pdf">
+            <input type="hidden" data-input="filePathHidden" id="filePathHidden" name="AttachmentPath">
+
+        </div>
+    </div>
+    <div class="card-footer text-center bg-white p-4">
+
+        <div class="d-flex align-items-center justify-content-center gap-2">
+            <button id="btnSaveAndSend" class="dld-btn dld-btn-secondary dld-btn-sm"
+                    onclick="event.preventDefault(); uploadFile(this);"
+                    data-action="SEND_SERVICE_ITEM_REQUEST_STEP" data-action-authorize="ServiceCatalogueRequestDetails|EDIT" type="button" data-component-uniqueid="divStepCommentSection">
+                [@Resources:ServiceCatalogueRequestsResource,APPROVE]
+                <i class="bx  bx-cursor"></i>
+            </button>
+            <button id="btnReturn" class="btn btn-secondary dld-btn dld-btn-sm rounded-sm"
+                    onclick="event.preventDefault(); uploadFile(this);"
+                    data-action="RETURN_SERVICE_ITEM_REQUEST_STEP" data-action-authorize="ServiceCatalogueRequestDetails|EDIT" type="button" data-component-uniqueid="divStepCommentSection">
+                [@Resources:ServiceCatalogueRequestsResource,RETURN]
+                <i class="bx  bx-arrow-left-stroke-circle fs-5"></i>
+            </button>
+            <button id="btnCancel" class="dld-btn dld-btn-secondary dld-btn-sm bg-red-500"
+                    onclick="event.preventDefault(); uploadFile(this);"
+                    data-action="CANCEL_SERVICE_ITEM_REQUEST" data-action-authorize="ServiceCatalogueRequestDetails|EDIT" type="button" data-component-uniqueid="divStepCommentSection">
+                [@Resources:ServiceCatalogueRequestsResource,CANCEL]
+                <i class="bx bx-x"></i>
+            </button>
+        </div>
+    </div>

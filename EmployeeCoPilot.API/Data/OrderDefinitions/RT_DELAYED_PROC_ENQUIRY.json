@@ -1,0 +1,25 @@
+{
+  "OrderCode": "RT_DELAYED_PROC_ENQUIRY",
+  "OrderExpression": "ما هي الإجراءات المتأخرة في مكاتب أمناء التسجيل اليوم؟",
+  "HelpingExpression": [
+    "ما هي الإجراءات المتأخرة في مكاتب أمناء التسجيل اليوم؟",
+    "ما هي الإجراءات المتأخرة في مكاتب أمناء التسجيل أمس؟"
+  ],
+  "NextOrderHelpingExpression": [
+    "ما هي الإجراءات المتأخرة؟"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DURATION",
+      "IsRequired": true,
+      "Format": null,
+      "Type": 1,
+      "LookupCode": "DURATIONS"
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "SEND_EMAIL"
+  ]
+
+}

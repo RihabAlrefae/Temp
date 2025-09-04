@@ -1,0 +1,224 @@
+﻿<div class="row mb-2">
+    <div class="col-xl-6 col-lg-6 col-md-12 col-12">
+        <div class="card mb-1">
+            <div class="card-body">
+                <div class="d-flex justify-content-between p-0 pb-0">
+                    <h2>
+                        تصرفات
+                    </h2>
+                </div>
+                <hr class="p-0" />
+                <div class="d-flex justify-content-between">
+                    <div class="text-center">
+                        <i class="bx bx-md bx-transfer text-primary fs-3"></i>
+                        <span class="fs-4 text-gray fw-bold">معاملات</span>
+                        <div class="text-center">
+                            <span class="text-gray fs-3 fw-bold" data-holder="true" data-attribute="TotalCount" data-format="">@DisplayedData</span>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <i class="bx bx-md bx-dollar text-primary fs-3"></i>
+                        <span class="fs-4 text-gray fw-bold">قيمة</span>
+                        <div class="text-center">
+                            <span class="text-gray fs-3 fw-bold">1.36B</span>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <i class="bx bx-md bx-gift text-primary fs-3"></i>
+                        <span class="fs-4 text-gray fw-bold">إيراد</span>
+                        <div class="text-center">
+                            <span class="text-gray fs-3 fw-bold">1.2M</span>
+                        </div>
+                    </div>
+                </div>
+                <hr class="p-0" />
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="text-center">
+                            <h4>مبايعات</h4>
+                        </div>
+                        <div id="expensesOfWeek"></div>
+
+                        <div>
+                            <i class="bx bx-sm bx-transfer text-primary fs-6"></i>
+                            <span class="text-gray fs-6 fw-bold">1,2000</span>
+                        </div>
+                        <div>
+                            <i class="bx bx-sm bx-dollar text-info fs-6"></i>
+                            <span class="text-gray fs-6">1.3M</span>
+                        </div>
+                        <div>
+                            <i class="bx bx-sm bx-gift text-gray fs-6"></i>
+                            <span class="text-gray fs-6">1.34B</span>
+                        </div>
+                    </div>
+                    <div style="border-left: 1px dashed gray">
+                    </div>
+                    <div>
+                        <div class="text-center">
+                            <h4>رهونات</h4>
+                        </div>
+                        <div id="expensesOfWeek1"></div>
+
+                        <div>
+                            <i class="bx bx-sm bx-transfer text-primary fs-6"></i>
+                            <span class="text-gray fs-6 fw-bold">1,2000</span>
+                        </div>
+                        <div>
+                            <i class="bx bx-sm bx-dollar text-info fs-6"></i>
+                            <span class="text-gray fs-6">1.3M</span>
+                        </div>
+                        <div>
+                            <i class="bx bx-sm bx-gift text-gray fs-6"></i>
+                            <span class="text-gray fs-6">1.34B</span>
+                        </div>
+                    </div>
+                    <div style="border-left: 1px dashed gray">
+                    </div>
+
+                    <div>
+                        <div class="text-center">
+                            <h4>أخرى</h4>
+                        </div>
+                        <div id="expensesOfWeek2"></div>
+
+                        <div>
+                            <i class="bx bx-sm bx-transfer text-primary fs-6"></i>
+                            <span class="text-gray fs-6 fw-bold">1,2000</span>
+                        </div>
+                        <div>
+                            <i class="bx bx-sm bx-dollar text-info fs-6"></i>
+                            <span class="text-gray fs-6">1.3M</span>
+                        </div>
+                        <div>
+                            <i class="bx bx-sm bx-gift text-gray fs-6"></i>
+                            <span class="text-gray fs-6">1.34B</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-6 col-lg-6 col-md-12 col-12">
+        <div class="card mb-1">
+            <div class="card-body">
+                <div class="d-flex justify-content-between p-0 pb-0">
+                    <h2>
+                        المعاملات على مدار الساعة
+                    </h2>
+                </div>
+                <hr class="p-0" />
+                <div id="incomeChart"></div>
+            </div>
+        </div>
+
+    </div>
+    <div class="col-xl-4 col-lg-6 col-md-12 col-12" style="display: none;">
+        <div class="d-flex p-1 pb-0">
+            <button type="button" class="btn btn-primary btn-sm" role="tab" data-bs-toggle="tab" data-bs-target="#navs-top-home" aria-controls="navs-top-home" aria-selected="true">
+                المكاتب
+            </button>
+            <button type="button" class="btn btn-info btn-sm" role="tab" data-bs-toggle="tab" data-bs-target="#navs-top-home" aria-controls="navs-top-home" aria-selected="true">
+                المدققين
+            </button>
+        </div>
+        <div class="card w-100 p-0">
+            <div class="card-body">
+                <div class="d-flex justify-content-between mt-0 mb-0">
+                    <div>
+                        <h5>أداء المكاتب</h5>
+                    </div>
+                    <div>
+                        <h3>690</h3>
+                    </div>
+                </div>
+                <hr class="mt-0 mb-2" />
+
+                <div class="d-flex justify-content-between mb-0 mt-0 mb-sm-0 p-0">
+                    <div class="d-flex mb-sm-0 p-0">
+                        <div class="badge bg-info fs-6">
+                            1
+                        </div>
+                        <div class="m-1 mb-0 ml-0">
+                            <h5 class="m-0 mr-1">دوريشستر</h5>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="progress-top-label">
+                        <h3 class="mb-0 mt-0 d-flex justify-content-end">120<small class="fs-6 mt-1">(30%)</small></h3>
+                        <div class="progress mt-0">
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: 20%" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-0 mt-1 d-flex justify-content-between">
+                        <div class="d-flex">
+                            <i class="bx bx-sm bx-album text-danger"></i>
+                            <h6 class="text-gray mt-1">120</h6>
+                        </div>
+                        <div class="d-flex">
+                            <i class="bx bx-sm bx-alarm text-info"></i>
+                            <h6 class="text-gray mt-1">120</h6>
+                        </div>
+                        <div class="d-flex">
+                            <i class="bx bx-sm bx-analyse text-gray"></i>
+                            <h6 class="text-gray mt-1">120</h6>
+                        </div>
+                        <div class="d-flex">
+                            <i class="bx bx-sm bx-alarm text-gray"></i>
+                            <h6 class="text-gray mt-1">120</h6>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="mt-0 mb-2" />
+                <div class="d-flex justify-content-between mb-0 mt-0 mb-sm-0 p-0">
+                    <div class="d-flex mb-sm-0 p-0">
+                        <div class="badge bg-info fs-6">
+                            1
+                        </div>
+                        <div class="mt-2">
+                            <h5 class="m-0 mr-1">سيل</h5>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="progress-top-label">
+                        <h3 class="mb-0 mt-0 d-flex justify-content-end">120<small class="fs-6 mt-1">(30%)</small></h3>
+                        <div class="progress mt-0">
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: 20%" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m-0 mt-1 d-flex justify-content-between">
+                        <div class="d-flex">
+                            <i class="bx bx-sm bx-album text-danger"></i>
+                            <h6 class="text-gray mt-1">120</h6>
+                        </div>
+                        <div class="d-flex">
+                            <i class="bx bx-sm bx-alarm text-info"></i>
+                            <h6 class="text-gray mt-1">120</h6>
+                        </div>
+                        <div class="d-flex">
+                            <i class="bx bx-sm bx-analyse text-gray"></i>
+                            <h6 class="text-gray mt-1">120</h6>
+                        </div>
+                        <div class="d-flex">
+                            <i class="bx bx-sm bx-alarm text-gray"></i>
+                            <h6 class="text-gray mt-1">120</h6>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</div>

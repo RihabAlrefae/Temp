@@ -1,0 +1,215 @@
+﻿WITH developer_project
+     AS (SELECT proj.percent_completed,
+                proj.name_ar,
+                proj_status.name_ar project_status_name,
+                developer_number,
+                proj.developer_id,
+                project_id,
+                part.name_ar as developer_name_ar,proj.project_value,proj.building_contract_value
+         FROM   dldtabu.developer dev
+                INNER JOIN dldtabu.projects proj
+                        ON proj.developer_id = dev.developer_id
+                INNER JOIN dldtabu.participants part on part.participant_id = dev.participant_id
+                INNER JOIN dldtabu.project_status proj_status
+                        ON proj_status.code = proj.project_status
+         WHERE  1=1
+         AND ( (UPPER(PART.name_en) like '%DEVELOPER_NAME_FILTER%') OR (UPPER(PART.name_ar) like '%DEVELOPER_NAME_FILTER%') )
+         
+                AND PROJ_STATUS_FILTER
+         ORDER  BY part.name_ar),
+     inflow
+     AS (SELECT Sum(payment_amount) amount,
+                ta.project_id
+         FROM   dldtabu.procedure_inst_ta_payment_reqs req
+                INNER JOIN dldtabu.ta_procedure_project ta
+                        ON ta.procedure_id = req.procedure_id
+                           AND ta.procedure_number = req.procedure_number
+                           AND ta.procedure_year = req.procedure_year
+         WHERE  1 = 1
+                AND payment_status = 'ACTIVE'
+                AND req.payment_type = 'INFLOW'
+                and req.payment_request_sub_type_id not in (1,6) --execluding dld fees
+                and req.payment_request_types_id not in (31) --execulding unallocated funds
+         GROUP  BY ta.project_id),
+         UNALLOCATED_FUNDS
+     AS (SELECT SUM(PAYMENT_AMOUNT) AMOUNT,
+                TA.PROJECT_ID
+         FROM   DLDTABU.PROCEDURE_INST_TA_PAYMENT_REQS REQ
+                INNER JOIN DLDTABU.TA_PROCEDURE_PROJECT TA
+                        ON TA.PROCEDURE_ID = REQ.PROCEDURE_ID
+                           AND TA.PROCEDURE_NUMBER = REQ.PROCEDURE_NUMBER
+                           AND TA.PROCEDURE_YEAR = REQ.PROCEDURE_YEAR
+         WHERE  1 = 1
+                AND PAYMENT_STATUS = 'ACTIVE'
+                AND REQ.PAYMENT_TYPE = 'INFLOW'
+                AND REQ.PAYMENT_REQUEST_TYPES_ID IN (31) --EXECULDING UNALLOCATED FUNDS
+         GROUP  BY TA.PROJECT_ID),
+          buyer_inflow
+     AS (SELECT Sum(payment_amount) amount,
+                ta.project_id
+         FROM   dldtabu.procedure_inst_ta_payment_reqs req
+                INNER JOIN dldtabu.ta_procedure_project ta
+                        ON ta.procedure_id = req.procedure_id
+                           AND ta.procedure_number = req.procedure_number
+                           AND ta.procedure_year = req.procedure_year
+         WHERE  1 = 1
+                AND payment_status = 'ACTIVE'
+                AND req.payment_type = 'INFLOW'
+                and req.payment_request_sub_type_id in (4,5,38)
+         GROUP  BY ta.project_id),
+         bank_guarantee_inflow
+     AS (select nvl(bank_guarantee,0) amount,project_id from (
+select max(proj_act.procedure_inst_proj_activ_id),project_id,bank_guarantee from dldtabu.procedure_inst_proj_activ proj_act
+     where nvl(proj_act.is_approved,0) = 1
+group by proj_act.project_id,proj_act.bank_guarantee)),
+     outflow
+     AS (SELECT Sum(payment_amount) amount,
+                ta.project_id
+         FROM   dldtabu.procedure_inst_ta_payment_reqs req
+                INNER JOIN dldtabu.ta_procedure_project ta
+                        ON ta.procedure_id = req.procedure_id
+                           AND ta.procedure_number = req.procedure_number
+                           AND ta.procedure_year = req.procedure_year
+         WHERE  1 = 1
+                AND payment_status = 'ACTIVE'
+                AND req.payment_type = 'OUTFLOW'
+                and req.payment_request_types_id not in (38) --execluding dld fees payment
+         GROUP  BY ta.project_id),
+         sold_value as (select sum(pi.worth_value) total_sold_value, proj.project_id from dldtabu.procedure_instances pi
+inner join dldtabu.procedure_instance_properties pip on pi.procedure_id = pip.procedure_id
+and pi.procedure_year = pip.procedure_year
+and pi.procedure_number = pip.procedure_number
+inner join resr.resr_trans_group_procedures gr on gr.procedure_id = pi.procedure_id
+inner join dldtabu.properties prop on prop.property_id = pip.property_id
+inner join dldtabu.projects proj on proj.project_id = prop.project_id
+where pi.instance_date > proj.project_adoption_date and gr.group_id=1 and pi.row_status_code in ('COMMITTED','COMPLETED')
+group by proj.project_id),
+last_inspection_date as (select proj_insp.project_id,max(proj_insp.inspection_date) last_insp_date from dldtabu.project_inspections proj_insp
+group by proj_insp.project_id),
+management_outflow
+     AS (SELECT Sum(payment_amount) amount,
+                ta.project_id
+         FROM   dldtabu.procedure_inst_ta_payment_reqs req
+                INNER JOIN dldtabu.ta_procedure_project ta
+                        ON ta.procedure_id = req.procedure_id
+                           AND ta.procedure_number = req.procedure_number
+                           AND ta.procedure_year = req.procedure_year
+         WHERE  1 = 1
+                AND payment_status = 'ACTIVE'
+                AND req.payment_type = 'OUTFLOW'
+                and req.payment_request_types_id=2 --management
+         GROUP  BY ta.project_id),
+construction_outflow
+     AS (SELECT Sum(payment_amount) amount,
+                ta.project_id
+         FROM   dldtabu.procedure_inst_ta_payment_reqs req
+                INNER JOIN dldtabu.ta_procedure_project ta
+                        ON ta.procedure_id = req.procedure_id
+                           AND ta.procedure_number = req.procedure_number
+                           AND ta.procedure_year = req.procedure_year
+         WHERE  1 = 1
+                AND payment_status = 'ACTIVE'
+                AND req.payment_type = 'OUTFLOW'
+                and req.payment_request_types_id=1 --construction
+         GROUP  BY ta.project_id),
+marketing_outflow
+     AS (SELECT Sum(payment_amount) amount,
+                ta.project_id
+         FROM   dldtabu.procedure_inst_ta_payment_reqs req
+                INNER JOIN dldtabu.ta_procedure_project ta
+                        ON ta.procedure_id = req.procedure_id
+                           AND ta.procedure_number = req.procedure_number
+                           AND ta.procedure_year = req.procedure_year
+         WHERE  1 = 1
+                AND payment_status = 'ACTIVE'
+                AND req.payment_type = 'OUTFLOW'
+                and req.payment_request_types_id=3 --marketing
+         GROUP  BY ta.project_id),
+infra_outflow
+     AS (SELECT Sum(payment_amount) amount,
+                ta.project_id
+         FROM   dldtabu.procedure_inst_ta_payment_reqs req
+                INNER JOIN dldtabu.ta_procedure_project ta
+                        ON ta.procedure_id = req.procedure_id
+                           AND ta.procedure_number = req.procedure_number
+                           AND ta.procedure_year = req.procedure_year
+         WHERE  1 = 1
+                AND payment_status = 'ACTIVE'
+                AND req.payment_type = 'OUTFLOW'
+                and req.payment_request_types_id=28 --infra
+         GROUP  BY ta.project_id),
+max_perc_marketing as (
+select sum(nvl(nvl(c.new_percentage,c.new_percentage),0)) max_perc,sum(nvl(nvl(c.new_value,c.new_value),0)) max_value,c.project_id 
+from dldtabu.procedure_inst_caps_variation
+c where c.project_caps_types_id in(1,2) --broker & marketing
+and c.is_approved=1
+group by c.project_id
+),
+max_perc_management as (
+select sum(nvl(nvl(c.new_percentage,c.new_percentage),0)) max_perc,sum(nvl(nvl(c.new_value,c.new_value),0)) max_value,c.project_id 
+from dldtabu.procedure_inst_caps_variation
+c where c.project_caps_types_id in(3) --management
+and c.is_approved=1
+group by c.project_id
+)
+
+
+SELECT developer_project.name_ar             project_name,
+       developer_project.project_status_name project_status,
+       developer_project.developer_number,
+       developer_project.developer_name_ar,
+       nvl(inflow.amount,0)                         inflow_amount,
+       NVL(UNALLOCATED_FUNDS.AMOUNT,0)                         UNALLOCATED_AMOUNT,
+       inflow.project_id,
+       nvl(outflow.amount,0)                        outflow_amount,
+       (nvl(inflow.amount,0) - nvl(outflow.amount,0))    balance,proj.project_number,
+       nvl(bank_guarantee_inflow.amount,0) BANK_GURANATEE_INFLOW_AMOUNT,
+       nvl(buyer_inflow.amount,0) deposited_collection,
+       nvl(construction_outflow.amount,0) construction_amount,
+       nvl(management_outflow.amount,0) management_amount,
+       nvl(marketing_outflow.amount,0) marketing_amount,
+       nvl(infra_outflow.amount,0) infra_amount,
+       proj.building_contract_value - nvl(construction_outflow.amount,0)  remaining_construction,
+       nvl(proj.infrastructure_value,0) - nvl(infra_outflow.amount,0)  remaining_infra,
+       nvl(proj.infrastructure_value,0) infrastructure_value,
+       nvl(max_perc_management.max_value, nvl(max_perc_management.max_perc,5) / 100 * nvl(proj.building_contract_value,0))  - nvl(management_outflow.amount,0)  remaining_management,
+       nvl(max_perc_marketing.max_value, nvl(max_perc_marketing.max_perc,5) / 100 * nvl(sold_value.total_sold_value,0))  - nvl(marketing_outflow.amount,0)  remaining_marketing,
+       nvl(sold_value.total_sold_value,0) * 0.5 as expected_deposited_collection,
+       nvl(buyer_inflow.amount,0) deposited_collection,
+
+       (nvl(proj.infrastructure_value,0) - nvl(infra_outflow.amount,0) 
+       + nvl(max_perc_management.max_value, nvl(max_perc_management.max_perc,5) / 100 * nvl(proj.building_contract_value,0))  - nvl(management_outflow.amount,0)
+       + nvl(max_perc_marketing.max_value, nvl(max_perc_marketing.max_perc,5) / 100 * nvl(sold_value.total_sold_value,0))  - nvl(marketing_outflow.amount,0)) total_others_remaining,
+
+        (
+       nvl(sold_value.total_sold_value,0) * .5 --sold_value_per_payment_plan
+       + (nvl(inflow.amount,0)-nvl(outflow.amount,0)) --main account / balance
+       + nvl(bank_guarantee_inflow.amount,0) --bank gauarntee
+       - nvl(buyer_inflow.amount,0)*(1.05) --deposited_collection + retention
+       - (nvl(proj.building_contract_value,0) - nvl(construction_outflow.amount,0))  --remaining_construction
+       - (nvl(proj.infrastructure_value,0) - nvl(infra_outflow.amount,0))  --remaining_infra
+       - (nvl(max_perc_management.max_value, nvl(max_perc_management.max_perc,5) / 100 * nvl(proj.building_contract_value,0))  - nvl(management_outflow.amount,0))  --remaining_management,
+       - (nvl(max_perc_marketing.max_value, nvl(max_perc_marketing.max_perc,5) / 100 * nvl(sold_value.total_sold_value,0))  - nvl(marketing_outflow.amount,0))  --remaining_marketing,
+       ) as amount_to_complete_project,
+
+       developer_project.percent_completed,developer_project.project_value,developer_project.building_contract_value,
+       sold_Value.total_sold_value,to_char(last_inspection_date.last_insp_date,'dd-MM-yyyy') last_insp_date
+FROM   dldtabu.projects proj
+       INNER JOIN developer_project
+               ON developer_project.project_id = proj.project_id
+       LEFT OUTER JOIN inflow
+                    ON inflow.project_id = proj.project_id
+                    LEFT OUTER JOIN UNALLOCATED_FUNDS
+                    ON UNALLOCATED_FUNDS.PROJECT_ID = PROJ.PROJECT_ID
+       LEFT OUTER JOIN outflow
+                    ON outflow.project_id = proj.project_id 
+                    left outer join bank_guarantee_inflow on bank_guarantee_inflow.project_id = proj.project_id
+                    left outer join sold_Value on sold_value.project_id = proj.project_id
+                    left outer join buyer_inflow on buyer_inflow.project_id = proj.project_id
+                    left outer join management_outflow on management_outflow.project_id = proj.project_id
+                    left outer join marketing_outflow on marketing_outflow.project_id = proj.project_id
+                    left outer join infra_outflow on infra_outflow.project_id = proj.project_id
+                    left outer join construction_outflow on construction_outflow.project_id = proj.project_id
+                    left outer join max_perc_marketing on max_perc_marketing.project_id = proj.project_id
+                    left outer join max_perc_management on max_perc_management.project_id = proj.project_id
+                     left outer join last_inspection_date on last_inspection_date.project_id = proj.project_id

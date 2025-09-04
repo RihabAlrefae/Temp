@@ -1,0 +1,35 @@
+{
+  "Code": "RTBusinessLineHourlyRate",
+  "BasicQueryStatement": "SELECT Cast(HOUR_ON as decimal) HOUR_ON, SUM(SUBMITTED) AS IN_QUEUE_FOR_AUDIT, SUM(DRAFT) AS DRAFT ,SUM(AUD) AS AUDITED FROM (SELECT TO_CHAR(PI.INSTANCE_DATE,'HH24') HOUR_ON, (SELECT COUNT(DISTINCT TS.Current_Workflow_State_Id) FROM DLDTABU.WM_WORKFLOW_INSTANCES TS WHERE TS.WM_WORKFLOW_INSTANCE_ID = PI.WORKFLOW_INSTANCE_ID AND TS.Current_Workflow_State_Id = 603) AS DRAFT, (SELECT COUNT(DISTINCT TS.WM_WF_STATE_ID) FROM DLDTABU.WM_WORKFLOW_INSTANCE_TASKS TS WHERE TS.WM_WORKFLOW_INSTANCE_ID = PI.WORKFLOW_INSTANCE_ID AND TS.WM_WF_STATE_ID = 605 and upper(ts.status)='PENDING') AS SUBMITTED, (SELECT COUNT(DISTINCT TS.WM_WF_STATE_ID) FROM DLDTABU.WM_WORKFLOW_INSTANCE_TASKS TS WHERE TS.WM_WORKFLOW_INSTANCE_ID = PI.WORKFLOW_INSTANCE_ID AND TS.WM_WF_STATE_ID = 605 and upper(ts.status)='COMPLETED') AS AUD FROM DLDTABU.PROCEDURE_INSTANCES PI WHERE PI.APPLICATION_ID=2 and pi.row_status_code not in ('CANCELLED')  and nvl(pi.is_emrtg_procedure,0)=0 and pi.workflow_instance_id is not null [WHERE_CLAUSE] ) GROUP BY HOUR_ON order by HOUR_ON",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "stackedBar",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(PI.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "OFFICE_PARTICIPANT_ID",
+      "FilterStatement": " AND (CREATED_BY.PARTICIPANT_ID = [VALUE] ) ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "false"
+      }
+    }
+  ]
+}

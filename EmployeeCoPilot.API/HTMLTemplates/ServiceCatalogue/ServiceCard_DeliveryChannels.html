@@ -1,0 +1,204 @@
+﻿
+<button id="btnRefreshServiceDetails_divServiceDeliveryChannels" class="btn btn-sm btn-primary"
+        onclick="event.preventDefault(); authorizeAction(this);"
+        data-action="GET_SERVICE_DETAILS" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" style="display:none;">
+</button>
+
+<div class="card-body">
+    <div class="card-title header-elements">
+        <h5 class="m-0 me-2">[@Resources:ServiceCatalogueResources,SERVICE_DELIVIRY_CHANNELS]</h5>
+        <div class="card-title-elements ms-auto">
+            <div class="form-check form-switch mb-0 me-n2">
+                <label  for="toggleServiceDetailsExcludedStatus_SERVICE_DELIVIRY_CHANNELS">[@Resources:ServiceCatalogueResources,EXLCLUDE_SECTION_FROM_CARD]</label>
+                <input type="checkbox" class="form-check-input checkbox me-1"
+                       id="toggleServiceDetailsExcludedStatus_SERVICE_DELIVIRY_CHANNELS"
+                       onchange="event.preventDefault(); authorizeAction(this);"
+                       data-action="TOGGLE_SERVICE_ITEM_DETAIL_SECTION_DATA_ENTRY"
+                       data-action-authorize="ServiceCatalogueItemEdit|EDIT"
+                       data-component-uniqueid="divServiceDeliveryChannels"
+                       data-input="SERVICE_DELIVIRY_CHANNELS"
+                       [ECLUDED_FROM_CARD_CHECK_VALUE] />
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-4" data-found="true">
+        <div class="row">
+            <div class="col-12">
+                <table class="table table-striped table-bordered" data-table-source="List" data-allow-paging="false" data-page-index="0">
+                    <thead>
+                        <tr>
+                            <th class="w-px-20">#</th>
+                            <th>[@Resources:ServiceCatalogueResources,SOURCE]</th>
+                            <th class="arabicColumnDesc"> 
+                                <label class="d-block mb-2">[@Resources:ServiceCatalogueResources,STEPS]</label>
+                                <button class="btn btn-sm btn-primary" id="ShowEnglish">عرض الانكليزية</button>
+                            </th>
+                            <th class="englishColumnDesc d-none">
+                                 <label class="d-block mb-2">[@Resources:ServiceCatalogueResources,STEPS_ENGLISH] </label>
+                                <button class="btn btn-sm btn-primary" id="ShowArabic">عرض العربية</button>
+                            </th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody data-template="true">
+                        <tr id="serviceDetail_component_content_@ServiceDetailID_Delivery_Channels">
+                            <td><span data-value="@Record">@Record</span></td>
+                            <td>
+                                <select class="form-control" data-required="true" id="drpServiceDetailsSource_Delivery_Channels_@ServiceDetailID" data-lookup="SERVICE_DELIVIRY_CHANNELS"
+                                        data-select-option="true" oninput="showControl('btnSaveServiceDetails_Delivery_Channels@ServiceDetailID');"
+                                        data-input="ServiceDetailTypeID" value="@ServiceDetailTypeID" aria-label="Default select example">
+                                </select>
+                            </td>
+                            <td class="arabicColumnDesc">
+                                <textarea class="form-control" id="txtServiceDetailDescriptionArabic_@ServiceDetailID" value="@ServiceDetailDescriptionArabic" data-input="ServiceDetailDescriptionArabic" rows="3" cols="25" maxlength="5000" placeholder="1. First item&#10;2. Second item" oninput="showControl('btnSaveServiceDetails_Delivery_Channels@ServiceDetailID');" data-pattern="^[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF0-9\u0660-\u0669\u06F0-\u06F9\s]+$">@ServiceDetailDescriptionArabic</textarea>
+                            </td>
+                            <td class="englishColumnDesc d-none">
+                                <textarea class="form-control" id="txtServiceDetailDescriptionEnglish_@ServiceDetailID" 
+                                          value="@ServiceDetailDescriptionEnglish" data-input="ServiceDetailDescriptionEnglish" 
+                                          rows="3" cols="25" maxlength="5000" placeholder="1. First item&#10;2. Second item" 
+                                          oninput="showControl('btnSaveServiceDetails_Delivery_Channels@ServiceDetailID');" 
+                                          style="text-align: left; direction: ltr; "  data-pattern="^[a-zA-Z0-9_\s]+$">@ServiceDetailDescriptionEnglish</textarea>
+                                <div class="mt-2 text-center">
+                                    <button id="btnTranslateServiceDetail_Delivery_Channels_@ServiceDetailID" class="btn dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                                            onclick="event.preventDefault(); authorizeAction(this); showControl('btnSaveServiceDetails_Delivery_Channels@ServiceDetailID');"
+                                            data-action="TRANSLATE_CONTENT"
+                                            data-action-authorize="ServiceCatalogueItemEdit|EDIT"
+                                            data-input-id="txtServiceDetailDescriptionArabic_@ServiceDetailID"
+                                            data-input="btnTranslateServiceDetail_Delivery_Channels"
+                                            data-result-id="txtServiceDetailDescriptionEnglish_@ServiceDetailID"
+                                            type="button">
+                                        <i class='bx bx-globe'></i>
+                                    </button>
+                                </div>
+                            </td>
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnSaveServiceDetails_Delivery_Channels@ServiceDetailID" class="btn dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="SAVE_SERVICE_DETAIL" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" data-value="@ServiceDetailID"
+                                        data-component-content="serviceDetail_component_content_@ServiceDetailID_Delivery_Channels" data-component-uniqueid="divServiceDeliveryChannels" style="display:none;">
+                                    <i class="bx bx-save"></i>
+                                </button>
+                                <button id="btnDeleteserviceDetails_Delivery_Channels@ServiceDetailID" class="btn btn-sm btn-danger delete-detail"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="DELETE_SERVICE_DETAIL" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" data-value="@ServiceDetailID"
+                                        data-component-content="serviceDetail_component_content_@ServiceDetailID_Delivery_Channels" data-component-uniqueid="divServiceDeliveryChannels">
+                                    <i class="bx bx-trash"></i>
+
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot id="addNewRecord">
+
+                        <tr class="border border-info" id="serviceDetail_component_newcontent_Delivery_Channels" style="border: 2px rgb(105, 108, 255) solid !important;">
+
+                            <td>
+                            </td>
+                            <td>
+                                <select class="form-control" data-required="true" id="drpNewServiceDetails_Source_Delivery_Channels" data-lookup="SERVICE_DELIVIRY_CHANNELS"
+                                        data-select-option="true"
+                                        data-input="ServiceDetailTypeID" value="@ServiceDetailTypeID" aria-label="Default select example">
+                                </select>
+                            </td>
+                            <td class="arabicColumnDesc">
+                                <textarea class="form-control" id="txtServiceDetailDescriptionArabic_Delivery_Channels" value="" data-input="ServiceDetailDescriptionArabic" rows="3" cols="25" maxlength="5000" placeholder="Enter a description (max 5000 characters)"></textarea>
+                            </td>
+                            <td class="englishColumnDesc d-none">
+                                <textarea class="form-control" id="txtServiceDetailDescriptionEnglish_Delivery_Channels" value="" data-input="ServiceDetailDescriptionEnglish" rows="3" cols="25" maxlength="5000" placeholder="Enter a description (max 5000 characters)" style="text-align: left; direction: ltr; "></textarea>
+                                <div class="mt-2 text-center">
+                                    <button id="btnTranslateServiceDetail_Delivery_Channels" class="btn dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                                            onclick="event.preventDefault(); authorizeAction(this);"
+                                            data-action="TRANSLATE_CONTENT"
+                                            data-action-authorize="ServiceCatalogueItemEdit|EDIT"
+                                            data-input-id="txtServiceDetailDescriptionArabic_Delivery_Channels"
+                                            data-result-id="txtServiceDetailDescriptionEnglish_Delivery_Channels"
+                                            type="button">
+                                        <i class='bx bx-globe'></i>
+                                    </button>
+                                </div>
+                            </td>
+
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnNewServiceDetails_Delivery_Channels" class="btn btn-sm btn-primary"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="NEW_SERVICE_DETAIL" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" data-value="0"
+                                        data-component-content="serviceDetail_component_newcontent_Delivery_Channels" data-component-uniqueid="divServiceDeliveryChannels">
+
+                                    <i class="bx bx-save"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-4" data-found="false">
+        <div class="row">
+            <div class="col-12">
+
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th class="w-px-20">#</th>
+                            <th>[@Resources:ServiceCatalogueResources,ITEM]</th>
+                            <th class="arabicColumnDesc">
+                                <label class="d-block mb-2">[@Resources:ServiceCatalogueResources,STEPS]</label>
+                                <button class="btn btn-sm btn-primary" id="ShowEnglish">عرض الانكليزية</button>
+                            </th>
+                            <th class="englishColumnDesc d-none">
+                                 <label class="d-block mb-2">[@Resources:ServiceCatalogueResources,STEPS_ENGLISH] </label>
+                                <button class="btn btn-sm btn-primary" id="ShowArabic">عرض العربية</button>
+                            </th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody data-template="true">
+
+                        <tr class="border border-info" id="serviceDetail_component_newcontent_Delivery_Channels" style="border: 2px rgb(105, 108, 255) solid !important;">
+                            <td>
+                            </td>
+                            <td>
+                                <select class="form-control" data-required="true" id="drpNewServiceDetails_Source_Delivery_Channels" data-lookup="SERVICE_DELIVIRY_CHANNELS"
+                                        data-select-option="true"
+                                        data-input="ServiceDetailTypeID" value="" aria-label="Default select example">
+                                </select>
+                            </td>
+                            <td class="arabicColumnDesc">
+                                <textarea class="form-control" id="txtServiceDetailDescriptionArabic_Delivery_Channels" value="" data-input="ServiceDetailDescriptionArabic" rows="3" cols="25" maxlength="5000" placeholder="1. First item&#10;2. Second item"></textarea>
+                            </td>
+                            <td class="englishColumnDesc d-none">
+                                <textarea class="form-control" id="txtServiceDetailDescriptionEnglish_Delivery_Channels" value="" data-input="ServiceDetailDescriptionEnglish" rows="3" cols="25" maxlength="5000" placeholder="1. First item&#10;2. Second item" style="text-align: left; direction: ltr; "></textarea>
+                                <div class="mt-2 text-center">
+                                    <button id="btnTranslateServiceDetail_Delivery_Channels" class="btn dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                                            onclick="event.preventDefault(); authorizeAction(this);"
+                                            data-action="TRANSLATE_CONTENT"
+                                            data-action-authorize="ServiceCatalogueItemEdit|EDIT"
+                                            data-input-id="txtServiceDetailDescriptionArabic_Delivery_Channels"
+                                            data-result-id="txtServiceDetailDescriptionEnglish_Delivery_Channels"
+                                            type="button">
+                                        <i class='bx bx-globe'></i>
+                                    </button>
+                                </div>
+                            </td>
+
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnNewServiceDetails_Delivery_Channels" class="btn dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="NEW_SERVICE_DETAIL" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" data-value="0"
+                                        data-component-content="serviceDetail_component_newcontent_Delivery_Channels" data-component-uniqueid="divServiceDeliveryChannels">
+
+                                    <i class="bx bx-save"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

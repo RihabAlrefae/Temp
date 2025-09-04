@@ -1,0 +1,24 @@
+{
+  "OrderCode": "SoldUnSoldPropertiesPerPropertyType",
+  "OrderExpression": "ما هو مستوى أداء البيع للمطور رقم 555؟",
+  "HelpingExpression": [ "ما هو مستوى أداء البيع للمطور رقم 555؟" ],
+  "NextOrderHelpingExpression": [
+    "ما هو مستوى أداء البيع؟"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DEV_NUMBER",
+      "IsRequired": true,
+      "Format": "\\b[1-9]\\d{0,4}\\b",
+      "Type": 0,
+      "LookupCode": null,
+      "GeneratedOrderParameter": null
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "Top10DevelopersSalesValueLastMonth",
+    "Top10AreasSalesValueLastMonth",
+    "SEND_EMAIL"
+  ]
+}

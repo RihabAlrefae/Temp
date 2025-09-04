@@ -1,0 +1,40 @@
+﻿SELECT depsit.*, depsit.AMOUNT - NVL (TotalReleaseAmount, 0) AS balance
+  FROM (SELECT ROWNUM,
+               reqType.NAME_AR,
+               tr.TRANSACTION_NUMBER,
+               dp.CHECK_NUMBER,
+               dp.IBAN,
+               depositCustomer.NAME_AR         AS DepsoitName,
+               coolctror.FIRST_NAME            AS Collector_Name,
+               dp.CREATED_DATE,
+               to_char(dp.created_date,'dd-MM-yyyy') DEPOSIT_CREATED_DATE,
+               tr.APPROVED_DATE,
+               approval.FIRST_NAME             AS ApprovalName,
+               dp.AMOUNT,
+               (SELECT SUM (release.AMOUNT)
+                  FROM dldtabu.DEPOSIT_REL_TRANSACTIONS release
+                 WHERE release.PARENT_TRANSACTION_ID = tr.TRANSACTION_ID)
+                  AS TotalReleaseAmount,
+               rleaseDetail.TRANSACTION_NUMBER AS ReleasNumber,
+               rleaseDetail.AMOUNT             AS ReleaseAmount,
+               approvalRelease.FIRST_NAME      AS ReleaseApproval,
+               rleaseDetail.APPROVED_DATE      AS ReleaseApprovalDate,
+               dp.BENEFICIARY_NAME_AR
+          FROM dldtabu.DEPOSIT_REL_PAYMENTS dp
+               JOIN dldtabu.DEPOSIT_REL_TRANSACTIONS tr
+                  ON tr.TRANSACTION_ID = dp.TRANSACTION_ID
+               JOIN dldtabu.DEPOSIT_REL_REQUEST_TYPES reqType
+                  ON reqType.REQUEST_TYPE_ID = tr.DEPOSIT_RELEASE_TYPE_ID
+               LEFT JOIN SSO.USER_ACCOUNTS approval
+                  ON approval.USER_ACCOUNT_ID = tr.APPROVED_BY
+               LEFT JOIN SSO.USER_ACCOUNTS coolctror
+                  ON coolctror.USER_ACCOUNT_ID = dp.CREATED_BY
+               LEFT JOIN dldtabu.DEPOSIT_REL_TRANSACTIONS rleaseDetail
+                  ON rleaseDetail.PARENT_TRANSACTION_ID = tr.TRANSACTION_ID
+               LEFT JOIN SSO.USER_ACCOUNTS approvalRelease
+                  ON approvalRelease.USER_ACCOUNT_ID =
+                        rleaseDetail.APPROVED_BY
+               LEFT JOIN dldtabu.DEPOSIT_REL_CUSTOMER depositCustomer
+                  ON depositCustomer.CUSTOMER_ID = tr.CUSTOMER_ID
+         WHERE tr.REQUEST_TYPE_ID = 1 [WHERE_CLAUSE]
+       ) depsit

@@ -1,0 +1,115 @@
+{
+  "Code": "DeveloperCollectionViolation",
+  "QueryStatementSource": "DeveloperCollectionViolation.txt",
+  "BasicQueryStatement": "",
+  "DefaultGroupBy": "DEVELOPER_NAME",
+  "DefaultChartType": "",
+  "Horizontal": "False",
+  "GroupsBy": [
+    {
+      "Code": "DEVELOPER_NAME",
+      "GroupByStatement": "PART.NAME_AR",
+      "DefaultAggregationCode": "AMOUNT_SUM",
+      "Aggregations": [
+        {
+          "Code": "AMOUNT_SUM",
+          "Statement": " sum(payment_amount) amount , COUNT(PAYMENT_AMOUNT) AS TOTAL_COUNT",
+          "OrderByStatement": " sum(payment_amount) DESC "
+        }
+      ],
+      "SubGroups": [],
+      "OrderByStatement": "COUNT(*) DESC"
+    },
+    {
+      "Code": "PROJECT_NAME",
+      "GroupByStatement": "proj.NAME_AR",
+      "DefaultAggregationCode": "AMOUNT_SUM",
+      "Aggregations": [
+        {
+          "Code": "AMOUNT_SUM",
+          "Statement": " sum(payment_amount) amount, COUNT(PAYMENT_AMOUNT) AS TOTAL_COUNT",
+          "OrderByStatement": " sum(payment_amount) DESC "
+        }
+      ],
+      "SubGroups": [],
+      "OrderByStatement": "COUNT(*) DESC"
+    }
+
+  ],
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(req.creation_date) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "True",
+        "DisplayName": "DURATION",
+        "DataIgnoreValue": "TRUNC(TO_DATE('', 'YYYY-MM-DD')) AND TRUNC(TO_DATE('', 'YYYY-MM-DD'))",
+        "FilterType": 1
+      },
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "365",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "GROUP_BY_FILTER",
+      "FilterStatement": "",
+      "PlaceHolder": "GROUP_BY_FILTER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "PART.NAME_AR",
+        "IsRequired": "False"
+      }
+    },
+    {
+      "Code": "DEV_NUM",
+      "FilterStatement": " AND DEV.DEVELOPER_NUMBER = [VALUE] ",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "True",
+        "DisplayName": "DEVELOPER_NUMBER",
+        "DataIgnoreValue": "",
+        "LookupKey": "ALL_DEVELOPERS",
+        "FilterType": 2
+      },
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "NULL",
+        "IsRequired": "False"
+      }
+    },
+    {
+      "Code": "YEAR",
+      "FilterStatement": "",
+      "PlaceHolder": "YEAR_FILTER",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "False",
+        "DisplayName": "YEAR",
+        "DataIgnoreValue": "",
+        "LookupKey": "FREE_HOLD_TYPES",
+        "FilterType": 0
+      },
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "2024",
+        "IsRequired": "False"
+      }
+    }
+  ]
+}

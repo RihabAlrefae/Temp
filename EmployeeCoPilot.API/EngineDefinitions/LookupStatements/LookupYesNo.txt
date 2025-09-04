@@ -1,0 +1,3 @@
+﻿SELECT upper(lkp.NAME_en) as ID, upper(lkp.NAME_en) as DisplayValue , '' as DisplaySubValue from
+resr.lkp_yes_no lkp
+ORDER BY lkp.yes_no_id

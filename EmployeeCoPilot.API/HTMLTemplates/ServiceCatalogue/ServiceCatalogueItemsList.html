@@ -1,0 +1,93 @@
+﻿
+<div class="card">
+    <div class="card-header py-3">
+        <div class="row">
+            <div class="col-9">
+                <div class="d-flex">
+                    <div class="mt-2 w-75">
+                        <input id="txtSearchServiceCatalogueItemText" class="form-control search-input w-100" data-value="@SearchText" value="@SearchText" type="text" placeholder="ابحث عن..." onchange="searchServiceCatalogueItem();" />
+                        <button id="btnSearchServiceCatalogueItem" class="btn rounded-pill btn-icon btn-primary" style="display:none;" data-action="SEARCH_SERVICE_CATALOGUE_LIST" data-action-authorize="ServiceCatalogueList|VIEW" onclick="event.preventDefault(); authorizeAction(this);">
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div data-found="true">
+            <div class="table-responsive text-nowrap" id="ExportData">
+                <table class="table table-hover dld-project-table" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>[@Resources:ServiceCatalogueResources,SERVICECODE]</th>
+                            <th>[@Resources:ServiceCatalogueResources,NAME]</th>
+                            <th>[@Resources:ServiceCatalogueResources,BASESERVICENAME]</th>
+                            <th>[@Resources:ServiceCatalogueResources,OWNERNAME]</th>
+                            <th>[@Resources:ServiceCatalogueResources,SERVICE_PACKAGE]</th>
+                            <th>[@Resources:ServiceCatalogueResources,VERSION]</th>
+                            <th>[@Resources:ServiceCatalogueResources,ACTIVATION_DATE]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody data-template="true">
+                        <tr>
+                            <td><span data-value="@Record" class="heading-6">@Record</span></td>
+                            <td><span data-value="@ServiceCode" class="truncate-text">@ServiceCode</span></td>
+                            <td><span data-value="@ServiceNameArabic" class="truncate-text">@ServiceNameArabic</span></td>
+                            <td><span data-value="@ArabicBaseServiceName" class="truncate-text">@ArabicBaseServiceName</span></td>
+                            <td><span data-value="@ArabicBusinessOwnerName" class="truncate-text">@ArabicBusinessOwnerName</span></td>
+                            <td><span data-value="@ArabicPackageName" class="truncate-text">@ArabicPackageName</span></td>
+                            <td><span data-value="@Version" class="truncate-text">@Version</span></td>
+                            <td><span data-value="@ActivationDate:yyyy-MM-dd HH:mm" class="truncate-text">@ActivationDate:yyyy-MM-dd HH:mm</span></td>
+                            <td class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <button type="button"
+                                        id="btnShowWarning_@ServiceCatalogueItemID"
+                                        class="dld-btn btn btn-warning text-gray dld-btn-sm btn-start-workflow" style="color : var(--bs-gray-600);"
+                                        data-trigger-button-id="btnStartWorkflow_@ServiceCatalogueItemID"
+                                        data-action
+                                        data-action-authorize="ServiceCatalogueItemEdit|EDIT">
+                                    <i class="bx bx-edit"></i>
+                                </button>
+                                <button class="d-none"
+                                        id="btnStartWorkflow_@ServiceCatalogueItemID"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="EDIT_SERVICE_CATALOGUE_ITEM_START_WORKFLOW"
+                                        data-action-authorize="ServiceCatalogueItemEdit|EDIT"
+                                        data-value="@ServiceCatalogueItemID"
+                                        data-component-uniqueid="@ServiceCatalogueItemID"></button>
+
+                                <div>
+                                    <a id="btnShowServiceDetails_@ServiceCatalogueItemID" class="dld-btn dld-btn-primary dld-btn-sm btn-action" 
+                                       href="MainView.html?o=ServiceCatalogueItemEdit"
+                                       data-action data-action-authorize="ServiceCatalogueList|EDIT">
+                                        <i class='bx bx-detail'></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div data-found="false">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <i class="bx bx-folder-open text-secondary" style="font-size: 75px"></i>
+                    <h6 class="text-secondary">[@Resources:ServiceCatalogueRequestsResource,NO_RECORDS]</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-none">
+    <button class="btn btn-primary"
+            id="btnGetServiceCatalogueItemsFilter"
+            onclick="event.preventDefault(); authorizeAction(this);"
+            data-action="SERVICE_CATALOGUE_LIST_FILTER" data-action-authorize="ServiceCatalogueList|VIEW" type="button">
+    </button>
+</div>
+

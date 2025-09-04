@@ -1,0 +1,26 @@
+{
+  "OrderCode": "TABUVoucherNoReceipts",
+  "OrderExpression": "أوامر توريد من غير تحصيل اليوم - الطابو",
+  "HelpingExpression": [
+    "أوامر توريد من غير تحصيل اليوم - الطابو",
+    "أوامر توريد من غير تحصيل اليوم - الطابو"
+  ],
+  "NextOrderHelpingExpression": [
+    "أوامر توريد من غير تحصيل اليوم - الطابو"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DURATION",
+      "IsRequired": true,
+      "Format": null,
+      "Type": 1,
+      "DefaultValue": "0",
+      "LookupCode": "DURATIONS"
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "SEND_EMAIL"
+  ]
+
+}

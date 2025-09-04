@@ -1,0 +1,296 @@
+[
+  {
+    "Key": "INSPECTION_VISIT_DETAILS",
+    "ValueAr": "التفاصيل الأساسية لزيارة التفتيش",
+    "ValueEn": "Inspection Visit Details"
+  },
+
+  {
+    "Key": "INSPECTION_SITE_TYPE",
+    "ValueAr": "نوع المركز",
+    "ValueEn": "Inspection Site Type"
+  },
+  {
+    "Key": "SEARCH_INSPECTION_SITE_TYPE",
+    "ValueAr": "حدد نوع المركز",
+    "ValueEn": "Choose Inspection Site Type"
+  },
+
+  {
+    "Key": "INSPECTION_SITE",
+    "ValueAr": "المركز",
+    "ValueEn": "Inspection Site"
+  },
+  {
+    "Key": "SEARCH_INSPECTION_SITE",
+    "ValueAr": "حدد المركز",
+    "ValueEn": "Choose Inspection Site"
+  },
+  {
+    "Key": "TYPE_INSPECTION_SITE",
+    "ValueAr": "حدد المركز الجديد",
+    "ValueEn": "Type Inspection Site"
+  },
+  {
+    "Key": "NEW_INSPECTION_SITE",
+    "ValueAr": "زيارة لمركز جديد",
+    "ValueEn": "New Site Visit"
+  },
+
+
+  {
+    "Key": "INSPECTION_TYPE",
+    "ValueAr": "نوع التفتيش",
+    "ValueEn": "Inspection Type"
+  },
+  {
+    "Key": "SEARCH_INSPECTION_TYPE",
+    "ValueAr": "حدد نوع التفتيش",
+    "ValueEn": "Choose Inspection Type"
+  },
+
+  {
+    "Key": "INSPECROT",
+    "ValueAr": "المفتّش",
+    "ValueEn": "Inspector"
+  },
+  {
+    "Key": "SEARCH_INSPECROT",
+    "ValueAr": "حدد المفتّش",
+    "ValueEn": "Choose Inspector"
+  },
+
+
+  {
+    "Key": "SCHEDULED_DATE",
+    "ValueAr": "تاريخ الزيارة المقرر",
+    "ValueEn": "Scheduled Date"
+  },
+  {
+    "Key": "SCHEDULED_TIME_START",
+    "ValueAr": "وقت البدء المخطط له",
+    "ValueEn": "Scheduled Start Time"
+  },
+
+  {
+    "Key": "SCHEDULED_TIME_END",
+    "ValueAr": "وقت الانتهاء المخطط له",
+    "ValueEn": "Scheduled End Time"
+  },
+  {
+    "Key": "ADDITIONAL_INFORMATION",
+    "ValueAr": "معلومات إضافية",
+    "ValueEn": "Additional Information"
+  },
+
+  {
+    "Key": "INSPECTION_COMPLETED_DATE",
+    "ValueAr": "تاريخ إنهاء الزيارة",
+    "ValueEn": "Date Completed"
+  },
+
+  {
+    "Key": "SCHEDULED_INPECTION_VISIT_REQUESTS_HEAD",
+    "ValueAr": "الزيارت المخطط لها",
+    "ValueEn": "Planed Inpection Visits"
+  },
+  {
+    "Key": "ON_GOING_INPECTION_VISIT_REQUESTS_HEAD",
+    "ValueAr": "الزيارات الجارية",
+    "ValueEn": "On Going Inpection Visits"
+  },
+  {
+    "Key": "NEW_VISIT_BTN",
+    "ValueAr": "زيارة جديدة",
+    "ValueEn": "New Visit"
+  },
+  {
+    "Key": "START_VISIT_BTN",
+    "ValueAr": "بدء الزيارة",
+    "ValueEn": "Start Visit"
+  },
+
+  {
+    "Key": "CRITERIA_NAME",
+    "ValueAr": "اسم المحدد",
+    "ValueEn": "Criteria Name"
+  },
+  {
+    "Key": "INSPECTINO_SITE_HISTORY",
+    "ValueAr": "نتائج الزيارت السابقة لنفس الموقع و نوع التفتيش",
+    "ValueEn": "Visit Results History for Same Inspection Site and Type"
+  },
+  {
+    "Key": "CRITERIA_WEIGHT",
+    "ValueAr": "وزن المحدد",
+    "ValueEn": "Criteria Weight"
+  },
+
+  {
+    "Key": "CRITERIA_ASSESSMENT_BY_CATEGORY",
+    "ValueAr": "النتيجة وفق التصنيف",
+    "ValueEn": "Assesment By Category"
+  },
+  {
+    "Key": "CRITERIA_ASSESSMENT_BY_TOTAL",
+    "ValueAr": "النتيجة وفق الإجمالي",
+    "ValueEn": "Assesment By Total"
+  },
+
+
+  {
+    "Key": "CRITERIA_ASSESSMENT_FORM",
+    "ValueAr": "نموذج التقييم",
+    "ValueEn": "Aessment Form"
+  },
+  {
+    "Key": "CRITERIA_ASSESSMENT_RESULT",
+    "ValueAr": "نتيجة التقييم",
+    "ValueEn": "Aessment Result"
+  },
+
+  {
+    "Key": "LAST_CRITERIA_ASSESSMENT_RESULT",
+    "ValueAr": "نتيجة الزيارة السابقة",
+    "ValueEn": "Last Aessment Result"
+  },
+
+  {
+    "Key": "CHOOSE_CRITERIA_ASSESSMENT",
+    "ValueAr": "اختر التقييم",
+    "ValueEn": "Choose Assesment"
+  },
+
+  {
+    "Key": "CRITERIA_VALUE_YES",
+    "ValueAr": "نعم",
+    "ValueEn": "Yes"
+  },
+  {
+    "Key": "CRITERIA_VALUE_NO",
+    "ValueAr": "لا",
+    "ValueEn": "No"
+  },
+  {
+    "Key": "CRITERIA_ATTACHMENT",
+    "ValueAr": "اختر المرفق (5 مرفقات حد أقصى)",
+    "ValueEn": "Choose Attachment (Maximum 5 Attachents)"
+  },
+  {
+    "Key": "CRITERIA_ATTACHMENT_SUCCESS_MESSAGE",
+    "ValueAr": "تم تحميل مرفقات بالفعل",
+    "ValueEn": "Files already uploaded"
+  },
+  {
+    "Key": "CRITERIA_ATTACHMENT_NOT_FOUND_MESSAGE",
+    "ValueAr": "لم يتم رفع مرفق",
+    "ValueEn": "Attachment Not Uploaded"
+  },
+
+  {
+    "Key": "TOTAL_ASSESMENT_VALUE",
+    "ValueAr": "النتيجة النهائية",
+    "ValueEn": "Final Result"
+  },
+  {
+    "Key": "SAVE_TOTAL_ASSESMENT_VALUE",
+    "ValueAr": "حفظ التقييم",
+    "ValueEn": "Save Assesment"
+  },
+  {
+    "Key": "EXPORT_TO_PDF",
+    "ValueAr": "تصدير إلى PDF",
+    "ValueEn": "PDF Export"
+  },
+
+  {
+    "Key": "UNSAVED_MESSAGE_WARNING",
+    "ValueAr": "تغييرات لم تُحفظ. انقر حفظ التقييم في النتيجة النهائية",
+    "ValueEn": "Unsaved Changes! Click Save Asseement in Final Result"
+  },
+
+  {
+    "Key": "COMMENT_SECTION",
+    "ValueAr": "التحكم في الزيارة",
+    "ValueEn": "Visit Managment"
+  },
+  {
+    "Key": "COMMENT_SECTION_DETAILS",
+    "ValueAr": "الإجراءات المتاحة لك في هذه المرحلة",
+    "ValueEn": "Available actions for you at this stage"
+  },
+
+  {
+    "Key": "NOTES",
+    "ValueAr": "الملاحظات",
+    "ValueEn": "Notes"
+  },
+  {
+    "Key": "ATTACHMENT",
+    "ValueAr": "المرفقات",
+    "ValueEn": "Attachments"
+  },
+
+  {
+    "Key": "NOTES_AND_ATTACHEMTN",
+    "ValueAr": "الملاحظات والمرفق",
+    "ValueEn": "Notes & Attachment"
+  },
+
+  {
+    "Key": "FINALIZE",
+    "ValueAr": "إنهاء الزيارة",
+    "ValueEn": "Finalize Visit"
+  },
+  {
+    "Key": "CANCEL",
+    "ValueAr": "إلغاء الزيارة",
+    "ValueEn": "Cancel Visit"
+  },
+  {
+    "Key": "OF",
+    "ValueAr": "من",
+    "ValueEn": "Of"
+  },
+  {
+    "Key": "REQUEST_FINALZIED_ALERT",
+    "ValueAr": "ملاحظات المفتش على الزيارة",
+    "ValueEn": "Request is Cancelled"
+  },
+  {
+    "Key": "VISTS_HISTORY_RESULT_CAPTION",
+    "ValueAr": "النتائج أدناه مرتبة من الأحدث إلى الأقدم",
+    "ValueEn": "The results below are ordered from newest to oldest."
+  },
+  {
+    "Key": "CURRENT_REQUEST_INDICATOR",
+    "ValueAr": "الطلب الحالي",
+    "ValueEn": "Current Request"
+  },
+  {
+    "Key": "VISIT_DATA",
+    "ValueAr": "بيانات الزيارة",
+    "ValueEn": "Visit Data"
+  },
+  {
+    "Key": "FOLLOWUP_VISIT",
+    "ValueAr": "زيارة لمراجعة التقييم السابق",
+    "ValueEn": "Followup visit"
+  },
+  {
+    "Key": "VISIT_TYPE",
+    "ValueAr": "نوع الزيارة",
+    "ValueEn": "Visit Type"
+  },
+  {
+    "Key": "DETAILED_RESULT",
+    "ValueAr": "تفصيل النتيجة",
+    "ValueEn": "Result Details"
+  },
+  {
+    "Key": "COMPLETED_VISIT_REPORT_HEAD",
+    "ValueAr": "تقرير التفتيش النهائي",
+    "ValueEn": "Final Inspection Visit Report"
+  }
+
+]

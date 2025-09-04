@@ -1,0 +1,142 @@
+[
+  {
+    "Key": "BUSINESS_REQUIREMENT_TITLE",
+    "ValueAr": "عنوان الطلب",
+    "ValueEn": "Requirement Title"
+  },
+  {
+    "Key": "PENDING_TASKS",
+    "ValueAr": "المهام الحالية",
+    "ValueEn": "Pending Tasks"
+  },
+  {
+    "Key": "TASK_DETAILS",
+    "ValueAr": "تفاصيل المهمة",
+    "ValueEn": "Task Details"
+  },
+  {
+    "Key": "DESCRIPTION",
+    "ValueAr": "الوصف",
+    "ValueEn": "Description"
+  },
+  {
+    "Key": "REQUIREMENT_PRIORITY",
+    "ValueAr": "الأهمية",
+    "ValueEn": "Priority"
+  },
+  {
+    "Key": "TASK_SOURCE",
+    "ValueAr": "مصدر المهمة",
+    "ValueEn": "Source"
+  },
+  {
+    "Key": "EXTERNAL_SOURCE",
+    "ValueAr": "المصدر الخارجي",
+    "ValueEn": "External Source"
+  },
+  {
+    "Key": "DUE_DATE",
+    "ValueAr": "تاريخ الإنجاز",
+    "ValueEn": "Due Date"
+  },
+  {
+    "Key": "START_DATE",
+    "ValueAr": "تاريخ البداية",
+    "ValueEn": "Start Date"
+  },
+  {
+    "Key": "COMPLETED_DATE",
+    "ValueAr": "تاريخ الإنجاز الفعلي",
+    "ValueEn": "Completed Date"
+  },
+  {
+    "Key": "PENDING",
+    "ValueAr": "المهام قيد التنفيذ",
+    "ValueEn": "Pending Tasks"
+  },
+  {
+    "Key": "IN_QUEUE",
+    "ValueAr": "المهام قيد الإنتظار",
+    "ValueEn": "In Queue Tasks"
+  },
+  {
+    "Key": "LATE",
+    "ValueAr": "المهام المتأخرة",
+    "ValueEn": "Late Tasks"
+  },
+  {
+    "Key": "COMPLETED",
+    "ValueAr": "المهام المنجزة",
+    "ValueEn": "Completed Tasks"
+  },
+  {
+    "Key": "NO_TASKS",
+    "ValueAr": "لا توجد مهام",
+    "ValueEn": "No Tasks"
+  },
+  {
+    "Key": "REASON",
+    "ValueAr": "السبب",
+    "ValueEn": "Reason"
+  },
+  {
+    "Key": "REASONS",
+    "ValueAr": "أسباب الطلب (التغيير)",
+    "ValueEn": "Project (Change) Reasons"
+  },
+  {
+    "Key": "SECTOR",
+    "ValueAr": "القطاع",
+    "ValueEn": "Sector"
+  },
+  {
+    "Key": "DEPARTMENT",
+    "ValueAr": "الإدارة",
+    "ValueEn": "Department"
+  },
+  {
+    "Key": "SECTION",
+    "ValueAr": "القسم",
+    "ValueEn": "Section"
+  },
+  {
+    "Key": "DOMAIN",
+    "ValueAr": "النظام / الخدمة",
+    "ValueEn": "System / Service "
+  },
+  {
+    "Key": "DOMAINS",
+    "ValueAr": "الأنظمة / الخدمات المتأثرة",
+    "ValueEn": "Impacted Systems / Services"
+  },
+    {
+        "Key": "OBJECTIVES",
+        "ValueAr": "الأهداف",
+        "ValueEn": "Objectives"
+    },
+    {
+        "Key": "OBJECTIVE",
+        "ValueAr": "الهدف",
+        "ValueEn": "Objective"
+    },
+  {
+    "Key": "SEARCH_SECTOR",
+    "ValueAr": "ابحث عن قطاع...",
+    "ValueEn": "Search Sector..."
+  },
+  {
+    "Key": "SEARCH_DEP",
+    "ValueAr": "ابحث عن إدارة",
+    "ValueEn": "Search Department..."
+  },
+  {
+    "Key": "SEARCH_SECTION",
+    "ValueAr": "ابحث عن قسم",
+    "ValueEn": "Search Sector..."
+  },
+  {
+    "Key": "DEPARTMENT_DISPLAY",
+    "ValueAr": "@ArabicDepartmentName",
+    "ValueEn": "@EnglishDepartmentName"
+  }
+]

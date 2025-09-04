@@ -1,0 +1,20 @@
+﻿SELECT     [GROUP_BY_SELECT_STATEMENT] GROUP_BY_FIELD_NAME,
+           [GROUP_BY_AGG_STATEMENT] TOTAL_VALUE
+FROM       dldtabu.procedure_instances pi
+INNER JOIN sso.user_accounts u
+ON         u.user_account_id = pi.created_by_user_id
+INNER JOIN dldtabu.procedures pro
+ON         pro.procedure_id = pi.procedure_id
+WHERE      pi.application_id =4
+AND        pi.noc_request_id IS NULL
+AND        row_status_code IN ('COMMITTED',
+                               'COMPLETED')
+AND        UPPER(u.email) LIKE '%@DUBAILAND.GOV.AE'
+AND        u.user_account_id IN(1964739134,
+                                1964739218,
+                                472813607,
+                                472812653,
+                                33729,
+                                472813501,
+                                472813983) [WHERE_CLAUSE]
+[GROUP_BY]

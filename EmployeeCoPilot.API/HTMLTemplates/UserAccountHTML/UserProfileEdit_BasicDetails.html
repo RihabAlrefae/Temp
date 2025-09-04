@@ -1,0 +1,38 @@
+﻿<div class="card-header">
+    <div class="d-flex justify-content-between">
+        <div class="p-2 mt-2 d-flex" style="border-right: rgb(105, 108, 255) 4px solid;">
+            <span class="fw-bolder">[@Resources:UserProfileResource,USER_PROFILE]</span>
+        </div>
+        <div>
+            <button id="btnSaveUserProfileBasicDetails" class="btn btn-sm btn-primary"
+                    onclick="event.preventDefault(); authorizeAction(this);"
+                    data-action="SAVE_USER_PROFILE" data-action-authorize="UserProfileEdit|EDIT" type="button">
+                <i class="bx bx-save"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="card-body">
+    <div class="row">
+        <div class="col-lg-4 col-md-3 col-12">
+            <div class="form-group mb-6">
+                <label class="form-label" for="txtUserName">[@Resources:UserProfileResource,USER_NAME]</label>
+                <input type="text" class="form-control" id="txtUserName" value="@Username" data-input="UserName" disabled>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-3 col-12">
+            <div class="form-group mb-6">
+                <label class="form-label" for="txtEmail">[@Resources:UserProfileResource,EMAIL]</label>
+                <input type="text" class="form-control" id="txtEmail" value="@Email" data-input="Email" disabled>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-3 col-12">
+            <div class="form-group mb-6">
+                <label class="form-label" for="txtFullName">[@Resources:UserProfileResource,FULL_NAME]</label>
+                <input type="text" class="form-control" id="txtFullName" value="@Name" data-input="Name">
+            </div>
+        </div>
+    </div>
+    
+</div>

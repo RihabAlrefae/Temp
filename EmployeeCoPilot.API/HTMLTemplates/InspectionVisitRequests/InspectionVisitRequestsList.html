@@ -1,0 +1,232 @@
+﻿<div class="container-fluid">
+    <div class="row mt-5 mb-3">
+        <div class="col-lg-6 col-md-6">
+            <h5 class="heading-2">[@Resources:CommonLabels,INSPECTION_VISIT_REQUESTS]</h5>
+        </div>
+        <div class="col-lg-6 col-md-6">
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <button id="toggleViewBtn" type="button"
+                        class="dld-btn dld-btn-outline-secondary dld-grid-view-btn"
+                        data-bs-toggle="tooltip" data-bs-placement="bottom"
+                        title="[@Resources:CommonLabels,CARDS_VIEW]"
+                        table-view-text="[@Resources:CommonLabels,TABLE_VIEW]"
+                        card-view-text="[@Resources:CommonLabels,CARDS_VIEW]"
+                        onclick="switchDataView()">
+                    <i class="bx bx-table"></i>
+                </button>
+                <button type="button" data-bs-toggle="offcanvas" data-bs-target="#inspectionVisitRequestsFilterForm"
+                        aria-controls="inspectionVisitRequestsFilterForm"
+                        id="advnceSearchOffCanvasBtn"
+                        class=" dld-btn dld-btn-outline-secondary dld-btn-sm">
+                    <i class='bx bx-filter fs-5'></i>
+                </button>
+                <a class="dld-btn dld-btn-primary dld-btn-sm btn-action" role="button"
+                    href="MainView.html?o=InspectionVisitEdit" data-action-authorize="InspectionVisitEdit|EDIT">
+                    [@Resources:InspectionVisitResources,NEW_VISIT_BTN]
+                    <i class='bx  bx-plus fw-bold'></i>
+
+                </a>
+
+            </div>
+            <div class="offcanvas offcanvas-end d-flex flex-column" tabindex="-1" id="inspectionVisitRequestsFilterForm"
+                 aria-labelledby="inspectionVisitRequestsFilterFormLabel">
+                <div class="offcanvas-header bg-gradient-primary-3 shadow-lg">
+                    <h5 id="offcanvasEndLabel"
+                        class="offcanvas-title heading-4 d-inline-flex d-inline-flex align-items-center justify-content-center gap-2">
+                        <i class='bx  bx-slider-vertical fs-5'></i>
+                        [@Resources:CommonLabels,ADVANCE_SEARCH_HEAD]
+                    </h5>
+                    <button type="button" class="btn-close text-reset fs-6" data-bs-dismiss="offcanvas"
+                            aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body flex-grow-1 mx-0 flex-grow-0 bg-gradient-primary-2">
+                    <div class="mb-3 text-muted ">
+                        <i class="fs-7 note-border-right">
+                            [@Resources:CommonLabels,ADVANCE_SEARCH_INFO]
+                        </i>
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <label class="input-label heading-6 mb-1 font-bold"
+                                for="request-id-search-filter">[@Resources:CommonLabels,REQUEST_ID]</label>
+                        <div class="input-wrapper mt-2">
+                            <!-- <span class="input-icon"></span> -->
+                            <i class="bx bx-hashtag input-icon "></i>
+                            <input type="number"
+                                    class="input-field input-with-icon text-dark heading-6 shadow-md rounded-sm p-2"
+                                    placeholder="[@Resources:CommonLabels,REQUEST_ID]" id="request-id-search-filter">
+                        </div>
+                    </div>
+                    <div>
+                        <small class="input-label font-medium fs-7 d-block mb-2 ">[@Resources:CommonLabels,REQUEST_CREATION_DATE]</small>
+                        <div class="row gy-3">
+                            <div class="col-md-6">
+                                <label class="input-label heading-6 mb-1"
+                                       for="send-from-date-search-filter">[@Resources:CommonLabels,FROM_DATE]</label>
+                                <input type="date"
+                                       class="form-control input-field text-dark heading-6 shadow-md rounded-sm p-2"
+                                       id="send-from-date-search-filter">
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="input-label heading-6 mb-1"
+                                       for="send-to-date-search-filter">[@Resources:CommonLabels,TO_DATE]</label>
+                                <input type="date"
+                                       class="form-control input-field text-dark heading-6 shadow-md rounded-sm p-2 "
+                                       id="send-to-date-search-filter">
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="dld-divider-2 mt-3 mb-4">
+
+
+                    <div class="mb-3">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <label class="input-label heading-6 mb-1 font-bold "
+                                       for="inspectionSiteType">[@Resources:InspectionVisitResources,INSPECTION_SITE_TYPE]</label>
+                                <input type="text" id="inspectionSiteType"
+                                        class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2"
+                                        placeholder="[@Resources:InspectionVisitResources,SEARCH_INSPECTION_SITE_TYPE]"
+                                        autocomplete="off" data-holder="" data-input="InspectionSiteTypeID"
+                                        onfocus="event.preventDefault(); authorizeAction(this);"
+                                        onkeyup="event.preventDefault(); authorizeAction(this);"
+                                        onblur="CheckforClear(this)" data-action="SERACH_INSPECTION_SITE_TYPES"
+                                        data-action-authorize="InspectionVisitEdit|EDIT">
+                                <div id="inspectionSiteTypeAutocompleteDropdown" class="autocomplete-dropdown ">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check" style="padding-right: 10%; margin-top: 30%">
+                                    <input class="form-check-input checkbox me-1" type="checkbox" id="checkInspectionSite"
+                                           onchange="toggleInspectionSiteInputs()" style="width: 20px; height: 20px;">
+                                    <label class="input-label heading-5 mb-2"
+                                           for="checkInspectionSite">[@Resources:InspectionVisitResources,NEW_INSPECTION_SITE]</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="mb-3">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="input-label heading-6 mb-1 font-bold"
+                                        for="inspectionSite">[@Resources:InspectionVisitResources,INSPECTION_SITE]</label>
+
+                                <div class="position-relative">
+                                    <input type="text" id="inspectionSite"
+                                            class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2 fs-6"
+                                            placeholder="[@Resources:InspectionVisitResources,SEARCH_INSPECTION_SITE]"
+                                            autocomplete="off" data-holder="" data-input="InspectionSiteID"
+                                            onfocus="event.preventDefault(); authorizeAction(this);"
+                                            onkeyup="event.preventDefault(); authorizeAction(this);"
+                                            onblur="CheckforClear(this)" data-action="SERACH_INSPECTION_SITES"
+                                            data-action-authorize="InspectionVisitEdit|EDIT" disabled />
+                                    <div id="inspectionSiteAutocompleteDropdown" class="autocomplete-dropdown">
+
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="input-label heading-6 mb-1 font-bold"
+                                        for="inspectionType">[@Resources:InspectionVisitResources,INSPECTION_TYPE]</label>
+
+                                <div class="position-relative">
+
+                                    <input type="text" id="inspectionType"
+                                            class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2"
+                                            placeholder="[@Resources:InspectionVisitResources,SEARCH_INSPECTION_TYPE]"
+                                            autocomplete="off" data-holder="" data-input="InspectionTypeID"
+                                            onfocus="event.preventDefault(); authorizeAction(this);"
+                                            onkeyup="event.preventDefault(); authorizeAction(this);"
+                                            onblur="CheckforClear(this)" data-action="SERACH_INSPECTION_TYPES"
+                                            data-action-authorize="InspectionVisitEdit|EDIT" disabled />
+                                    <div id="inspectionTypeAutocompleteDropdown" class="autocomplete-dropdown"></div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="input-label heading-6 mb-1 font-bold "
+                                        for="inspector">[@Resources:InspectionVisitResources,INSPECROT]</label>
+                                <div class="position-relative">
+
+                                    <input type="text" id="inspector"
+                                            class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2"
+                                            placeholder="[@Resources:InspectionVisitResources,SEARCH_INSPECROT]"
+                                            autocomplete="off" data-holder="" data-input="InspectorID"
+                                            onfocus="event.preventDefault(); authorizeAction(this);"
+                                            onkeyup="event.preventDefault(); authorizeAction(this);"
+                                            onblur="CheckforClear(this)" data-action="SEARCH_USERS_NAMES"
+                                            data-action-authorize="InspectionVisitEdit|EDIT" disabled />
+                                    <div id="inspectorAutocompleteDropdown" class="autocomplete-dropdown"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                </div>
+
+                <div class="text-center  p-1 bg-transparent">
+                    <div class="d-flex justify-content-center align-items-center gap-3">
+
+                        <button id="advance-search-btn" type="button" class="dld-btn dld-btn-secondary dld-btn-sm"
+                                data-bs-dismiss="offcanvas">
+                            [@Resources:CommonLabels,SEARCH]
+                        </button>
+
+
+                        <button id="cancel-search-btn" type="button" class="btn btn-secondary dld-btn-sm rounded-sm"
+                                data-bs-dismiss="offcanvas">
+                            [@Resources:CommonLabels,RESET]
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <div class="inspectionVisitRequest-tab-wrapper">
+        <div class="tabs-container tabs-container-2 mt-4 mt-md-0 mw-100 justify-content-center">
+            <div class="tab tab-2 active text-nowrap text-md-wrap w-100 text-center d-flex justify-content-center align-items-center gap-2 "
+                 data-tab="1">
+                <span><i class='bx  bx-scan-detail fs-4'></i> </span>
+                <span class="fs-6">[@Resources:InspectionVisitResources,SCHEDULED_INPECTION_VISIT_REQUESTS_HEAD]</span>
+                <span id="ScheduledTotalCount" class="badge badge-center bg-primary ms-1_5">0</span>
+            </div>
+            <div class="tab tab-2 text-nowrap text-md-wrap w-100 text-center d-flex justify-content-center align-items-center gap-2  "
+                 data-tab="2">
+                <span><i class='bx  bx-calendar-alt fs-4'></i> </span>
+                <span class="fs-6">
+                    [@Resources:InspectionVisitResources,ON_GOING_INPECTION_VISIT_REQUESTS_HEAD]
+                </span>
+                <span id="OnGoingTotalCount" class="badge badge-center bg-primary ms-1_5">0</span>
+            </div>
+
+        </div>
+        <div class="tab-content-container">
+            <div class="tab-content active" data-content="1">
+                <div id="divScheduledInspectionVisitRequestsList" role="tabpanel">
+                </div>
+            </div>
+
+            <div class="tab-content" data-content="2">
+                <div id="divOnGoingInspectionVisitRequestsList" role="tabpanel"></div>
+            </div>
+        </div>
+    </div>
+
+</div>

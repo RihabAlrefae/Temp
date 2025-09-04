@@ -1,0 +1,164 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Remove="Data\EngineSettings\KEY_WORDS.txt" />
+		<None Remove="Data\EngineSettings\MULTIPLE_ORDER_KEY_WORDS.txt" />
+		<None Remove="Data\EngineSettings\STOP_WORDS.txt" />
+		<None Remove="Data\Lookups\AREAS.txt" />
+		<None Remove="Data\Lookups\DURATIONS.txt" />
+		<None Remove="Data\Lookups\PROCEDURES.txt" />
+		<None Remove="Data\OrdersInitiators\CustomerServicesPerformance.txt" />
+		<None Remove="Data\OrdersInitiators\DeveloperCollectionViolation.txt" />
+		<None Remove="Data\OrdersInitiators\DeveloperGeneralEnquiry.txt" />
+		<None Remove="Data\OrdersInitiators\DeveloperProjectList360.txt" />
+		<None Remove="Data\OrdersInitiators\InvestorsAnalysis.txt" />
+		<None Remove="Data\OrdersInitiators\InvestorsAnalysisHighestAreas.txt" />
+		<None Remove="Data\OrdersInitiators\LandEnquiry.txt" />
+		<None Remove="Data\OrdersInitiators\LAND_MUN_ENQUIRY.txt" />
+		<None Remove="Data\OrdersInitiators\NewProjectDecision.txt" />
+		<None Remove="Data\OrdersInitiators\ParticipantEnquiry.txt" />
+		<None Remove="Data\OrdersInitiators\PersonSameNameDifferentUAEIDWithNull.txt" />
+		<None Remove="Data\OrdersInitiators\PROCEDURE_ENQUIRY.txt" />
+		<None Remove="Data\OrdersInitiators\ProjectGeneralEnquiry.txt" />
+		<None Remove="Data\OrdersInitiators\ProjectsGrowthPerMonth.txt" />
+		<None Remove="Data\OrdersInitiators\RTAuditorsPerformance.txt" />
+		<None Remove="Data\OrdersInitiators\RTBusinessLineHourlyRate.txt" />
+		<None Remove="Data\OrdersInitiators\RTBusinessLineTranscationsOverallPerformance.txt" />
+		<None Remove="Data\OrdersInitiators\RTOfficePerformance.txt" />
+		<None Remove="Data\OrdersInitiators\RTSubmissionSLAKPI.txt" />
+		<None Remove="Data\OrdersInitiators\RT_DELAYED_PROC_ENQUIRY.txt" />
+		<None Remove="Data\OrdersInitiators\ServicesLinesList.txt" />
+		<None Remove="Data\OrdersInitiators\SoldUnSoldPropertiesPerPropertyType.txt" />
+		<None Remove="Data\OrdersInitiators\TABURevenueAnalysis.txt" />
+		<None Remove="Data\OrdersInitiators\TABURevenueDiscrepancies.txt" />
+		<None Remove="Data\OrdersInitiators\TABUVoucherNoReceipts.txt" />
+		<None Remove="Data\OrdersInitiators\Top10AreasSalesValueLastMonth.txt" />
+		<None Remove="Data\OrdersInitiators\Top10DevelopersSalesValueLastMonth.txt" />
+		<None Remove="Data\OrdersInitiators\TransactionsRevenueAnalysis.txt" />
+		<None Remove="HTMLTemplates\ApplicationCommonComponents\ApplicationSideMenu.html" />
+		<None Remove="HTMLTemplates\Decisions\NewProjectDecisionSummary.html" />
+		<None Remove="HTMLTemplates\Enquiries\DeveloperProjectList360.html" />
+		<None Remove="HTMLTemplates\Enquiries\PersonSameNameDifferentUAEIDWithNull.html" />
+		<None Remove="HTMLTemplates\Enquiries\ProjectGeneralEnquiry.html" />
+		<None Remove="HTMLTemplates\Enquiries\ProjectInspectionListSummary.html" />
+		<None Remove="HTMLTemplates\Enquiries\Revenue\TABURevenueAnalysis.html" />
+		<None Remove="HTMLTemplates\Enquiries\Revenue\TABURevenueDiscrepancies.html" />
+		<None Remove="HTMLTemplates\Enquiries\Revenue\TABUVoucherNoReceipts.html" />
+		<None Remove="HTMLTemplates\Enquiries\SingleProjectEscrowFinancialStatus.html" />
+		<None Remove="HTMLTemplates\Enquiries\TrustAccount\NewProjectDecision.html" />
+		<None Remove="HTMLTemplates\UserAccountHTML\AddEditUserAccount.html" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Include="Data\EngineSettings\KEY_WORDS.txt" />
+		<Content Include="Data\EngineSettings\MULTIPLE_ORDER_KEY_WORDS.txt" />
+		<Content Include="Data\EngineSettings\STOP_WORDS.txt" />
+		<Content Include="Data\Lookups\AREAS.txt" />
+		<Content Include="Data\Lookups\DURATIONS.txt" />
+		<Content Include="Data\Lookups\PROCEDURES.txt" />
+		<Content Include="Data\OrdersInitiators\DepositStatement.txt" />
+		<Content Include="Data\OrdersInitiators\DeveloperCollectionViolation.txt" />
+		<Content Include="Data\OrdersInitiators\NewProjectDecision.txt" />
+		<Content Include="Data\OrdersInitiators\DeveloperProjectList360.txt" />
+		<Content Include="Data\OrdersInitiators\PersonSameNameDifferentUAEIDWithNull.txt" />
+		<Content Include="Data\OrdersInitiators\ProjectGeneralEnquiry.txt" />
+		<Content Include="Data\OrdersInitiators\InvestorsAnalysisHighestAreas.txt" />
+		<Content Include="Data\OrdersInitiators\InvestorsAnalysis.txt" />
+		<Content Include="Data\OrdersInitiators\ParticipantEnquiry.txt" />
+		<Content Include="Data\OrdersInitiators\ProjectInspectionsList.txt" />
+		<Content Include="Data\OrdersInitiators\TABUVoucherNoReceipts.txt" />
+		<Content Include="Data\OrdersInitiators\TABURevenueDiscrepancies.txt" />
+		<Content Include="Data\OrdersInitiators\TABURevenueAnalysis.txt" />
+		<Content Include="Data\OrdersInitiators\RTSubmissionSLAKPI.txt" />
+		<Content Include="Data\OrdersInitiators\ServicesLinesList.txt" />
+		<Content Include="Data\OrdersInitiators\RTBusinessLineHourlyRate.txt" />
+		<Content Include="Data\OrdersInitiators\CustomerServicesPerformance.txt" />
+		<Content Include="Data\OrdersInitiators\DeveloperGeneralEnquiry.txt" />
+		<Content Include="Data\OrdersInitiators\RTAuditorsPerformance.txt" />
+		<Content Include="Data\OrdersInitiators\ProjectsGrowthPerMonth.txt" />
+		<Content Include="Data\OrdersInitiators\Top10AreasSalesValueLastMonth.txt" />
+		<Content Include="Data\OrdersInitiators\SoldUnSoldPropertiesPerPropertyType.txt" />
+		<Content Include="Data\OrdersInitiators\RTBusinessLineTranscationsOverallPerformance.txt" />
+		<Content Include="Data\OrdersInitiators\TransactionsRevenueAnalysis.txt" />
+		<Content Include="Data\OrdersInitiators\Top10DevelopersSalesValueLastMonth.txt" />
+		<Content Include="Data\OrdersInitiators\LandEnquiry.txt" />
+		<Content Include="Data\OrdersInitiators\LAND_MUN_ENQUIRY.txt" />
+		<Content Include="Data\OrdersInitiators\PROCEDURE_ENQUIRY.txt" />
+		<Content Include="Data\OrdersInitiators\RT_DELAYED_PROC_ENQUIRY.txt" />
+		<Content Include="Data\OrdersInitiators\RTOfficePerformance.txt" />
+		<Content Include="PDFTemplates\Inspection\CompletedInspectionVisit.js">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="PDFTemplates\Layouts\A4Layout.js">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="HTMLTemplates\**\*" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+	
+
+	
+
+	<ItemGroup>
+		<PackageReference Include="ClosedXML" Version="0.104.2" />
+		<PackageReference Include="EntityFramework" Version="6.5.1" />
+		<PackageReference Include="EPPlus" Version="7.5.2" />
+		<PackageReference Include="HtmlAgilityPack" Version="1.11.72" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="9.0.0" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.5.1" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.4.0" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.0" />
+		<PackageReference Include="System.Data.SqlClient" Version="4.9.0" />
+		<PackageReference Include="System.DirectoryServices.AccountManagement" Version="9.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\EmployeeCoPilot.BusinessLogic\EmployeeCoPilot.BusinessLogic.csproj" />
+		<ProjectReference Include="..\EmployeeCoPilot.DataAccess\EmployeeCoPilot.DataAccess.csproj" />
+		<ProjectReference Include="..\EmployeeCopilotEngine\EmployeeCopilotEngine.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Update="EngineDefinitions\QueryDefinitions\DeveloperInventory.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		</Content>
+		<Content Update="EngineDefinitions\QueryDefinitions\RTSubmissionSLAKPI.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		</Content>
+		<Content Update="EngineDefinitions\QueryDefinitions\ServicesLinesList.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		</Content>
+		<Content Update="HTMLTemplates\ApplicationCommonComponents\Login.html">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Update="HTMLTemplates\ApplicationCommonComponents\AccessDenied.html">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Update="HTMLTemplates\FinanceReconciliation\NotReconciledLegacy.html">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Update="HTMLTemplates\FinanceReconciliation\OfficeRevenueRTReadingResult.html">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Notifications\Filters\" />
+	  <Folder Include="ReconciliationFiles\" />
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,67 @@
+﻿SELECT name_ar,
+       DECODE(PER_COUNT_SWITCH,1, Round(total_sold / ( total_sold + total_unsold ) * 100, 2),TOTAL_SOLD)       SOLD_PER,
+       DECODE(PER_COUNT_SWITCH,1,100 - Round(total_sold / ( total_sold + total_unsold ) * 100, 2) , TOTAL_UNSOLD)  UNSOLD_PER,
+       (TOTAL_SOLD + TOTAL_UNSOLD) TOTAL_COUNT
+FROM   (SELECT SUM(sold)   TOTAL_SOLD,
+               SUM(unsold) TOTAL_UNSOLD,
+               name_ar
+        FROM   (WITH dev_props
+                     AS (SELECT PROP.property_id,
+                                PROP.project_id,
+                                group_by_filter AS NAME_AR
+                         FROM   dldtabu.properties PROP
+                                inner join dldtabu.projects PROJ
+                                        ON PROJ.project_id = PROP.project_id
+                                inner join dldtabu.developer DEV
+                                        ON DEV.developer_id = PROJ.developer_id
+                                inner join dldtabu.property_types PT
+                                        ON PT.property_type_id =
+                                           PROP.property_type_id
+                                           inner join dldtabu.project_classifications proj_class on proj_class.project_classification_id = proj.project_classification_id
+                                inner join dldtabu.property_sub_types PST
+                                        ON PST.property_sub_type_id =
+                                           PROP.property_sub_type_id
+                                inner join dldtabu.areas AR
+                                        ON AR.area_id = PROP.area_id
+                         WHERE  Nvl(PROP.is_approved, 0) = 1 and pst.property_sub_type_id in (1,4,3,60,62,63,64,65)
+                                AND Nvl(PROP.block_transaction, 0) = 0
+                                AND Extract(year FROM SYSDATE) -
+                                    Extract(year FROM PROP.creation_date)
+                                    <= 3
+                                
+                                    and developer_number_filter),
+                     dev_sales
+                     AS (SELECT PIP.property_id
+                         FROM   dldtabu.procedure_instance_properties PIP
+                                inner join dldtabu.properties PROP
+                                        ON PROP.property_id = PIP.property_id
+                                inner join dldtabu.projects PROJ
+                                        ON PROJ.project_id = PROP.project_id
+                                inner join dldtabu.developer DEV
+                                        ON DEV.developer_id = PROJ.developer_id
+                                inner join resr.resr_trans_group_procedures PGR
+                                        ON PGR.procedure_id = PIP.procedure_id
+                                inner join dldtabu.procedure_instances PI
+                                        ON PI.procedure_id = PIP.procedure_id
+                                           AND PI.procedure_year =
+                                               PIP.procedure_year
+                                           AND PI.procedure_number =
+                                               PIP.procedure_number
+                         WHERE  developer_number_filter
+                                AND PGR.group_id = 1
+                                AND PI.row_status_code IN (
+                                    'COMPLETED', 'COMMITTED' ))
+                SELECT CASE
+                         WHEN dev_sales.property_id IS NULL THEN 0
+                         ELSE 1
+                       END SOLD,
+                       CASE
+                         WHEN dev_sales.property_id IS NULL THEN 1
+                         ELSE 0
+                       END UNSOLD,
+                       dev_props.name_ar
+                 FROM   dev_props
+                        left outer join dev_sales
+                                     ON dev_props.property_id =
+                                        dev_sales.property_id)
+        GROUP  BY name_ar) 

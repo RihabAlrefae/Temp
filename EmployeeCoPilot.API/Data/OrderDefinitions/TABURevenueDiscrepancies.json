@@ -1,0 +1,26 @@
+{
+  "OrderCode": "TABURevenueDiscrepancies",
+  "OrderExpression": "الخلل في السندات الطابو اليوم",
+  "HelpingExpression": [
+    "اختلاف الإيراد الطابو اليوم",
+    "فرق التحصيل الطابو اليوم"
+  ],
+  "NextOrderHelpingExpression": [
+    "الخلل في السندات الطابو اليوم"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DURATION",
+      "IsRequired": true,
+      "Format": null,
+      "Type": 1,
+      "DefaultValue": "0",
+      "LookupCode": "DURATIONS"
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "SEND_EMAIL"
+  ]
+
+}

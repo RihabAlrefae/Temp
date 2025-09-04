@@ -1,0 +1,146 @@
+﻿
+<button id="btnRefreshServiceDetails_divServiceInternalRelations" class="btn btn-sm btn-primary"
+        onclick="event.preventDefault(); authorizeAction(this);"
+        data-action="REFRESH_SERVICE_INTERNAL_RELATIONS" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" style="display:none;">
+</button>
+
+
+<div class="card-body">
+    <div class="card-title header-elements">
+        <h5 class="m-0 me-2">[@Resources:ServiceCatalogueResources,SERVICE_INTERNAL_RELATIONS]</h5>
+        <div class="card-title-elements ms-auto">
+            <div class="form-check form-switch mb-0 me-n2">
+                <label for="toggleServiceDetailsExcludedStatus_SERVICE_INTERNAL_RELATIONS">[@Resources:ServiceCatalogueResources,EXLCLUDE_SECTION_FROM_CARD]</label>
+                <input id="toggleServiceDetailsExcludedStatus_SERVICE_INTERNAL_RELATIONS"
+                       type="checkbox"class="form-check-input checkbox me-1 toggle-exclusion-service"
+                       data-toggle-for="SERVICE_INTERNAL_RELATIONS"
+                       data-component-uniqueid="divServiceInternalRelations"
+                       [ECLUDED_FROM_CARD_CHECK_VALUE] />
+
+                <button class="d-none"
+                        id="btnServiceDetailsExcludedStatus_SERVICE_INTERNAL_RELATIONS"
+                        onclick="event.preventDefault(); authorizeAction(this);"
+                        data-action="TOGGLE_SERVICE_ITEM_DETAIL_SECTION_DATA_ENTRY"
+                        data-action-authorize="ServiceCatalogueItemEdit|EDIT"
+                        data-component-uniqueid="divServiceInternalRelations"
+                        data-input="SERVICE_INTERNAL_RELATIONS"></button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="mb-4" data-found="true">
+        <div class="row">
+            <div class="col-12">
+                <table class="table table-striped table-bordered" data-table-source="List" data-allow-paging="false" data-page-index="0">
+                    <thead>
+                        <tr>
+                            <th class="w-px-20">#</th>
+                            <th>[@Resources:ServiceCatalogueResources,SOURCE]</th>
+                            <th>[@Resources:ServiceCatalogueResources,NOTES]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody data-template="true">
+                        <tr id="serviceDetail_component_content_@ServiceRelationID">
+                            <td><span data-value="@Record">@Record</span></td>
+                            <td>
+                                <select class="form-control" data-required="true" id="drpServiceInternalRelationsSource_@ServiceRelationID" data-lookup="SUB_SERVICES"
+                                        data-select-option="true" oninput="showControl('btnSaveServiceInternalRelations_@ServiceRelationID');"
+                                        data-input="RelatedServiceCatalogueItemID" value="@RelatedServiceCatalogueItemID" aria-label="Default select example">
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" class="form-control" id="txtServiceInternalRelationsNote_@ServiceRelationID" value="@Note" data-input="Note" maxlength="500" placeholder="Enter a description (max 500 characters)" onchange="showControl('btnSaveServiceInternalRelations_@ServiceRelationID');">
+                            </td>
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnSaveServiceInternalRelations_@ServiceRelationID" class="btn dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="SAVE_SERVICE_INTERNAL_RELATION" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" data-value="@ServiceRelationID"
+                                        data-component-content="serviceDetail_component_content_@ServiceRelationID" data-component-uniqueid="divServiceInternalRelations" style="display:none;">
+                                    <i class="bx bx-save"></i>
+                                </button>
+                                <button id="btnDeleteServiceInternalRelations_@ServiceRelationID" class="btn btn-sm btn-danger delete-detail"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="DELETE_SERVICE_INTERNAL_RELATION" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" data-value="@ServiceRelationID"
+                                        data-component-content="serviceDetail_component_content_@ServiceRelationID" data-component-uniqueid="divServiceInternalRelations">
+                                    <i class="bx bx-trash"></i>
+
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="border border-info" id="serviceDetail_component_newcontent" style="border: 2px rgb(105, 108, 255) solid !important;">
+                            <td></td>
+                            <td>
+                                <select class="form-control" data-required="true" id="drpNewServiceInternalRelations_Source" data-lookup="SUB_SERVICES"
+                                        data-select-option="true"
+                                        data-input="RelatedServiceCatalogueItemID" value="" aria-label="Default select example">
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" class="form-control" id="txtServiceInternalRelations_Notes" value="" data-input="Note" maxlength="500" placeholder="Enter a description (max 500 characters)">
+                            </td>
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnNewServiceInternalRelations" class="btn dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="SAVE_SERVICE_INTERNAL_RELATION" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" data-value="0"
+                                        data-component-content="serviceDetail_component_newcontent" data-component-uniqueid="divServiceInternalRelations">
+
+                                    <i class="bx bx-plus-circle"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-4" data-found="false">
+        <div class="row">
+            <div class="col-12">
+
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th class="w-px-20">#</th>
+                            <th>[@Resources:ServiceCatalogueResources,ITEM]</th>
+                            <th>[@Resources:ServiceCatalogueResources,NOTES]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody data-template="true">
+
+                        <tr class="border border-info" id="serviceDetail_component_newcontent" style="border: 2px rgb(105, 108, 255) solid !important;">
+
+                            <td>
+                            </td>
+                            <td>
+                                <select class="form-control" data-required="true" id="drpNewServiceInternalRelations_Source" data-lookup="SUB_SERVICES"
+                                        data-select-option="true"
+                                        data-input="RelatedServiceCatalogueItemID" value="" aria-label="Default select example">
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" class="form-control" id="txtNewServiceInternalRelations_Notes" value="" data-input="Note" maxlength="500" placeholder="Enter a description (max 500 characters)">
+                            </td>
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnNewServiceInternalRelations" class="btn dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="SAVE_SERVICE_INTERNAL_RELATION" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" data-value="0"
+                                        data-component-content="serviceDetail_component_newcontent" data-component-uniqueid="divServiceInternalRelations">
+
+                                    <i class="bx bx-save"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

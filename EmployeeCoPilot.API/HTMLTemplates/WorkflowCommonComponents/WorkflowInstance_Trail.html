@@ -1,0 +1,70 @@
+﻿<div class="offcanvas offcanvas-end d-flex flex-column " style="width: 600px" tabindex="-1" id="requestTrail"
+     aria-labelledby="requestTrail">
+    <div class="offcanvas-header bg-gradient-primary-2 shadow-sm">
+        <div class="offcanvas-title">
+            <h5 id="offcanvasEndLabel" class="offcanvas-title p-2 section-title-border-right fs-5">
+                [@Resources:ServiceCatalogueRequestsResource,REQUEST_TRAIL_HEAD]
+            </h5>
+            <i class="p-3 text-muted fs-7">[@Resources:ServiceCatalogueRequestsResource,REQUEST_TRAIL_DESCRIPTION]</i>
+        </div>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body mx-0 flex-grow-1  bg-light-teals-50">
+        <div class="row mt-3" data-found="true">
+            <div class="col-12" data-table-source="List">
+                <ul class="timeline mb-0" data-template="true">
+                    <li class="timeline-item timeline-item-transparent " style="margin-bottom: 2rem;">
+                        <span class="timeline-point timeline-point-primary"></span>
+                        <div class="timeline-event">
+                            <div class="timeline-header d-flex align-items-center gap-3 bg-emerald-50 px-2 py-1 rounded-sm" style="width: fit-content; border:1.5px solid var(--emerald-500)">
+                                <h6 class="mb-0" data-value="@StepName">@StepName</h6>
+                                <i></i>
+                                <small class="text-body-secondary text-muted fst-italic"
+                                       data-value="@CreationDate">@CreationDate</small>
+                            </div>
+
+
+                            <div class="mt-3 " data-value="@AssignedTo">
+                                <div class="d-inline-flex align-items-center justify-content-start gap-2 ">
+                                    <span class="bg-light-blue-50 p-1 d-inline-flex align-items-center justify-content-center rounded-sm shadow-sm">
+                                        <i class='bx bx-user fs-5 text-brand-secondary'></i>
+                                    </span>
+                                    <strong>[@Resources:ServiceCatalogueRequestsResource,ASSIGNED_TO]</strong>
+                                    : @AssignedTo
+                                </div>
+
+                            </div>
+                            <!-- <p class="mt-3 " data-value="@StartDate">
+                            <strong>[@Resources:ServiceCatalogueRequestsResource,START_DATE]</strong> : @StartDate</p> -->
+
+                            <div class="mt-3 " data-value="@StartDate">
+                                <div class="d-inline-flex align-items-center justify-content-start gap-2 ">
+                                    <span class="bg-light-blue-50 p-1 d-inline-flex align-items-center justify-content-center rounded-sm shadow-sm">
+                                        <i class='bx bxs-calendar text-brand-secondary'></i>
+                                    </span>
+                                    <strong>[@Resources:ServiceCatalogueRequestsResource,START_DATE]</strong>
+                                    : @StartDate
+                                </div>
+                            </div>
+
+                            <p class="mt-3 " data-value="@StepComment">@StepComment</p>
+                            <p class="mt-3 " data-value="@AttachmentFilePath" style="display:none">
+                                @AttachmentFilePath
+                            </p>
+                            @AttachmentFilePath
+
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div data-found="false">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p>[@Resources:ServiceCatalogueRequestsResource,NO_RECORDS]</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

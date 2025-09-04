@@ -1,0 +1,22 @@
+{
+  "OrderCode": "InvestorsAnalysisHighestAreas",
+  "OrderExpression": "تحليل المستثمرين في أعلى مناطق مبايعات",
+  "HelpingExpression": [ "تحليل المستثمرين في أعلى مناطق مبايعات" ],
+  "NextOrderHelpingExpression": [
+    "تحليل المستثمرين في أعلى مناطق مبايعات"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DURATION",
+      "IsRequired": true,
+      "Format": null,
+      "Type": 1,
+      "DefaultValue": "0",
+      "LookupCode": "DURATIONS"
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "SEND_EMAIL"
+  ]
+}

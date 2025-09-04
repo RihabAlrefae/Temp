@@ -1,0 +1,36 @@
+{
+  "Code": "RTAuditorHourlyRate",
+  "BasicQueryStatement": "SELECT PRO.NAME_AR || CASE NVL(PI.IS_COMPOSITE_PROCEDURE,0) WHEN 1 THEN ' (مركب)' ELSE '' END AS NAME_AR, Count(*) auditedcount FROM dldtabu.wm_workflow_instance_tasks TS INNER JOIN sso.user_accounts AUD ON aud.user_account_id = ts.owner_user_account_id INNER JOIN dldtabu.procedure_instances PI ON pi.workflow_instance_id = ts.wm_workflow_instance_id INNER JOIN DLDTABU.PROCEDURES PRO ON PRO.PROCEDURE_ID = PI.PROCEDURE_ID WHERE pi.application_id=2 AND pi.row_status_code NOT IN ('CANCELLED') AND Nvl(pi.is_emrtg_procedure,0)=0 AND ts.wm_wf_state_id = 605 AND Lower(ts.status) ='completed' [WHERE_CLAUSE] GROUP BY PRO.NAME_AR || CASE NVL(PI.IS_COMPOSITE_PROCEDURE,0) WHEN 1 THEN ' (مركب)' ELSE '' END ORDER BY COUNT(*) DESC",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "stackedBar",
+  "Horizontal": "true",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(PI.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "EMPLOYEE_USER_ACCOUNT_ID",
+      "FilterStatement": " AND (ts.owner_user_account_id = [VALUE] ) ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "-1",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

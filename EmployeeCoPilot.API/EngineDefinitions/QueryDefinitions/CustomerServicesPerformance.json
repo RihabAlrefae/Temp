@@ -1,0 +1,86 @@
+{
+  "Code": "CustomerServicesPerformance",
+  "QueryStatementSource": "CustomerServicesPerformance.txt",
+  "BasicQueryStatement": "",
+  "DefaultGroupBy": "EMPLOYEE_NAME",
+  "DefaultChartType": "stackedBar",
+  "GroupsBy": [
+    {
+      "Code": "PROCEDURE_NAME",
+      "GroupByStatement": "pro.name_ar",
+      "DefaultAggregationCode": "COUNT",
+      "Aggregations": [
+        {
+          "Code": "COUNT",
+          "Statement": " Count(*) "
+        }
+      ],
+      "SubGroups": [],
+      "OrderByStatement": "COUNT(*) DESC"
+    },
+    {
+      "Code": "EMPLOYEE_NAME",
+      "GroupByStatement": " (u.first_name || ' ' || u.last_name) ",
+      "DefaultAggregationCode": "COUNT",
+      "Aggregations": [
+        {
+          "Code": "COUNT",
+          "Statement": " Count(*) "
+        }
+      ],
+      "SubGroups": [],
+      "OrderByStatement": "COUNT(*) DESC"
+    },
+    {
+      "Code": "SUBMISSION_HOUR",
+      "GroupByStatement": " TO_CHAR(PI.INSTANCE_DATE,'HH24') ",
+      "DefaultAggregationCode": "COUNT",
+      "Aggregations": [
+        {
+          "Code": "COUNT",
+          "Statement": " Count(*) "
+        },
+        {
+          "Code": "HOURLY_AVG",
+          "Statement": " AVG(COUNT(*)) "
+        }
+      ],
+      "SubGroups": [],
+      "OrderByStatement": "COUNT(*) DESC"
+    }
+  ],
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(PI.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "True",
+        "DisplayName": "DURATION",
+        "DataIgnoreValue": "TRUNC(TO_DATE('', 'YYYY-MM-DD')) AND TRUNC(TO_DATE('', 'YYYY-MM-DD'))",
+        "FilterType": 1
+      },
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "OFFICE_PARTICIPANT_ID",
+      "FilterStatement": " AND (CREATED_BY.PARTICIPANT_ID = [VALUE] ) ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "false"
+      }
+    }
+  ]
+}

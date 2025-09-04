@@ -1,0 +1,163 @@
+﻿.one-line-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+.bottom-float {
+    position: fixed;
+    bottom: 10%;
+    left: 15%;
+    width: 70%;
+    z-index: 100000;
+}
+
+.bottom-float-2 {
+    position: fixed;
+    bottom: 40%;
+}
+
+.image-border {
+    border: 2px solid black; /* Set the border thickness and color */
+    border-radius: 15px; /* Set the border radius to round the corners */
+    display: inline-block; /* Ensure the image's dimensions are respected */
+}
+
+.divScrollable {
+    min-height: 60vh;
+}
+
+.test {
+    overflow: auto;
+    max-height: 60vh;
+}
+
+.orderDiv {
+    background-color: rgba(68, 49, 187,.2);
+    border: solid 1px rgba(68, 49, 187,.2);
+    border-radius: 8px;
+    padding: 2px;
+    padding-top: 10px;
+}
+
+.heroSection {
+    height: 50px; /* قم بتحديد الارتفاع حسب الحاجة */
+    border-end-end-radius: 20px;
+    border-end-start-radius: 20px;
+    border: solid gray 2px;
+    top: -100px; /* Starts hidden above the page */
+    transition: top 0.5s ease-in-out;
+}
+
+.text-truncate_sp {
+    display: inline-block;
+    max-width: 30ch;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+td.top-align {
+    vertical-align: top;
+}
+
+
+/* Style the dropdown container */
+.dropdown-multi {
+    position: relative;
+    display: inline-block;
+    width: 200px;
+}
+
+/* The dropdown button */
+.dropdown-btn {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    text-align: left;
+}
+
+/* The dropdown content */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    width: 100%;
+    max-height: 150px;
+    overflow-y: auto;
+    z-index: 1;
+}
+
+    /* Style each checkbox option */
+    .dropdown-content label {
+        display: flex;
+        align-items: center;
+        padding: 5px;
+        cursor: pointer;
+    }
+
+        .dropdown-content label:hover {
+            background-color: #f1f1f1;
+        }
+
+/* Show the dropdown when open */
+.dropdown.open .dropdown-content {
+    display: block;
+}
+
+
+
+.info-row {
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+}
+
+.info-label {
+    font-weight: bold;
+    color: #6c757d;
+    border: 1px;
+    border-color: rgba(0,0,0,.8);
+}
+
+.info-value {
+    color: #212529;
+    font-size:14px;
+}
+
+.wrap {
+    white-space: normal; /* Allows text to wrap to the next line */
+    word-wrap: break-word; /* Forces word breaking when necessary */
+    word-break: break-word; /* Ensures long words wrap */
+}
+
+.mostTop {
+    z-index: 1000000;
+}
+
+.frozen-column {
+    position: sticky;
+    right: 0 !important;
+    z-index: 10000;
+    background-color: rgba(105,108,255,1) !important;
+ color: white !important;
+}
+
+.frozen-header {
+    position: sticky;
+    right: 0 !important;
+    z-index: 100000;
+}
+
+.table-scroll {
+    max-height: 400px !important; /* Set your desired maximum height */
+    overflow-y: auto !important; /* Enable vertical scrolling */
+    
+}
+.appSideMenu {
+    height: 100vh;
+    background-color: white;
+}

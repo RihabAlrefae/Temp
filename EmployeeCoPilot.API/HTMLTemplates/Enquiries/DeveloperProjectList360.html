@@ -1,0 +1,30 @@
+﻿<div class="card border border-info mb-2">
+    <div class="card-body">
+        <div class="d-flex">
+            <img src="/Assets/img/icons/cards_icons/file_1712660.png" height="32" width="32" />
+            <h5 class=" m-1 mt-2">
+مشاريع المطور
+            </h5>
+        </div>
+        <hr />
+        <div data-repeater="true" data-holder="true">
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="alert alert-primary">
+                        <span class="text-gray fs-5 fw-bold " data-holder="true" data-attribute="developer_number" data-format="Text">(@DisplayedData) - </span>
+                        <span class="text-gray fs-5 fw-bold " data-holder="true" data-attribute="developer_name_ar" data-format="">@DisplayedData</span>
+                    </div>
+                    <div data-card="ProjectEscrowFinancialStatus_@RecordIndex" data-card-filters="[{'DEV_PROJ_NUM': 'DEV.DEVELOPER_NUMBER = @DEVELOPER_NUMBER'}]" data-holder="true">
+                        <div class="demo-inline-spacing">
+                            <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

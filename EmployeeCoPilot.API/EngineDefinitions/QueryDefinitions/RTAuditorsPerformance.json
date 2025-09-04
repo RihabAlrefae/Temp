@@ -1,0 +1,23 @@
+{
+  "Code": "RTAuditorsPerformance",
+  "BasicQueryStatement": "SELECT 'DURATION_FILTER' as DURATION, AUD.USER_ACCOUNT_ID,AUD.USER_NAME,COUNT(*) AuditedCount FROM DLDTABU.WM_WORKFLOW_INSTANCE_TASKS TS INNER JOIN SSO.USER_ACCOUNTS AUD ON AUD.USER_ACCOUNT_ID = TS.OWNER_USER_ACCOUNT_ID INNER JOIN DLDTABU.PROCEDURE_INSTANCES PI ON PI.WORKFLOW_INSTANCE_ID = TS.WM_WORKFLOW_INSTANCE_ID WHERE PI.APPLICATION_ID=2 and pi.row_status_code not in ('CANCELLED') and nvl(pi.is_emrtg_procedure,0)=0 AND TS.WM_WF_STATE_ID = 605 AND LOWER(TS.STATUS) ='completed' [WHERE_CLAUSE] GROUP BY AUD.USER_ACCOUNT_ID,AUD.USER_NAME ORDER BY COUNT(*) DESC",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(pi.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "PlaceHolder": "DURATION_FILTER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": " TRUNC(TO_DATE('2024-09-27', 'YYYY-MM-DD')) AND TRUNC(TO_DATE('2024-09-27', 'YYYY-MM-DD')) ",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

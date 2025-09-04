@@ -1,0 +1,53 @@
+{
+  "Code": "ProjectPropertiesSummary",
+  "QueryStatementSource": "DeveloperInventory.txt",
+  "BasicQueryStatement": "",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "stackedBar",
+  "Horizontal": "False",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DEV_PROJ_NUM",
+      "FilterStatement": "",
+      "PlaceHolder": "DEVELOPER_NUMBER_FILTER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "GROUP_BY_FILTER",
+      "FilterStatement": "",
+      "PlaceHolder": "GROUP_BY_FILTER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "PER_COUNT_SWITCH",
+      "FilterStatement": "",
+      "PlaceHolder": "PER_COUNT_SWITCH",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "1",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

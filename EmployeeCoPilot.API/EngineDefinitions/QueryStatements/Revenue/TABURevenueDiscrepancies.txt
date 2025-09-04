@@ -1,0 +1,27 @@
+﻿with voucher_details_sum as (
+select nvl(sum(updated_value),0) fees_amount,vd.voucher_number, vd.voucher_year from dldtabu.voucher_details vd
+group by vd.voucher_number, vd.voucher_year
+),
+receipt_details_sum as (
+select nvl(sum(rd.amount),0) payment_amount,
+rd.receipt_year, rd.receipt_number from dldtabu.receipt_details rd
+group by rd.receipt_year, rd.receipt_number
+)
+select v.voucher_year,v.voucher_number,r.receipt_number,r.receipt_year,v.amount voucher_amount,r.amount receipt_amount,
+voucher_details_sum.fees_amount,receipt_details_sum.payment_amount,pro.name_ar,pi.procedure_year,pi.procedure_number,pi.instance_date,r.receipt_date,
+pi.application_id,pi.is_emrtg_procedure,procedure_status.name_ar procedure_status_name_ar from dldtabu.vouchers v
+left outer join dldtabu.procedure_instances pi on pi.procedure_id =v.procedure_id and 
+pi.procedure_number =v.procedure_number and 
+pi.procedure_year =v.procedure_year
+left outer join dldtabu.procedures pro on pro.procedure_id = pi.procedure_id
+left outer join voucher_details_sum on voucher_details_sum.voucher_year = v.voucher_year and voucher_details_sum.voucher_number = v.voucher_number
+left outer join dldtabu.receipts r on r.voucher_number = v.voucher_number and r.voucher_year = v.voucher_year
+left outer join receipt_details_sum on receipt_details_sum.receipt_year = r.receipt_year and receipt_details_sum.receipt_number = r.receipt_number
+left outer join sso.applications app on app.application_id = pi.application_id
+left outer join dldtabu.row_status_codes procedure_status on procedure_status.code = pi.row_status_code
+where nvl(r.is_deleted,0) =0 and nvl(v.is_deleted,0)=0
+[WHERE_CLAUSE]
+and ((v.amount <> nvl(voucher_details_sum.fees_amount,0))
+ or (v.amount <> r.amount) 
+ or (nvl(voucher_details_sum.fees_amount,0) <> nvl(receipt_details_sum.payment_amount,0)))
+ and nvl(pi.is_emrtg_procedure,0)=0

@@ -1,0 +1,23 @@
+{
+  "Code": "ServicesLinesList",
+  "BasicQueryStatement": "SELECT DURATION_FILTER as DURATION, DURATION_FILTER as DUR_DAYS, APPLICATION_ID,NAME,NAME_AR FROM SSO.APPLICATIONS WHERE APPLICATION_ID IN (2,4,18)",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": "",
+      "PlaceHolder": "DURATION_FILTER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

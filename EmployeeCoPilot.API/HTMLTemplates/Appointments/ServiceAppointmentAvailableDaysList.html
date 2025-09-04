@@ -1,0 +1,14 @@
+﻿<div class="from-group mb-3 mb-md-0 ">
+    <label class="fw-bold font-secondary mb-2">[@Resources:AppointmentResources,AVAILABLE_DAYS]</label>
+    <div data-table-source="List">
+        <div data-template="true">
+            <div class=" d-flex align-items-center mb-1">
+                <input data-value="@Date" class="form-check-input mx-2" value="@Date" type="radio" name="RequestedDate"
+                    id="day_@Date" onchange="getAvailableDayTimeSlots('@Date')">
+                <label class="form-check-label fw-medium font-secondary-dark" for="day_@Date">
+                    <span data-value="@Text">@Text</span>
+                </label>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+{
+  "OrderCode": "PersonSameNameDifferentUAEIDWithNull",
+  "OrderExpression": "أطراف مكررة بنفس الإسم ولكن هوية وطنية مختلفة",
+  "HelpingExpression": [ "أطراف مكررة بنفس الإسم ولكن هوية وطنية مختلفة" ],
+  "NextOrderHelpingExpression": [
+    "أطراف مكررة بنفس الإسم ولكن هوية وطنية مختلفة"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "PART_NAME_FILTER",
+      "IsRequired": false,
+      "Format": "(?<=\\().+?(?=\\))",
+      "Type": 0,
+      "LookupCode": null,
+      "GeneratedOrderParameter": null
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "SEND_EMAIL"
+  ]
+}

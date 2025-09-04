@@ -1,0 +1,38 @@
+﻿<div class="card border border-info m-2">
+    <div class="card-body">
+        <div class="d-flex">
+            <img src="/Assets/img/icons/cards_icons/bank_2135928.png" height="32" width="32" />
+            <h5 class=" m-1 mt-2">
+أشخاص مكررة بنفس الإسم و لكن بهوية وطنية مختلفة
+            </h5>
+        </div>
+
+
+        <div class="table-responsive text-nowrap">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>رقم الطرف</th>
+                        <th>الإسم بالإنجليزية</th>
+                        <th>الإسم بالعربية</th>
+                        <th>رقم المطور</th>
+                    </tr>
+                </thead>
+                <tbody class="table-border-bottom-0">
+                    <div data-repeater="true" data-holder="true">
+                    <tr>
+                        <td>
+                            <span data-holder="true" class="badge bg-primary">@RowIndex</span> <i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>
+                                <span class="text-gray fs-6 " data-holder="true" data-attribute="PARTICIPANT_NUMBER" data-format="Text">@DisplayedData</span>
+                            </strong>
+                        </td>
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="NAME_EN" data-format="">@DisplayedData</span></td>
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="NAME_AR" data-format="">@DisplayedData</span></td>
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="developer_number" data-format="Text">@DisplayedData</span></td>
+                    </tr>
+        </div>
+        </tbody>
+        </table>
+
+    </div>
+</div>

@@ -1,0 +1,40 @@
+﻿<label id="firstTime" style="display:none;">1</label>
+<div class="d-flex justify-content-end">
+    <button id="btnClear" class="btn btn-sm"><i class="bx bx-md bx-trash text-gray" onclick="event.preventDefault(); clearCoPilotResult();"></i></button>
+</div>
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-12">
+        <div id="coPilotResult" class="divScrollable">
+
+        </div>
+    </div>
+</div>
+
+<div class="row" id="coPilotMessage">
+    <div class="col-12">
+        <div class="d-flex justify-content-center">
+            <div class="text-center bottom-float-2">
+                <div>
+                    <img src="/Assets/img/avatars/ai_robot.jpg" height="128" width="128" class="image-border" />
+                </div>
+                <span class="fs-5 text-gray" id="coPilotHelp"></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div style="height:150px">
+    .
+</div>
+
+<div class="row bottom-float text-center orderDiv">
+    <div class="col-12">
+        <div class="d-flex justify-content-between">
+            <input type="text" id="orderText" class="form-control ml-2 mr-2" placeholder="" aria-label="Example text with two button addons" onkeyup="matchOrder();">
+            <button class="btn btn-sm btn-primary m-2 mt-0 mb-0" id="btnExecuteOrder" onclick="event.preventDefault(); executeOrder();" disabled><span class="bx bx-left-arrow-circle"></span></button>
+        </div>
+        <div class="mt-2" id="nextOrders">
+        </div>
+    </div>
+</div>

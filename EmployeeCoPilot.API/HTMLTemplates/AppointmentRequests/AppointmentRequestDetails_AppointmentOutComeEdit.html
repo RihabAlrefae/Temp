@@ -1,0 +1,39 @@
+﻿<div class="card dld-card shadow-sm mb-4">
+    <div class="card-header text-white py-3">
+        <h5 class="mb-0 fw-bold p-1 section-title-border-right text-dark">[@Resources:AppointmentResources,APPOINTMENT_VISIT_EDIT_HEAD]</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="form-group mb-2">
+                <label class="input-label heading-5 mb-2" for="drpCustomerTypes">[@Resources:AppointmentResources,APPOINTMENT_VISIT_OUTCOME]</label>
+                <select class="form-select form-select-sm input-field text-dark heading-5 shadow-md rounded-sm"
+                        data-required="true" id="drpVisitOutcomes"
+                        data-lookup="APPOINTMENT_VISIT_OUTCOMES" data-select-option="true"
+                        data-input="VisitOutcomeID"
+                        aria-label="Default select example">
+                </select>
+            </div>
+        </div>
+        <div class="form-group mb-2">
+            <label class="input-label heading-5 mb-2" for="visitReason">[@Resources:AppointmentResources,APPOINTMENT_VISIT_NOTE]</label>
+            <textarea id="txtVisitNotes"
+                      class="form-control input-field text-dark heading-5 shadow-md rounded-sm"
+                      rows="4" maxlength="2000"
+                      placeholder="[@Resources:AppointmentResources,APPOINTMENT_VISIT_NOTE_DESCRIPTION]"
+                      data-input="VisitNotes"
+                      data-required="true"></textarea>
+        </div>
+    </div>
+    <div class="card-footer text-center">
+        <div class="justify-content-between">
+            <div id="divactions">
+                <button id="btnSaveInspectionVisitDetails"  class="dld-btn dld-btn-primary dld-btn-sm"
+                        onclick="event.preventDefault(); authorizeAction(this);"
+                        data-action="SAVE_APPOINTMENT_VISIT_OUTCOME" data-action-authorize="AppointmentRequestDetails|EDIT" type="button">
+                    <i class="bx bx-save"></i>
+                    [@Resources:AppointmentResources,SAVE_VISIT_OUTCOME]
+                </button>
+            </div>
+        </div>
+    </div>
+  </div>

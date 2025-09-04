@@ -1,0 +1,31 @@
+﻿<div class="offcanvas offcanvas-start mostTop"
+     tabindex="-1"
+     id="offcanvasStart_@OrderId"
+     aria-labelledby="offcanvasStartLabel">
+    <div class="offcanvas-header">
+        <h5 id="offcanvasStartLabel" class="offcanvas-title">تحديث البيانات</h5>
+        <button type="button"
+                class="btn-close text-reset"
+                data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+    </div>
+    <hr />
+    <div class="offcanvas-body mx-0 flex-grow-0">
+        <div class="col-12" data-filters-div="true">
+
+        </div>
+        <div>
+            
+        </div>
+        <div class="col-12" data-side-groupby="true">
+
+        </div>
+        <hr />
+        <div class="d-flex justify-content-center">
+            <button type="button" class="btn btn-danger m-2 d-grid" data-bs-dismiss="offcanvas" onclick="event.preventDefault(); refreshCard('@CardCode_@OrderId','@OrderId');">تحديث</button>
+            <button type="button" class="btn btn-primary m-2 d-grid" data-bs-dismiss="offcanvas">
+                إغلاق
+            </button>
+        </div>
+    </div>
+</div>

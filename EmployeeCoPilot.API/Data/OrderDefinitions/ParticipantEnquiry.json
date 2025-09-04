@@ -1,0 +1,22 @@
+{
+  "OrderCode": "ParticipantEnquiry",
+  "OrderExpression": "استعلم عن طرف باسم (xyz)؟",
+  "HelpingExpression": [ "استعلم عن طرف باسم (xyz)؟" ],
+  "NextOrderHelpingExpression": [
+    "استعلم عن طرف باسم (xyz)؟"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "PART_NAME_FILTER",
+      "IsRequired": true,
+      "Format": "(?<=\\().+?(?=\\))",
+      "Type": 0,
+      "LookupCode": null,
+      "GeneratedOrderParameter": null
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "SEND_EMAIL"
+  ]
+}

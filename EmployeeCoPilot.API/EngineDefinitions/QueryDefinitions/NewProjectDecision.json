@@ -1,0 +1,51 @@
+{
+  "Code": "NewProjectDecision",
+  "QueryStatementSource": "NewProjectDecision.txt",
+  "BasicQueryStatement": "",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DEV_NAME",
+      "FilterStatement": "",
+      "PlaceHolder": "DEVELOPER_NAME_FILTER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "PROJ_STATUS_FILTER",
+      "FilterStatement": "",
+      "PlaceHolder": "PROJ_STATUS_FILTER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " Nvl(proj.project_status, 'PENDING') NOT IN ('PENDING', 'FINISHED', 'CANCELLED') ",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "DEV_NUMBER",
+      "FilterStatement": " AND ( DEV.DEVELOPER_NUMBER = [VALUE] )",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "False"
+      }
+    }
+  ]
+}

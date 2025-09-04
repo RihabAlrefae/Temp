@@ -1,0 +1,213 @@
+[
+  {
+  "Key": "SCHEDULE_YOUR_VISIT",
+  "ValueEn": "Schedule Your Visit",
+  "ValueAr": "حدد موعد زيارتك"
+},
+  
+  {
+    "Key": "APPOINTMENT_FORM_HEAD",
+    "ValueAr": "نموذج طلب موعد",
+    "ValueEn": "Appointment Request Form"
+  },
+  {
+    "Key": "BOOK_APPOINTMENT_DESC",
+    "ValueEn": "Book your appointment with ease. Our streamlined process ensures you get the time and attention you deserve.",
+    "ValueAr": "احجز موعدك بسهولة. تضمن عمليتنا المبسطة حصولك على الوقت والاهتمام الذي تستحقه."
+  },
+  {
+  "Key": "BOOK_APPOINTMENT",
+  "ValueEn": "Book Appointment",
+  "ValueAr": "احجز موعدًا"
+},
+  {
+    "Key": "CUSTOMER_TYPE",
+    "ValueAr": "نوع المتعامل",
+    "ValueEn": "Customer Type"
+  },
+  {
+    "Key": "CUSTOMER_NAME",
+    "ValueAr": "اسم الشركة/الفرد",
+    "ValueEn": "Company/Individual Name"
+  },
+  {
+    "Key": "CUSTOMER_EMAIL",
+    "ValueAr": "ايميل الشركة/الفرد",
+    "ValueEn": "Company/Individual Email"
+  },
+  {
+    "Key": "REQUESTED_SERVICE",
+    "ValueAr": "الخدمة المطلوبة",
+    "ValueEn": "Required Service"
+  },
+  {
+    "Key": "REQUESTED_SERVICE_DESCRIPTION",
+    "ValueAr": "ابحث عن الخدمة المطلوبة",
+    "ValueEn": "Search for required service"
+  },
+  {
+    "Key": "AVAILABLE_APPOINTMENT_MESSAGE",
+    "ValueAr": "يرجى اختيار الخدمة المطلوبة لتصفية الأيام المتاحة",
+    "ValueEn": "Please select the desired service to filter the available days."
+  },
+  {
+    "Key": "AVAILABLE_DAYS",
+    "ValueAr": "الأيام المتاحة للزيارة",
+    "ValueEn": "Days Available"
+  },
+  {
+    "Key": "AVAILABLE_TIMING",
+    "ValueAr": "الأوقات المتاحة للزيارة",
+    "ValueEn": "Timing Available"
+  },
+  {
+    "Key": "TIMING_NOT_AVAILABLE",
+    "ValueAr": "تم حجز كافة المواعيد لهذا اليوم يرجى اختيار تاريخ آخر",
+    "ValueEn": "All Possible Times are reserved for this day, please choose another date"
+  },
+  {
+    "Key": "VISIT_CATEGORY",
+    "ValueAr": "فئة الزيارة",
+    "ValueEn": "Visit Category"
+  },
+  {
+    "Key": "VISIT_REASON",
+    "ValueAr": "سبب الزيارة",
+    "ValueEn": "Visit Reason"
+  },
+
+  {
+    "Key": "VISIT_REASON_DESCRIPTION",
+    "ValueAr": "يرجى توضيح سبب الزيارة في حدود 2000 حرف.",
+    "ValueEn": "Please explain the reason for the visit within 2000 characters."
+  },
+  {
+    "Key": "APPOINTMENT_REQUEST_SEND",
+    "ValueAr": "إرسال الطلب",
+    "ValueEn": "Send Request"
+  },
+
+
+  {
+    "Key": "APPOINTMENT_DETAILS_HEAD",
+    "ValueAr": "بيانات الموعد الأساسية",
+    "ValueEn": "Appointment Request Details"
+  },
+  {
+    "Key": "REQUESTED_DATE",
+    "ValueAr": "تاريخ الموعد المطلوب",
+    "ValueEn": "Appointment Requested Date"
+  },
+  {
+    "Key": "REQUESTED_TIME",
+    "ValueAr": "وقت الموعد المطلوب",
+    "ValueEn": "Appointment Requested Time"
+  },
+  {
+    "Key": "COMPLETED_DATE",
+    "ValueAr": "تاريخ الزيارة",
+    "ValueEn": "Visit Date"
+  },
+  {
+    "Key": "CANCELLED_DATE",
+    "ValueAr": "تاريخ إلغاء الموعد",
+    "ValueEn": "Appointment Cancelation Date"
+  },
+  {
+    "Key": "PENDING_REVIEW_APPOINTMENT_REQUESTS_HEAD",
+    "ValueAr": "مواعيد بانتظار المراجعة",
+    "ValueEn": "Appointments Pending Review Appointment"
+  },
+  {
+    "Key": "DELEGATED_APPOINTMENT_REQUESTS_HEAD",
+    "ValueAr": "مواعيد قمت بتفويضها",
+    "ValueEn": "Request you Delegated"
+  },
+  {
+    "Key": "PENDING_VISIT_APPOINTMENT_REQUESTS_HEAD",
+    "ValueAr": "مواعيد بانتظار الزيارة",
+    "ValueEn": "Waiting Visit"
+  },
+  {
+    "Key": "ONGOLING_APPOINTMENT_VISIT_REQUESTS_HEAD",
+    "ValueAr": "الزيارات الجارية",
+    "ValueEn": "On Going Visits"
+  },
+  {
+    "Key": "COMPLETED_APPOINTMENT_VISIT_REQUESTS_HEAD",
+    "ValueAr": "الزيارات المكتملة",
+    "ValueEn": "Completed Visits"
+  },
+  {
+    "Key": "CANCELLED_APPOINTMENT_VISIT_REQUESTS_HEAD",
+    "ValueAr": "الزيارات الملغيّة",
+    "ValueEn": "Cancelled Visits"
+  },
+
+  {
+    "Key": "APPOINTMENT_VISIT_EDIT_HEAD",
+    "ValueAr": "نتائج الزيارة",
+    "ValueEn": "Appointment Result"
+  },
+  {
+    "Key": "APPOINTMENT_VISIT_OUTCOME",
+    "ValueAr": "خلاصة الزيارة",
+    "ValueEn": "Appointment Outcome"
+  },
+  {
+    "Key": "APPOINTMENT_VISIT_NOTE",
+    "ValueAr": "تفاصيل إضافية",
+    "ValueEn": "Additional Details"
+  },
+  {
+    "Key": "APPOINTMENT_VISIT_NOTE_DESCRIPTION",
+    "ValueAr": "صف بما لا يتجاوز 2000 حرف حالة الزيارة وأي معلومات إضافية",
+    "ValueEn": "Describe the visit status and any additional information in no more than 2000 characters."
+  },
+  {
+    "Key": "SAVE_VISIT_OUTCOME",
+    "ValueAr": "حفظ وإنهاء الزيارة",
+    "ValueEn": "Sanve & Finalize Visit"
+  },
+  {
+    "Key": "COMMENT_SECTION",
+    "ValueAr": "التحكم في الموعد",
+    "ValueEn": "Visit Managment"
+  },
+  {
+    "Key": "COMMENT_SECTION_DETAILS",
+    "ValueAr": "الإجراءات المتاحة لك في هذه المرحلة",
+    "ValueEn": "Available actions for you at this stage"
+  },
+  {
+    "Key": "ACCEPT_APPOINTMENT_BTN",
+    "ValueAr": "قبول الموعد",
+    "ValueEn": "Accept Appointment"
+  },
+  {
+    "Key": "DELEGATE_BTN",
+    "ValueAr": "تفويض الزيارة",
+    "ValueEn": "Delegate Appointment"
+  },
+  {
+    "Key": "START_BTN",
+    "ValueAr": "بدء الزيارة",
+    "ValueEn": "Finalize Visit"
+  },
+  {
+    "Key": "CANCEL",
+    "ValueAr": "رفض الموعد",
+    "ValueEn": "Refuse Appointment"
+  },
+  {
+    "Key": "REQUEST_FINALZIED_ALERT",
+    "ValueAr": "الملاحظات على الزيارة",
+    "ValueEn": "Visit Notes"
+  },
+  {
+    "Key": "APPOINTMENT_DATA",
+    "ValueAr": "بيانات الموعد",
+    "ValueEn": "Appointment Data"
+  }
+
+]

@@ -1,0 +1,21 @@
+﻿<div>
+    [CONTENT_HTML]
+</div>
+<div class="card mt-6 text-center" id="mainFormContrainerActions">
+    <div class="card-body">
+        <button class="btn btn-sm btn-primary"
+                onclick="event.preventDefault(); authorizeAction(this);"
+                data-action="EDIT" data-action-authorize="APPLICATION_FORM_CODE|EDIT" type="button">
+
+            <i class="fal fa-save"></i>
+            [@Resources:CommonLabels,SAVE]
+        </button>
+        <button class="btn btn-sm btn-danger m-2 mt-0 mb-0"
+                onclick="event.preventDefault(); authorizeAction(this);"
+                data-action="DELETE" data-action-authorize="APPLICATION_FORM_CODE|DELETE" type="button">
+
+            <i class="fal fa-save"></i>
+            [@Resources:CommonLabels,DELETE]
+        </button>
+    </div>
+</div>

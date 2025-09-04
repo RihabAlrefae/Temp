@@ -1,0 +1,24 @@
+{
+  "OrderCode": "RTBusinessLineTranscationsOverallPerformance",
+  "OrderExpression": "قيم التصرفات اليوم",
+  "HelpingExpression": [ "ما هي قيم التصرفات اليوم؟" ],
+  "NextOrderHelpingExpression": [
+    "ما هي قيم التصرفات؟"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DURATION",
+      "IsRequired": true,
+      "Format": null,
+      "Type": 1,
+      "DefaultValue": "0",
+      "LookupCode": "DURATIONS"
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "Top10AreasSalesValueLastMonth",
+    "Top10DevelopersSalesValueLastMonth",
+    "SEND_EMAIL"
+  ]
+}

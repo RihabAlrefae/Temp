@@ -1,0 +1,57 @@
+﻿<div class="card-body">
+    <div data-found="true">
+        <div class="from-group mb-3 mb-md-0">
+            <label class="fw-bold font-secondary mb-3">
+                [@Resources:CommonLabels,PREV_NOTES]
+            </label>
+
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle" data-table-source="List" >
+                    <thead>
+                        <tr>
+                            <th style="width: 50px; text-align:center;">
+                                <input type="checkbox" id="selectAllComments"
+                                       class="form-check-input"
+                                       style="width: 20px; height: 20px;">
+                            </th>
+                            <th>[@Resources:CommonLabels,NOTE_TEXT]</th>
+                        </tr>
+                    </thead>
+                    <tbody data-template="true">
+                        <tr >
+                            <td class="text-center">
+                                <input type="checkbox" data-input="IsDone"
+                                       id="comment_@WorkflowInstanceStepCommentID"
+                                       class="form-check-input checkbox child"
+                                       data-value="@WorkflowInstanceStepCommentID" value="@IsDone"
+                                       onchange="event.preventDefault(); authorizeAction(this);"
+                                       data-action="SAVE_COMMENT_ISDONE"
+                                       data-action-authorize="ServiceCatalogueRequestDetails|EDIT"
+                                       data-component-uniqueid="divStepCommentChecklist"
+                                       style="width: 20px; height: 20px;">
+                            </td>
+                            <td>
+                                <label class="input-label heading-5"
+                                       data-input="WorkflowInstanceStepCommentText"
+                                       data-value="@WorkflowInstanceStepCommentText"
+                                       for="comment_@WorkflowInstanceStepCommentID">
+                                    @WorkflowInstanceStepCommentText
+                                </label>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div data-found="false">
+    <!--<div class="row">
+        <div class="fw-bold text-danger">
+            <p>[@Resources:CommonLabels,PREV_NOTES]</p>
+        </div>
+    </div>-->
+</div>
+

@@ -1,0 +1,490 @@
+﻿<div class="dld-error-container d-flex align-items-center justify-content-center position-relative">
+    <div class="dld-error-bg-pattern"></div>
+
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+                <div class="dld-error-card p-5 text-center position-relative">
+                    <div class="dld-error-decorative-dots"></div>
+                    <div class="dld-error-code">
+                        Error 500
+                    </div>
+
+                    <div class="dld-error-icon-container">
+                        <i class="bx  bx-x-circle dld-error-icon"></i>
+                    </div>
+
+                    <h1 class="dld-error-title">Oops! Something Went Wrong</h1>
+                    <p class="dld-error-subtitle">
+                        We encountered an unexpected error
+                    </p>
+                    <p class="dld-error-description">
+                        We're sorry, but something went wrong on our end. Our team has been notified and is working to
+                        fix the issue. Please try again later or contact support if the problem persists.
+                    </p>
+
+                    <div class="dld-error-id-section">
+                        <div class="dld-error-id-label">
+                            <i class="bx bx-fingerprint"></i>
+                            Error ID (Share this with support team)
+                        </div>
+                        <div class="dld-error-id-value" id="errorId">
+                            ERR-2025-070101-A4B7C2D9E1F6
+                        </div>
+                        <button class="dld-error-copy-btn" onclick="copyErrorId()">
+                            <i class="bx bx-copy"></i>
+                            Copy Error ID
+                        </button>
+                    </div>
+
+                    <div>
+                        <div
+                            class="dld-error-actions d-flex flex-column flex-md-row gap-3 justify-content-between align-items-center">
+                            <a href="javascript:window.location.reload()" class="dld-error-btn-primary">
+                                <i class="bx bx-redo"></i>
+                                Try Again
+                            </a>
+                            <a href="/" class="dld-error-btn-secondary">
+                                <i class="bx bx-home-alt-2"></i>
+                                Home Page
+                            </a>
+                        </div>
+
+                        <a href="mailto:support@example.com?subject=Error Report - ERR-2025-070101-A4B7C2D9E1F6"
+                            class="dld-error-btn-support mt-4">
+                            <i class='bx  bx-headphone-mic'  ></i> 
+                            Contact Support
+                        </a>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-top" style="border-color: var(--border-color) !important;">
+                        <small class="text-muted d-flex align-items-center justify-content-center gap-2">
+                            <i class="bx bx-clock"></i>
+                            Error occurred at: <span id="errorTime">01/07/2025 | 10:21:20 PM</span>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="dld-error-toast" id="copyToast">
+    <i class="bx bx-check-circle"></i>
+    Error ID copied to clipboard!
+</div>
+
+
+<style>
+    .dld-error-container {
+        min-height: 100vh;
+        background: var(--gradient-primary);
+        position: relative;
+    }
+
+    .dld-error-bg-pattern {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+            radial-gradient(circle at 20% 20%, var(--light-primary) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, var(--light-secondary) 0%, transparent 50%),
+            radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        animation: dld-error-float 20s ease-in-out infinite;
+    }
+
+    .dld-error-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border-color-light);
+        border-radius: 4px;
+        box-shadow:
+            0 25px 50px -12px rgba(0, 0, 0, 0.25),
+            0 0 0 1px rgba(255, 255, 255, 0.05);
+        position: relative;
+        overflow: hidden;
+        animation: dld-error-slideUp 0.8s ease-out;
+    }
+
+    .dld-error-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--primary-gradient);
+    }
+
+    .dld-error-icon-container {
+        width: 120px;
+        height: 120px;
+        background: var(--red-100);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        position: relative;
+        animation: dld-error-pulse 2s ease-in-out infinite;
+    }
+
+    .dld-error-icon-container::before {
+        content: '';
+        position: absolute;
+        width: 140px;
+        height: 140px;
+        border: 2px solid var(--red-300);
+        border-radius: 50%;
+        opacity: 0.3;
+        animation: dld-error-ripple 3s ease-out infinite;
+    }
+
+    .dld-error-icon {
+        font-size: 3.5rem;
+        color: var(--red-500);
+        animation: dld-error-shake 0.5s ease-in-out;
+    }
+
+    .dld-error-title {
+        color: var(--font-primary);
+        font-weight: 700;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        animation: dld-error-fadeIn 1s ease-out 0.3s both;
+    }
+
+    .dld-error-subtitle {
+        color: var(--font-secondary-dark);
+        font-size: 1.1rem;
+        font-weight: 500;
+        margin-bottom: 1.5rem;
+        animation: dld-error-fadeIn 1s ease-out 0.5s both;
+    }
+
+    .dld-error-description {
+        color: var(--font-secondary);
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+        animation: dld-error-fadeIn 1s ease-out 0.7s both;
+    }
+
+    .dld-error-id-section {
+        background: var(--light-primary);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        animation: dld-error-fadeIn 1s ease-out 0.8s both;
+    }
+
+    .dld-error-id-label {
+        color: var(--font-secondary);
+        font-size: 0.875rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .dld-error-id-value {
+        color: var(--primary-color);
+        font-size: 1.125rem;
+        font-weight: 700;
+        font-family: 'Courier New', monospace;
+        letter-spacing: 1px;
+        margin-bottom: 1rem;
+        word-break: break-all;
+    }
+
+    .dld-error-copy-btn {
+        background: var(--primary-color);
+        border: none;
+        color: white;
+        font-size: 0.875rem;
+        font-weight: 600;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .dld-error-copy-btn:hover {
+        background: var(--primary-color-hover);
+        transform: translateY(-1px);
+    }
+
+    .dld-error-copy-btn.copied {
+        background: #28a745;
+        animation: dld-error-pulse-once 0.3s ease;
+    }
+
+    .dld-error-actions {
+        animation: dld-error-fadeIn 1s ease-out 0.9s both;
+    }
+
+    .dld-error-btn-primary {
+        background: var(--primary-gradient);
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 0.875rem 2rem;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 121, 52, 0.3);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .dld-error-btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 121, 52, 0.4);
+        color: white;
+    }
+
+    .dld-error-btn-secondary {
+        background: transparent;
+        border: 2px solid var(--border-color);
+        color: var(--font-secondary-dark);
+        font-weight: 600;
+        padding: 0.875rem 2rem;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .dld-error-btn-secondary:hover {
+        border-color: var(--primary-color);
+        color: var(--primary-color);
+        background: var(--light-primary);
+        transform: translateY(-1px);
+    }
+
+    .dld-error-btn-support {
+        background: var(--secondary-color);
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 0.875rem 2rem;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(32, 58, 114, 0.3);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .dld-error-btn-support:hover {
+        background: var(--secondary-color-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(32, 58, 114, 0.4);
+        color: white;
+    }
+
+    .dld-error-code {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(220, 53, 69, 0.1);
+        color: #dc3545;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        animation: dld-error-fadeIn 1s ease-out 1.1s both;
+    }
+
+    .dld-error-decorative-dots {
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        top: -100px;
+        right: -100px;
+        background: radial-gradient(circle, var(--light-secondary) 2px, transparent 2px);
+        background-size: 20px 20px;
+        opacity: 0.5;
+        animation: dld-error-rotate 30s linear infinite;
+    }
+
+    .dld-error-toast {
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        background: #28a745;
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 4px;
+        box-shadow: 0 4px 20px rgba(40, 167, 69, 0.3);
+        z-index: 1000;
+        opacity: 0;
+        transform: translateX(100%);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .dld-error-toast.show {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* Animations */
+    @keyframes dld-error-slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes dld-error-fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes dld-error-pulse {
+
+        0%,
+        100% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.05);
+        }
+    }
+
+    @keyframes dld-error-pulse-once {
+
+        0%,
+        100% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.1);
+        }
+    }
+
+    @keyframes dld-error-shake {
+
+        0%,
+        100% {
+            transform: translateX(0);
+        }
+
+        25% {
+            transform: translateX(-5px);
+        }
+
+        75% {
+            transform: translateX(5px);
+        }
+    }
+
+    @keyframes dld-error-ripple {
+        0% {
+            transform: scale(0.8);
+            opacity: 1;
+        }
+
+        100% {
+            transform: scale(1.5);
+            opacity: 0;
+        }
+    }
+
+    @keyframes dld-error-float {
+
+        0%,
+        100% {
+            transform: translateY(0px) rotate(0deg);
+        }
+
+        33% {
+            transform: translateY(-10px) rotate(1deg);
+        }
+
+        66% {
+            transform: translateY(5px) rotate(-1deg);
+        }
+    }
+
+    @keyframes dld-error-rotate {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .dld-error-title {
+            font-size: 2rem;
+        }
+
+        .dld-error-card {
+            margin: 1rem;
+            border-radius: 16px;
+        }
+
+        .dld-error-icon-container {
+            width: 100px;
+            height: 100px;
+        }
+
+        .dld-error-icon {
+            font-size: 2.5rem;
+        }
+
+        .dld-error-btn-primary,
+        .dld-error-btn-secondary,
+        .dld-error-btn-support {
+            width: 100%;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .dld-error-id-value {
+            font-size: 1rem;
+        }
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+</style>

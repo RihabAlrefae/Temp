@@ -1,0 +1,168 @@
+﻿<span class="hidden-count" style="display: none" value="@TotalCount">@TotalCount</span>
+
+<div class="row">
+    <div class="col-9">
+        <div class="d-flex">
+            <div class="mt-2 w-75">
+                <input id="txtSearchRequestsListPendingText" class="form-control search-input w-100" data-value="@SearchText" value="@SearchText" type="text" placeholder="ابحث عن..." onchange="searchRequestsListPending();">
+                <button id="btnSearchRequestsListPending" class="btn rounded-pill btn-icon btn-primary" style="display:none;" data-action="SEARCH_SERVICE_CATALOGUE_REQUEST_LIST_PENDING" data-action-authorize="ServiceCatalogueRequestsList|VIEW" onclick="event.preventDefault(); authorizeAction(this);">
+                </button>
+            </div>
+        </div>
+
+    </div>
+    <!--<div class="col-3">
+        <div class="btn-toolbar" role="toolbar" aria-label="Toolbar">
+            <div class="btn-group" role="group" aria-label="Data View">
+                <button id="pendingTableViewBtn" type="button" class="btn btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-dismiss="tooltip" title="[@Resources:ServiceCatalogueRequestsResource,TABLE_VIEW]">
+                    <i class="icon-base bx bx-table"></i>
+                </button>
+                <button id="pendingCardsViewBtn" type="button" class="btn btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-dismiss="tooltip" title="[@Resources:ServiceCatalogueRequestsResource,CARDS_VIEW]">
+                    <i class="icon-base bx bx-grid-horizontal"></i>
+                </button>
+            </div>
+        </div>
+    </div>-->
+</div>
+
+<div data-found="true">
+    <div class="table-responsive text-nowrap mt-4" id="pendingTable"  view-type="table">
+        <table class="table table-hover dld-project-table" data-table-source="List" data-allow-paging="true" data-page-index="0">
+            <thead>
+                <tr>
+                    <th>[@Resources:ServiceCatalogueRequestsResource,REQUEST_ID]</th>
+                    <th>[@Resources:ServiceCatalogueRequestsResource,BUSINESS_TYPE_NAME]</th>
+                    <th>[@Resources:ServiceCatalogueRequestsResource,OWNER_NAME]</th>
+                    <th>[@Resources:ServiceCatalogueRequestsResource,STEP_NAME]</th>
+                    <!--<th>[@Resources:ServiceCatalogueRequestsResource,SENT_FROM]</th>
+    <th>[@Resources:ServiceCatalogueRequestsResource,START_DATE]</th>-->
+                    <th>[@Resources:ServiceCatalogueRequestsResource,SERVICE_NAME]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody data-template="true">
+                <tr>
+                    <td><span data-value="@WorkflowInstanceID" class="truncate-text">@WorkflowInstanceID</span></td>
+                    <td><span data-value="@WorkflowDefinitionNameArabic" class="truncate-text">@WorkflowDefinitionNameArabic</span></td>
+                    <td><span data-value="@ArabicBusinessOwnerName" class="truncate-text">@ArabicBusinessOwnerName</span></td>
+                    <td><span data-value="@WorkflowStepNameArabic" class="truncate-text">@WorkflowStepNameArabic</span></td>
+                    <!--<td><span data-value="@SenderName" class="truncate-text">@SenderName</span></td>
+    <td><span data-value="@StartDate" class="truncate-text">@StartDate</span></td>-->
+                    <td>
+                        <span class="d-block mb-1 truncate-text" data-value="@ServiceNameArabic">@ServiceNameArabic</span>
+                        <span class="truncate-text" data-value="@ServiceNameEnglish">@ServiceNameEnglish</span>
+                    </td>
+                    <td class="text-center">
+                        <a data-bs-toggle="tooltip" data-bs-placement="bottom" title="[@Resources:CommonLabels,DETAIL]"
+                           class="dld-btn dld-btn-outline-secondary dld-btn-sm"
+                           href="MainView.html?o=ServiceCatalogueRequestDetails&id=@WorkflowInstanceID"
+                           data-action="VIEW" data-action-authorize="ServiceCatalogueRequestDetails|VIEW">
+                            <i class='bx  bx-info-circle'></i>
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="mt-4" id="pendingCards"  view-type="card">
+        <div data-table-source="List" data-allow-paging="true" data-page-index="0">
+            <div data-table-source="List" data-allow-paging="true" data-page-index="0">
+                <div class="row g-3" data-template="true">
+                    <div class="col-md-6 col-lg-6">
+                        <div class="card h-100 dld-project-card" data-project-id="@WorkflowInstanceID">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="card-title" style="color: var(--primary-color) !important;" data-value="@WorkflowDefinitionNameArabic">@WorkflowDefinitionNameArabic</h5>
+                                <span class="badge badge-warning" data-value="@WorkflowStepStatusNameArabic"><i class="bi bi-circle-fill"></i>@WorkflowStepStatusNameArabic</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-2">
+                                    <div class="col-lg-12">
+                                        <div class="h-100">
+                                            <h5 class="card-title" style="color: var(--secondary-color);"> [@Resources:CommonLabels,REQUEST_DATA]</h5>
+                                            <div class="">
+                                                <div class="row g-3">
+                                                    <div class="col-4">
+                                                        <small class="text-muted d-block label-border">[@Resources:ServiceCatalogueRequestsResource,REQUEST_ID]</small>
+                                                        <i class="bx bx-hashtag"></i>
+                                                        <span class="fw-bold" data-value="@WorkflowInstanceID">@WorkflowInstanceID</span>
+                                                    </div>
+                                                    <div class="col-4">
+                                                        <small class="text-muted d-block label-border">[@Resources:ServiceCatalogueRequestsResource,SENT_FROM]</small>
+                                                        <span class="fw-bold" data-value="@WorkflowStepCreatorUserNameArabic">@WorkflowStepCreatorUserNameArabic</span>
+                                                    </div>
+                                                    <div class="col-4">
+                                                        <small class="text-muted d-block label-border">[@Resources:ServiceCatalogueRequestsResource,STEP_NAME]</small>
+                                                        <span class="fw-bold" data-value="@WorkflowStepNameArabic">@WorkflowStepNameArabic</span>
+                                                    </div>
+                                                    <div class="col-4">
+                                                        <small class="text-muted d-block label-border">[@Resources:ServiceCatalogueRequestsResource,SEND_DATE]</small>
+                                                        <span class="fw-bold" data-value="@WorkflowStepCreatedDate:yyyy-MM-dd HH:mm">@WorkflowStepCreatedDate:yyyy-MM-dd HH:mm</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr />
+                                    <div class="col-lg-12">
+                                        <div class="h-100">
+                                            <h5 class="card-title" style="color: var(--secondary-color);"> [@Resources:ServiceCatalogueRequestsResource,SERVICE_DATA]</h5>
+                                            <div class="">
+                                                <div class="row g-3">
+                                                    <div class="col-4">
+                                                        <small class="text-muted d-block label-border">[@Resources:ServiceCatalogueRequestsResource,START_DATE]</small>
+                                                        <span class="fw-bold" data-value="@WorkflowStepStartedDate:yyyy-MM-dd HH:mm">@WorkflowStepStartedDate:yyyy-MM-dd HH:mm</span>
+                                                    </div>
+                                                    <div class="col-4">
+                                                        <small class="text-muted d-block label-border">[@Resources:ServiceCatalogueRequestsResource,SERVICE_NAME]</small>
+                                                        <span class="fw-bold" data-value="@ServiceNameArabic">@ServiceNameArabic</span>
+                                                        <span class="d-block text-muted" data-value="@ServiceNameEnglish">@ServiceNameEnglish</span>
+                                                    </div>
+                                                    <div class="col-4">
+                                                        <small class="text-muted d-block label-border">[@Resources:ServiceCatalogueRequestsResource,OWNER_NAME]</small>
+                                                        <span class="fw-bold" data-value="@ArabicBusinessOwnerName">@ArabicBusinessOwnerName</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer d-flex justify-content-end align-items-center">
+                                <a class="dld-btn dld-btn-sm dld-btn-outline-secondary dld-details-btn"
+                                   href="MainView.html?o=ServiceCatalogueRequestDetails&id=@WorkflowInstanceID"
+                                   data-action="VIEW" data-action-authorize="ServiceCatalogueRequestDetails|VIEW"
+                                   data-bs-toggle="tooltip"
+                                   data-bs-placement="bottom"
+                                   title="[@Resources:ServiceCatalogueRequestsResource,DETAILS_BTN]">
+                                    <i class="bx bx-list"></i> [@Resources:CommonLabels,DETAIL]
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div data-found="false" class="mt-7">
+    <div class="row">
+        <div class="col-md-12 text-center">
+            <i class="bx bx-folder-open text-secondary" style="font-size: 75px"></i>
+            <h6 class="text-secondary">[@Resources:CommonLabels,NO_RECORDS]</h6>
+
+        </div>
+    </div>
+</div>
+
+<div class="d-none">
+    <button class="btn btn-primary"
+            id="btnAssignedPendingFilter"
+            onclick="event.preventDefault(); authorizeAction(this);"
+            data-action="ASSIGNED_PENDING_SERVICE_CATALOGURE_REQUESTS_LIST" data-action-authorize="ServiceCatalogueRequestsList|VIEW" type="button">
+
+        <i class="fal fa-save"></i>
+        Filter
+    </button>
+</div>

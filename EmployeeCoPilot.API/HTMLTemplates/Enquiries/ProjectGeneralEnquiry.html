@@ -1,0 +1,180 @@
+﻿<div class="row">
+    <div class="col-12">
+        <div class="card border border-info">
+            <div class="card-body text-gray">
+
+                <div class="row">
+                    <!-- Repeat this block for each set of details -->
+                    <div class="col-md-4 info-row">
+                        <span class="info-label badge bg-primary text-white" data-holder="true" data-attribute="PROJECT_NUMBER">@FieldName</span>
+                        <span class="info-value" data-holder="true" data-attribute="PROJECT_NUMBER" data-format="Text">@DisplayedData</span>
+                    </div>
+                    <div class="col-md-4 info-row">
+                        <span class="info-label badge bg-primary text-white" data-holder="true" data-attribute="PROJECT_NAME">@FieldName</span>
+                        <span class="info-value" data-holder="true" data-attribute="PROJECT_NAME_AR">@DisplayedData</span>
+                    </div>
+                    <div class="col-md-2 info-row">
+                        <span class="info-label badge bg-primary text-white" data-holder="true" data-attribute="PERCENT_COMPLETED">@FieldName</span>
+                        <span class="info-value" data-holder="true" data-attribute="percent_completed">@DisplayedData %</span>
+                    </div>
+                    <div class="col-md-2 info-row">
+                        <span class="info-label badge bg-primary text-white" data-holder="true" data-attribute="PROJECT_STATUS">@FieldName</span>
+                        <span class="info-value" data-holder="true" data-attribute="Project_Status">@DisplayedData</span>
+                    </div>
+
+
+
+
+
+                    <div class="col-md-4 info-row">
+                        <span class="info-label badge bg-primary text-white" data-holder="true" data-attribute="PROJECT_ADOPTION_DATE">@FieldName</span>
+                        <span class="info-value" data-holder="true" data-attribute="PROJECT_ADOPTION_DATE" data-format="Text">@DisplayedData</span>
+                    </div>
+                    <div class="col-md-4 info-row">
+                        <span class="info-label badge bg-primary text-white" data-holder="true" data-attribute="PROJECT_START_DATE">@FieldName</span>
+                        <span class="info-value" data-holder="true" data-attribute="PROJECT_START_DATE">@DisplayedData</span>
+                    </div>
+                    <div class="col-md-4 info-row">
+                        <span class="info-label badge bg-primary text-white" data-holder="true" data-attribute="PROJECT_END_DATE">@FieldName</span>
+                        <span class="info-value" data-holder="true" data-attribute="PROJECT_END_DATE">@DisplayedData</span>
+                    </div>
+
+                    <div class="col-md-4 info-row">
+                        <span class="info-label badge bg-primary text-white" data-holder="true" data-attribute="TOTAL_INFLOW">@FieldName</span>
+                        <span class="info-value" data-holder="true" data-attribute="TOTAL_INFLOW_AMOUNT">@DisplayedData</span>
+                    </div>
+                    <div class="col-md-4 info-row">
+                        <span class="info-label badge bg-primary text-white" data-holder="true" data-attribute="TOTAL_OUTFLOW">@FieldName</span>
+                        <span class="info-value" data-holder="true" data-attribute="TOTAL_OUTFLOW_AMOUNT">@DisplayedData</span>
+                    </div>
+                    <div class="col-md-4 info-row">
+                        <span class="info-label badge bg-primary text-white" data-holder="true" data-attribute="BALANCE">@FieldName</span>
+                        <span class="info-value" data-holder="true" data-attribute="BALANCE">@DisplayedData</span>
+                    </div>
+
+
+                    <div class="col-md-4 info-row">
+                        <span class="info-label badge bg-primary text-white" data-holder="true" data-attribute="ESCROW_AGENT_NAME">@FieldName</span>
+                        <span class="info-value" data-holder="true" data-attribute="ESCROW_ACCOUNT_AGENT_NAME">@DisplayedData</span>
+                    </div>
+                    <div class="col-md-4 info-row">
+                        <span class="info-label badge bg-primary text-white" data-holder="true" data-attribute="ACCOUNT_NUMBER">@FieldName</span>
+                        <span class="info-value" data-holder="true" data-attribute="account_number" data-format="Text">@DisplayedData</span>
+                    </div>
+                    <div class="col-md-4 info-row">
+                        <span class="info-label badge bg-primary text-white" data-holder="true" data-attribute="ACCOUNT_STATUS">@FieldName</span>
+                        <span class="info-value" data-holder="true" data-attribute="account_status">@DisplayedData</span>
+                    </div>
+
+                    <div class="col-md-4 info-row">
+                        <span class="info-label badge bg-primary text-white" data-holder="true" data-attribute="DEVELOPER_NUMBER">@FieldName</span>
+                        <span class="info-value" data-holder="true" data-attribute="DEVELOPER_NUMBER" data-format="Text">@DisplayedData</span>
+                    </div>
+                    <div class="col-md-8 info-row">
+                        <span class="info-label badge bg-primary text-white" data-holder="true" data-attribute="DEVELOPER_NAME">@FieldName</span>
+                        <span class="info-value" data-holder="true" data-attribute="DEVELOPER_NAME_AR">@DisplayedData</span>
+                    </div>
+
+                    <div class="col-12 info-row">
+                        <span class="info-label badge bg-primary text-white" data-holder="true" data-attribute="PROJECT_DESCRIPTION">@FieldName</span>
+                        <span class="info-value" data-holder="true" data-attribute="PROJECT_DESCRIPTION">@DisplayedData</span>
+                    </div>
+
+                    <div class="col-12 info-row">
+                        <span class="info-label badge bg-primary text-white" data-holder="true" data-attribute="PROJECT_NOTES">@FieldName</span>
+                        <span class="info-value" data-holder="true" data-attribute="PROJECT_NOTES">@DisplayedData</span>
+                    </div>
+
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div data-card="ProjectLandsSummary_@RecordIndex" data-card-filters="[{'PROJ_NUMBER': '@PROJECT_NUMBER'}]" data-holder="true">
+            Loading...
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <div data-card="ProjectPropertiesSummary_@RecordIndex" data-card-filters="[{'DEV_PROJ_NUM': 'proj.project_number = @PROJECT_NUMBER'},{'PER_COUNT_SWITCH': '0'},{'GROUP_BY_FILTER': 'PT.NAME_AR || CHR(32) ||PST.NAME_AR'}]" data-holder="true">
+            Loading...
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div data-card="ProjectInspectionListSummary_@RecordIndex" data-card-filters="[{'PROJ_NUMBER': '@PROJECT_NUMBER'}]" data-holder="true">
+            Loading...
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-12 col-12">
+        <div data-card="ProjectEscrowFinancialStatus_@RecordIndex" data-card-filters="[{'DEV_PROJ_NUM': 'proj.project_number = @PROJECT_NUMBER'}]" data-holder="true">
+            Loading...
+        </div>
+
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-12 col-12">
+        <div data-card="ProjectFinancialRemarks_@RecordIndex" data-card-filters="[{'PROJ_NUM': '@PROJECT_NUMBER'}]" data-holder="true">
+            Loading...
+        </div>
+
+    </div>
+</div>
+
+<!--<div class="row">
+    <div class="col-lg-12">
+        <div class="card border border-info m-2">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-6" style="border-left: 2px dotted gray;">
+                        <div class="d-flex mt-2">
+                            <img src="/Assets/img/icons/cards_icons/house_619153.png" height="32" width="32" />
+                            <h5 class=" m-1 mt-2">
+                                القدرة التسويقية لكل نوع عقار
+                            </h5>
+                        </div>
+                        <hr />
+                        <div data-card="DeveloperInventory_@RecordIndex" data-card-filters="[{'DEV_PROJ_NUM': 'PROJ.project_number = @PROJECT_NUMBER'},{'GROUP_BY_FILTER': 'PT.NAME_AR'}]" data-holder="true">
+                            Loading...
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="d-flex mt-2">
+                            <img src="/Assets/img/icons/cards_icons/room_13061586.png" height="32" width="32" />
+                            <h5 class=" m-1 mt-2">
+                                القدرة التسويقية لكل نوع إستخدام
+                            </h5>
+                        </div>
+                        <hr />
+                        <div data-card="DeveloperInventory_@RecordIndex" data-card-filters="[{'DEV_PROJ_NUM': 'PROJ.project_number = @PROJECT_NUMBER'},{'GROUP_BY_FILTER': 'PST.NAME_AR'}]" data-holder="true">
+                            Loading...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-12">
+        <div data-card="DeveloperInvestorsByNationality_@RecordIndex" data-card-filters="[{'DEV_PROJ_NUM': 'PROJ.project_number = @PROJECT_NUMBER'}]" data-holder="true">
+            Loading...
+        </div>
+    </div>
+</div>-->

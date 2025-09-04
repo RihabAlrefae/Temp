@@ -1,0 +1,242 @@
+[
+  {
+    "Key": "TABU_REVENU_SHEET",
+    "ValueAr": "ملف الإيرادات الصادر من نظام الطابو",
+    "ValueEn": "TABU Revenue Sheet"
+  },
+  {
+    "Key": "FINANCE_RECON",
+    "ValueAr": "تسويات أمناء التسجيل",
+    "ValueEn": "RT Offices Recon"
+  },
+  {
+    "Key": "UPLOAD_FILES",
+    "ValueAr": "حمل الملفات",
+    "ValueEn": "Upload Files"
+  },
+  {
+    "Key": "BANK_NAME",
+    "ValueAr": "البنك",
+    "ValueEn": "Upload Files"
+  },
+  {
+    "Key": "CHEQUE_DATE",
+    "ValueAr": "تاريخ الشيك",
+    "ValueEn": "Upload Files"
+  },
+  {
+    "Key": "CHEQUE_NUMBER",
+    "ValueAr": "رقم الشيك",
+    "ValueEn": "Upload Files"
+  },
+  {
+    "Key": "CHEQUE_AMOUNT",
+    "ValueAr": "قيمة الشيك",
+    "ValueEn": "Upload Files"
+  },
+  {
+    "Key": "DIFF_AMOUNT",
+    "ValueAr": "فرق القيمة",
+    "ValueEn": "Upload Files"
+  },
+  {
+    "Key": "OFFICE",
+    "ValueAr": "المكتب",
+    "ValueEn": "Upload Files"
+  },
+  {
+    "Key": "TOTAL_RT_TABU_RECORDS",
+    "ValueAr": "عدد السجلات",
+    "ValueEn": "Records Count"
+  },
+  {
+    "Key": "TOTAL_RT_TABU_AMOUNT",
+    "ValueAr": "قيمة التحصيلات الكلية",
+    "ValueEn": "Total Collection Amount"
+  },
+  {
+    "Key": "TOTAL_RT_TABU_OFFICES",
+    "ValueAr": "عدد المكاتب",
+    "ValueEn": "Offices Count"
+  },
+  {
+    "Key": "TOTAL_RT_TABU_PROCEDURES",
+    "ValueAr": "عدد الإجراءات",
+    "ValueEn": "Procedures Count"
+  },
+  {
+    "Key": "RT_REVENU_SHEET",
+    "ValueAr": "ملف الإيداعات الصادر من المكاتب أو البنك",
+    "ValueEn": "Deposit Sheet from offices or bank"
+  },
+  {
+    "Key": "RECONCILE",
+    "ValueAr": "تنفيذ التسوية",
+    "ValueEn": "Reconcile"
+  },
+  {
+    "Key": "TOTAL_RT_OFFICE_AMOUNT",
+    "ValueAr": "قيمة الإيداعات الكلية",
+    "ValueEn": "Total Deposited Amount"
+  },
+  {
+    "Key": "TOTAL_NUMBER_OF_CHEQUES",
+    "ValueAr": "عدد الشيكات",
+    "ValueEn": "Total Cheques Count"
+  },
+  {
+    "Key": "RECONCILIATION_RESULT",
+    "ValueAr": "نتيجة التسوية",
+    "ValueEn": "Reconciliation Result"
+  },
+  {
+    "Key": "TOTAL_RECONCILED_LEGACY_RECORDS",
+    "ValueAr": "عدد الشيكات المطابقة",
+    "ValueEn": "Reconciliation Records"
+  },
+  {
+    "Key": "TOTAL_RECONCILED_LEGACY_AMOUNT",
+    "ValueAr": "القيمة الكلية المطابقة",
+    "ValueEn": "Reconciliation Amount"
+  },
+  {
+    "Key": "TOTAL_NOT_RECONCILED_AMOUNT",
+    "ValueAr": "القيمة الكلية الغير مطابقة",
+    "ValueEn": "Not Reconciliation Amount"
+  },
+  {
+    "Key": "TOTAL_NOT_RECONCILED_LEGACY_RECORDS",
+    "ValueAr": "عدد السجلات الغير مطابقة كليا",
+    "ValueEn": "Not Reconciliation Legacy Records"
+  },
+  {
+    "Key": "TOTAL_NOT_RECONCILED_OFFICES_RECORDS",
+    "ValueAr": "عدد الشيكات الغير مطابقة",
+    "ValueEn": "Not Reconciliation Cheque Records"
+  },
+  {
+    "Key": "PARTIALLY_RECONCILED_RECORDS",
+    "ValueAr": "عدد الشيكات المطابقة جزئيا",
+    "ValueEn": "Partially Reconciled"
+  },
+  {
+    "Key": "PARTIALLY_RECONCILED",
+    "ValueAr": "الشيكات المطابقة جزئيا",
+    "ValueEn": "Partially Reconciled"
+  },
+  {
+    "Key": "NOT_RECONCILED_OFFICES",
+    "ValueAr": "الشيكات الغير مطابقة كليا",
+    "ValueEn": "Deposited Not Reconciled"
+  },
+  {
+    "Key": "NOT_RECONCILED_LEGACY",
+    "ValueAr": "السجلات الغير مطابقة كليا",
+    "ValueEn": "Legacy Not Reconciled"
+  },
+  {
+    "Key": "PROCEDURE_TYPE",
+    "ValueAr": "نوع الإجراء",
+    "ValueEn": "Legacy Not Reconciled"
+  },
+  {
+    "Key": "PROCEDURE_NUMBER",
+    "ValueAr": "رقم الإجراء",
+    "ValueEn": "Legacy Not Reconciled"
+  },
+  {
+    "Key": "RECEIPT_NUMBER",
+    "ValueAr": "رقم السند",
+    "ValueEn": "Legacy Not Reconciled"
+  },
+  {
+    "Key": "NO_FILE_UPLOADED",
+    "ValueAr": "لم يتم تحميل ملفات",
+    "ValueEn": "No File Uploaded"
+  },
+  {
+    "Key": "BANK_NAME_IS_REQUIRED",
+    "ValueAr": "إسم البنك مطلوب",
+    "ValueEn": "Bank name is required"
+  },
+  {
+    "Key": "CHEQUE_DATE_IS_REQUIRED",
+    "ValueAr": "تاريخ الشيك مطلوب",
+    "ValueEn": "Cheque date is required"
+  },
+  {
+    "Key": "CHEQUE_DATE_IS_NOT_VALID",
+    "ValueAr": "تاريخ الشيك غير صحيح يجب أن يكون DD-MM-YYYY",
+    "ValueEn": "Cheque date is not valid, Format must be DD-MM-YYYY"
+  },
+  {
+    "Key": "CHEQUE_NUMBER_IS_REQUIRED",
+    "ValueAr": "رقم الشيك مطلوب",
+    "ValueEn": "Cheque number is required"
+  },
+  {
+    "Key": "CHEQUE_AMOUNT_MUST_BE_ABOVE_ZERO",
+    "ValueAr": "قيمة الشيك يجب أن تكون أكبر من صفر",
+    "ValueEn": "Cheque amount must be greater than zero"
+  },
+  {
+    "Key": "OFFICE_NAME_IS_REQUIRED",
+    "ValueAr": "إسم المكتب مطلوب",
+    "ValueEn": "Office name is required"
+  },
+  {
+    "Key": "ROW",
+    "ValueAr": "صف رقم",
+    "ValueEn": "Row number"
+  },
+  {
+    "Key": "RECEIPT_AMOUNT_MUST_BE_ABOVE_ZERO",
+    "ValueAr": "قيمة السند يجب أن تكون أكبر من صفر",
+    "ValueEn": "Receipt amount must be greater than zero"
+  },
+  {
+    "Key": "RECEIPT_DATE_IS_NOT_VALID",
+    "ValueAr": "تاريخ السند غير صحيح يجب أن يكون DD/MM/YYYY",
+    "ValueEn": "Receipt date is not valid, Format must be DD/MM/YYYY"
+  },
+  {
+    "Key": "PROC_TYPE_IS_REQUIRED",
+    "ValueAr": "نوع الإجراء مطلوب",
+    "ValueEn": "Procedure Name is required"
+  },
+  {
+    "Key": "PROC_NUMBER_IS_REQUIRED",
+    "ValueAr": "رقم الإجراء مطلوب",
+    "ValueEn": "Procedure Number is required"
+  },
+  {
+    "Key": "PROC_YEAR_IS_REQUIRED",
+    "ValueAr": "سنة الإجراء مطلوب",
+    "ValueEn": "Procedure Year is required"
+  },
+  {
+    "Key": "BENE_NAME_IS_REQUIRED",
+    "ValueAr": "اسم المستفيد مطلوب",
+    "ValueEn": "Bene. Name is required"
+  },
+  {
+    "Key": "RECEIPT_NUMBER_IS_REQUIRED",
+    "ValueAr": "رقم السند مطلوب",
+    "ValueEn": "Receipt Number is required"
+  },
+  {
+    "Key": "RECEIPT_YEAR_NAME_IS_REQUIRED",
+    "ValueAr": "سنة السند مطلوب",
+    "ValueEn": "Receipt Year is required"
+  },
+  {
+    "Key": "PAYMENT_METHOD_IS_REQUIRED",
+    "ValueAr": "طريقة الدفع مطلوب",
+    "ValueEn": "Payment Method is required"
+  },
+  {
+    "Key": "PROCEDURES",
+    "ValueAr": "الإجراءات",
+    "ValueEn": "Procedures"
+  }
+]

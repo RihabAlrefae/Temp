@@ -1,0 +1,29 @@
+{
+  "OrderCode": "RTSubmissionSLAKPI",
+  "OrderExpression": "مؤشر سرعة تقديم الخدمة",
+  "HelpingExpression": [
+    "مؤشر سرعة تقديم الخدمة؟",
+    "مؤشر سرعة تقديم الخدمة؟"
+  ],
+  "NextOrderHelpingExpression": [
+    "مؤشر سرعة تقديم الخدمة؟"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DURATION",
+      "IsRequired": true,
+      "Format": null,
+      "Type": 1,
+      "DefaultValue": "0",
+      "LookupCode": "DURATIONS"
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "RTBusinessLineHourlyRate",
+    "RT_DELAYED_PROC_ENQUIRY",
+    "RTAuditorsPerformance",
+    "SEND_EMAIL"
+  ]
+
+}

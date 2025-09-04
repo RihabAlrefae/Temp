@@ -1,0 +1,211 @@
+.carousel-author-image {
+    left: 5%;
+    right: unset;
+    transform: scaleX(-1);
+}
+
+[dir="rtl"] .carousel-caption {
+    text-align: right;
+    right: 8%;
+    left: unset;
+}
+
+[dir="rtl"] .nav-notification-count {
+    left: unset;
+    right: 27px;
+
+}
+
+[dir="rtl"] .nav-search-icon {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    margin-right: 0.5rem;
+}
+
+
+[dir="rtl"] .input-field {
+    text-align: right;
+    /* Align text to the right for RTL */
+    padding: 10px 14px 10px 14px;
+
+}
+
+[dir="rtl"] .input-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-m3);
+    font-size: 1.1rem;
+    width: 17px;
+    height: auto;
+    stroke-width: 2.3px;
+
+}
+
+[dir="rtl"] .input-with-icon {
+    padding-right: 35px !important;
+}
+
+[dir="rtl"] .search-input {
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding-right: 1.8rem;
+
+}
+
+[dir="rtl"] .search-input:focus {
+    border-color: var(--secondary-color) !important;
+    box-shadow: 0 0 0 5px rgba(8, 47, 109, 0.1), var(--shadow-sm) !important;
+}
+
+
+[dir="rtl"] .dropdown-item:hover {
+    border-left: unset;
+    border-right: 5px solid var(--primary-color);
+    padding-left: unset;
+    padding-right: 5px;
+}
+
+[dir="rtl"] .bxr.bx-chevron-left {
+    transform: scaleX(-1);
+}
+
+[dir="rtl"] .bxr.bx-chevron-right {
+    transform: scaleX(-1) !important;
+}
+
+[dir="rtl"] .dld-expand-icon.rotated {
+    transform: rotate(-270deg) !important;
+}
+
+[dir="rtl"] .bxr.bx-arrow-right-stroke {
+    transform: scaleX(-1);
+}
+
+[dir="rtl"] .dld-task-item-card.low-priority {
+    border-right: 5px solid var(--gray-500);
+    border-left: unset;
+}
+
+/* Medium Priority */
+[dir="rtl"] .dld-task-item-card.medium-priority {
+    border-right: 5px solid var(--amber-500);
+    border-left: unset;
+}
+
+/* High Priority */
+[dir="rtl"] .dld-task-item-card.high-priority {
+    border-right: 5px solid var(--red-500);
+    border-left: unset;
+}
+
+/* Completed Task */
+[dir="rtl"] .dld-task-item-card.task-completed {
+    border-right: 5px solid var(--emerald-500);
+    border-left: unset;
+}
+
+/* Completed Task */
+[dir="rtl"] .dld-task-item-card.task-not-started {
+    border-right: 5px solid var(--blue-500);
+    border-left: unset;
+}
+
+[dir="rtl"] .bxr.bx-chevron-right {
+    transform: scaleX(-1);
+}
+
+[dir="rtl"] .kpi-icon {
+    margin-right: unset;
+    margin-left: 0.5rem;
+}
+
+[dir="rtl"] .dld-home-lang-menu .dropdown-item:hover,
+.dld-home-user-menu .dropdown-item:hover,
+.dld-home-notification-menu .dropdown-item:hover {
+    background-color: var(--gray-100);
+    border-left: unset;
+    border-right: unset;
+    color: var(--primary-color);
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    transition: all 0.15s ease;
+}
+
+
+/* 
+[dir="rtl"] .dld-detail-view .card {
+    border-left: unset;
+    border-right: 5px solid var(--color-m4);
+} */
+
+[dir="rtl"] .autocomplete-item {
+    /* padding: 0.8rem 1rem;
+    cursor: pointer;
+    width: 100%;
+    box-sizing: border-box; */
+    border-left: unset;
+    border-right: 5px solid transparent;
+}
+
+[dir="rtl"] .autocomplete-item:hover {
+    /* background: #edf6ff; */
+    border-right-color: var(--secondary-color) !important;
+}
+
+[dir="rtl"] .dld-notification-error {
+    border-left: unset;
+    border-right: 8px solid var(--red-500);
+}
+
+[dir="rtl"] .vertical-stepper .stepper-label {
+    margin-right: 1rem;
+    margin-top: 0.5rem;
+}
+
+[dir="rtl"] .vertical-stepper .vertical-line {
+    position: absolute;
+    right: 20px;
+    /* Adjusted for RTL */
+    top: 40px;
+    width: 2px;
+    height: calc(100% - 20px);
+    background-color: #ccc;
+}
+
+
+
+[dir="rtl"] .bx.bx-arrow-right-stroke {
+    transform: scaleX(-1);
+}
+
+[dir="rtl"] .bx.bx-chevrons-left {
+    transform: scaleX(-1);
+}
+
+[dir="rtl"] .bx.bx-chevron-left {
+    transform: scaleX(-1);
+}
+
+[dir="rtl"] .bx.bx-chevron-right {
+    transform: scaleX(-1);
+}
+
+[dir="rtl"] .bx.bx-chevrons-right {
+    transform: scaleX(-1);
+}
+
+
+
+[dir="rtl"] .dld-error-toast {
+    right: unset;
+    left: 20px;
+    transform: translateX(-100%);
+}
+
+[dir="rtl"] .dld-error-toast.show {
+    transform: translateX(0);
+}

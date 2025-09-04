@@ -1,0 +1,26 @@
+{
+  "OrderCode": "TABURevenueAnalysis",
+  "OrderExpression": "تحليل أيراد الطابو اليوم",
+  "HelpingExpression": [
+    "تحليل أيراد الطابو اليوم",
+    "تحليل أيراد الطابو الشهر الحالي"
+  ],
+  "NextOrderHelpingExpression": [
+    "تحليل أيراد الطابو اليوم"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DURATION",
+      "IsRequired": true,
+      "Format": null,
+      "Type": 1,
+      "DefaultValue": "0",
+      "LookupCode": "DURATIONS"
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "SEND_EMAIL"
+  ]
+
+}

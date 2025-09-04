@@ -1,0 +1,30 @@
+﻿<div class="card mb-4">
+
+    <div class="card-header">
+        <div class="d-flex justify-content-between">
+            <div class="p-2 mt-2 d-flex" style="border-right: rgb(105, 108, 255) 4px solid;">
+                <span class="fw-bolder">[@Resources:FinanceRecon,FINANCE_RECON]</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-lg-9 col-12">
+                <div class="form-group mb-4">
+                    <span class="badge bg-primary fs-6 mb-2">1</span> <label class="form-label" for="txtTaskTitle">[@Resources:FinanceRecon,TABU_REVENU_SHEET]</label>
+                    <input class="form-control" type="file" id="tabuExcelFile" multiple="">
+                </div>
+            </div>
+            <div class="col-lg-3 col-12 text-center pt-3">
+                <div class="pt-6">
+                    <button id="btnUploadTabuRevenue" class="btn btn-sm btn-primary d-block" onclick="uploadTABUFile()">[@Resources:FinanceRecon,UPLOAD_FILES]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="tabuRevenueResult">
+
+</div>
+

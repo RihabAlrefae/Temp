@@ -1,0 +1,193 @@
+﻿
+<button id="btnRefreshServiceDetails_divServiceSupportingDocuments" class="btn btn-sm btn-primary"
+        onclick="event.preventDefault(); authorizeAction(this);"
+        data-action="REFRESH_SERVICE_SUPPORTING_DOCUMENTS" data-action-authorize="ServiceCatalogueItemEdit|EDIT" style="display:none;"> 
+</button>
+<div class="card-body">
+    <div class="card-title header-elements">
+        <h5 class="m-0 me-2">[@Resources:ServiceCatalogueResources,SUPPORTING_DOCUMENTS]</h5>
+        <div class="card-title-elements ms-auto">
+            <div class="form-check form-switch mb-0 me-n2">
+                <label for="toggleServiceDetailsExcludedStatus_SUPPORTING_DOCUMENTS">[@Resources:ServiceCatalogueResources,EXLCLUDE_SECTION_FROM_CARD]</label>
+                <input id="toggleServiceDetailsExcludedStatus_SUPPORTING_DOCUMENTS"
+                       type="checkbox" class="form-check-input checkbox me-1 toggle-exclusion-service"
+                       data-toggle-for="SUPPORTING_DOCUMENTS"
+                       data-component-uniqueid="divServiceSupportingDocuments"
+                       [ECLUDED_FROM_CARD_CHECK_VALUE] />
+
+                <button class="d-none"
+                        id="btnServiceDetailsExcludedStatus_SUPPORTING_DOCUMENTS"
+                        onclick="event.preventDefault(); authorizeAction(this);"
+                        data-action="TOGGLE_SERVICE_ITEM_DETAIL_SECTION_DATA_ENTRY"
+                        data-action-authorize="ServiceCatalogueItemEdit|EDIT"
+                        data-component-uniqueid="divServiceSupportingDocuments"
+                        data-input="SUPPORTING_DOCUMENTS"></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-4" data-found="true">
+        <div class="row">
+            <div class="col-12">
+                <table class="table table-striped table-bordered" data-table-source="List" data-allow-paging="false" data-page-index="0">
+                    <thead>
+                        <tr>
+                            <th class="w-px-20">#</th>
+                            <th>[@Resources:ServiceCatalogueResources,DOCUMENT_TYPE]</th>
+                            <th>[@Resources:ServiceCatalogueResources,DOCUMENT]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody data-template="true">
+                        <tr id="serviceDetail_component_content_@BusinessEntityDocumentID">
+                            <td><span data-value="@Record">@Record</span></td>
+                            <td>
+                                <input type="text" id="businessTypeDocument_@SupportingDocumentID" data-required="true" class="form-control input-field text-dark heading-5 shadow-md rounded-sm p-2" placeholder="[@Resources:ServiceCatalogueResources,SEARCH_DOCUMENT_TYPE]" disabled
+                                       autocomplete="off" data-holder="@SupportingDocumentID"
+                                       data-input="SupportingDocumentID" value="@ArabicDocumentName"
+                                       onfocus="event.preventDefault(); authorizeAction(this);"
+                                       onkeyup="event.preventDefault(); authorizeAction(this);"
+                                       data-action="SERACH_DOCUMENTS" data-action-authorize="ServiceCatalogueItemEdit|VIEW"  data-component-content="serviceDetail_component_content_@BusinessEntityDocumentID">
+                                <div id="documentAutocompleteDropdown" class="autocomplete-dropdown"></div>
+                            </td>
+                            <td>
+                                <div class="d-flex flex-column">
+                                    <div class="document-actions" data-document-id="@BusinessEntityDocumentID">
+                                        <button class="btn btn-sm btn-outline-info download-btn" type="button" onclick="event.preventDefault(); downloadBusinessEntityDocument('@BusinessEntityDocumentID');">
+                                            <i class="bx bx-download"></i> [@Resources:ServiceCatalogueResources,DOWNLOAD]
+                                        </button>
+                                    </div>
+                                    <div id="uploadSection_@BusinessEntityDocumentID" style="display: none;" class="mt-2">
+                                        <div>
+                                            <input type="file" class="form-control form-control-sm" id="fileUpload_@BusinessEntityDocumentID">
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnSaveBusinessEntityDocuments_@BusinessEntityDocumentID" class="btn dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="SAVE_BUSINESS_ENTITY_DOCUMENT" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" data-value="@BusinessEntityDocumentID"
+                                        data-component-content="serviceDetail_component_content_@BusinessEntityDocumentID" data-component-uniqueid="divServiceSupportingDocuments" style="display:none;">
+                                    <i class="bx bx-save"></i>
+                                </button>
+                                <button id="btnDeleteBusinessEntityDocuments_@BusinessEntityDocumentID" class="btn btn-sm btn-danger delete-detail"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="DELETE_BUSINESS_ENTITY_DOCUMENT" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" data-value="@BusinessEntityDocumentID"
+                                        data-component-content="serviceDetail_component_content_@BusinessEntityDocumentID" data-component-uniqueid="divServiceSupportingDocuments">
+                                    <i class="bx bx-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="border border-info" id="service_SupportingDocuments_New" style="border: 2px rgb(105, 108, 255) solid !important;">
+                            <td>
+                            </td>
+                            <td>
+                                <input type="text" id="businessTypeDocument" data-required="true" class="form-control" placeholder="[@Resources:ServiceCatalogueResources,SEARCH_DOCUMENT_TYPE]"
+                                       autocomplete="off" 
+                                       data-input="SupportingDocumentID" value=""
+                                       onfocus="event.preventDefault(); authorizeAction(this);"
+                                       onkeyup="event.preventDefault(); authorizeAction(this);"
+                                       data-action="SERACH_DOCUMENTS" data-action-authorize="ServiceCatalogueItemEdit|EDIT"  data-component-content="service_SupportingDocuments_New">
+                                <div id="documentAutocompleteDropdown" class="autocomplete-dropdown"></div>
+                            </td>
+                            <td>
+                                <div class="d-flex flex-column">
+                                    <div class="document-actions" >
+                                        <button class="btn btn-sm btn-outline-primary me-2" type="button" onclick="event.preventDefault(); showFileUploadSection('@BusinessEntityDocumentID');">
+                                            <i class="bx bx-upload"></i> [@Resources:ServiceCatalogueResources,UPLOAD]
+                                        </button>
+                                    </div>
+                                    <div id="uploadSection_@BusinessEntityDocumentID" style="display: none;" class="mt-2">
+                                        <div >
+                                            <input type="file" class="form-control form-control-sm" id="fileUpload" data-input="uplServiceDocument" value="@DocumentPath" accept=".png, .jpg, .jpeg, .pdf" data-required="true">
+                                            <input type="hidden" data-input="supportingDocumentPathHidden" id="supportingDocumentPathHidden" name="DocumentPath">
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnNewBusinessEntityDocuments" class="btn dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                                        onclick="event.preventDefault(); uploadSupportingDoc(this);"
+                                        data-action="SAVE_BUSINESS_ENTITY_DOCUMENT" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" data-value="0"
+                                        data-component-content="service_SupportingDocuments_New" data-component-uniqueid="divServiceSupportingDocuments">
+                                    <i class="bx bx-save"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-4" data-found="false">
+        <div class="row">
+            <div class="col-12">
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th class="w-px-20">#</th>
+                            <th>[@Resources:ServiceCatalogueResources,DOCUMENT_TYPE]</th>
+                            <th>[@Resources:ServiceCatalogueResources,DOCUMENT]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody data-template="true">
+                        <tr class="border border-info" id="service_SupportingDocuments_New" style="border: 2px rgb(105, 108, 255) solid !important;">
+                            <td>
+                                
+                            </td>
+                            <td>
+                                <input type="text" id="businessTypeDocument" data-required="true" class="form-control" placeholder="[@Resources:ServiceCatalogueResources,SEARCH_DOCUMENT_TYPE]"
+                                       autocomplete="off" 
+                                       data-input="SupportingDocumentID" value=""
+                                       onfocus="event.preventDefault(); authorizeAction(this);"
+                                       onkeyup="event.preventDefault(); authorizeAction(this);"
+                                       data-action="SERACH_DOCUMENTS" data-action-authorize="ServiceCatalogueItemEdit|EDIT"  data-component-content="service_SupportingDocuments_New">
+                                <div id="documentAutocompleteDropdown" class="autocomplete-dropdown"></div>
+                            </td>
+                            <td>
+                                <div class="d-flex flex-column">
+                                    <div class="document-actions" data-has-document="@(string.IsNullOrEmpty(DocumentPath) ? 'false' : 'true')">
+                                        <button class="btn btn-sm btn-outline-primary me-2" type="button" onclick="event.preventDefault(); showFileUploadSection('@BusinessEntityDocumentID');">
+                                            <i class="bx bx-upload"></i> [@Resources:ServiceCatalogueResources,UPLOAD]
+                                        </button>
+                                    </div>
+                                    <div id="uploadSection_@BusinessEntityDocumentID" style="display: none;" class="mt-2">
+                                        <div  >
+                                            <input type="file" class="form-control form-control-sm" id="fileUpload" data-input="uplServiceDocument" value="@DocumentPath" accept=".png, .jpg, .jpeg, .pdf" data-required="true">
+                                            <input type="hidden" data-input="supportingDocumentPathHidden" id="supportingDocumentPathHidden" name="DocumentPath">
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnNewBusinessEntityDocuments" class="btn dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                                        onclick="event.preventDefault(); uploadSupportingDoc(this);"
+                                        data-action="SAVE_BUSINESS_ENTITY_DOCUMENT" data-action-authorize="ServiceCatalogueItemEdit|EDIT" type="button" data-value="0"
+                                        data-component-content="service_SupportingDocuments_New" data-component-uniqueid="divServiceSupportingDocuments">
+                                    <i class="bx bx-save"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <strong class="me-auto">Notification</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastBody">
+            </div>
+        </div>
+    </div>
+</div>

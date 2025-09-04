@@ -1,0 +1,22 @@
+{
+  "OrderCode": "RTBusinessLineHourlyRate",
+  "OrderExpression": "مؤشر أداء التدقيق مكاتب أمناء التسجيل على الساعة",
+  "HelpingExpression": [ "مؤشر أداء التدقيق مكاتب أمناء التسجيل على الساعة" ],
+  "NextOrderHelpingExpression": [
+    "مؤشر الأداء على الساعة؟"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DURATION",
+      "IsRequired": true,
+      "Format": null,
+      "Type": 1,
+      "DefaultValue": "0",
+      "LookupCode": "DURATIONS"
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "SEND_EMAIL"
+  ]
+}

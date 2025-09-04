@@ -1,0 +1,63 @@
+﻿
+<style>
+
+
+    .product-card {
+        border: 1px solid #ccc;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+    }
+
+        .product-card h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .product-card p {
+            margin: 5px 0;
+        }
+
+    .text-danger {
+        color: red;
+        font-weight: bold;
+    }
+
+    .summary-box {
+        border: 2px solid #007bff;
+        padding: 20px;
+        margin-top: 30px;
+        border-radius: 10px;
+        background-color: #e9f5ff;
+    }
+
+        .summary-box h2 {
+            color: #007bff;
+        }
+</style>
+
+<h1>Product Inventory Summary</h1>
+
+<div class='summary-box'>
+    <h2>Total Products Value</h2>
+    <p data-holder='true' data-attribute='TotalAmount' data-format='Currency' class='text-gray'>
+        <span data-resource='TotalLabel'>@DisplayedData</span>: <strong>@DisplayedData</strong>
+    </p>
+    <p data-holder='true' data-card-decision='DISCOUNT_CHECK'>Decision Status: @DisplayedData</p>
+</div>
+
+<h2>Product List</h2>
+<div data-holder='true' data-repeater='true'>
+    <div class='product-card' data-card='product-@RecordIndex'>
+        <h3 data-holder='true' data-resource='ProductLabel'>@DisplayedData: @DisplayedData</h3>
+        <p data-holder='true' data-attribute='ProductName'>Name: @DisplayedData</p>
+        <p data-holder='true' data-attribute='UnitPrice' data-format='Currency'>Price: @DisplayedData</p>
+        <p data-holder='true' data-attribute='Quantity'>Quantity: @DisplayedData</p>
+        <p data-holder='true' data-attribute='TotalAmount' data-format='Currency'>Total: @DisplayedData</p>
+        <p data-holder='true' data-attribute='Category' title='Category: @DisplayedData'>Category: @DisplayedData</p>
+        <p data-holder='true' data-card-filters='Filter by Category: @Category, Product ID: @ProductID'>Filter Info: @DisplayedData</p>
+        <p>Item Index: @RowIndex</p>
+        <p>Unique ID: <span id='item-uid-@UID'>@UID</span></p>
+    </div>
+</div>

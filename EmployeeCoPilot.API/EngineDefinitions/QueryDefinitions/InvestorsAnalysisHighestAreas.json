@@ -1,0 +1,107 @@
+{
+  "Code": "InvestorsAnalysisHighestAreas",
+  "QueryStatementSource": "InvestorsAnalysis.txt",
+  "BasicQueryStatement": "",
+  "DefaultGroupBy": "NATIONALITY_NAME",
+  "DefaultChartType": "stackedBar",
+  "GroupsBy": [
+    {
+      "Code": "NATIONALITY_NAME",
+      "GroupByStatement": "c.name_ar",
+      "DefaultAggregationCode": "COUNT",
+      "Aggregations": [
+        {
+          "Code": "COUNT",
+          "Statement": " Count(*) "
+        },
+        {
+          "Code": "INVESTMENT_VALUE",
+          "Statement": " Round(Sum(PIP.share_value * PI.actual_worth / INV.total_area), 2) ",
+          "OrderByStatement": " Round(Sum(PIP.share_value * PI.actual_worth / INV.total_area), 2) DESC "
+        }
+      ],
+      "SubGroups": [],
+      "OrderByStatement": "COUNT(*) DESC"
+    },
+    {
+      "Code": "RESIDENCY_STATUS",
+      "GroupByStatement": "PER_TYPE.NAME_AR",
+      "DefaultAggregationCode": "COUNT",
+      "Aggregations": [
+        {
+          "Code": "COUNT",
+          "Statement": " Count(*) "
+        },
+        {
+          "Code": "INVESTMENT_VALUE",
+          "Statement": " Round(Sum(PIP.share_value * PI.actual_worth / INV.total_area), 2) ",
+          "OrderByStatement": " Round(Sum(PIP.share_value * PI.actual_worth / INV.total_area), 2) DESC "
+        }
+      ],
+      "SubGroups": [],
+      "OrderByStatement": "COUNT(*) DESC"
+    },
+    {
+      "Code": "GENDER_STATUS",
+      "GroupByStatement": "GENDER.NAME_AR",
+      "DefaultAggregationCode": "COUNT",
+      "Aggregations": [
+        {
+          "Code": "COUNT",
+          "Statement": " Count(*) "
+        },
+        {
+          "Code": "INVESTMENT_VALUE",
+          "Statement": " Round(Sum(PIP.share_value * PI.actual_worth / INV.total_area), 2) ",
+          "OrderByStatement": " Round(Sum(PIP.share_value * PI.actual_worth / INV.total_area), 2) DESC "
+        }
+      ],
+      "SubGroups": [],
+      "OrderByStatement": "COUNT(*) DESC"
+    }
+  ],
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(pi.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "PlaceHolder": "",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "AREA_FILTER",
+      "FilterStatement": "",
+      "PlaceHolder": "ALLOW_AREA",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "1=1",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "AREA_JOIN",
+      "FilterStatement": "",
+      "PlaceHolder": "AREA_JOIN",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " INNER JOIN Top_Areas TA ON TA.AREA_ID = AR.AREA_ID ",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

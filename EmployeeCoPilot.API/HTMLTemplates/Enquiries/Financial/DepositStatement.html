@@ -1,0 +1,63 @@
+﻿<div class="card border border-info m-2">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="d-flex">
+                            <img src="/Assets/img/icons/cards_icons/bank_2135928.png" height="32" width="32" />
+                            <h5 class="m-1 mt-2">
+                                قائمة إيداعات الأمانات
+                            </h5>
+                        </div>
+                    </div>
+                    <div class="d-flex">
+                        
+                        <div>
+                            <button id="btnDownload" type="button" class="btn btn-sm btn-primary" onclick="event.preventDefault(); downloadTableExcelsheet('deposit_table_@OrderId','@CardCode');"><span class="bx bx-file"></span></button>
+                            <button class="btn btn-primary btn-sm"
+                                    type="button"
+                                    data-bs-toggle="offcanvas"
+                                    data-bs-target="#offcanvasStart_@OrderId"
+                                    aria-controls="offcanvasStart">
+                                <span class="bx bx-slider-alt"></span>
+                            </button>
+
+
+                            <div data-side-group-by-and-filter="true">
+
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="table-responsive text-nowrap" id="deposit_table_@OrderId">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>التصنيف</th>
+                                <th>القيمة</th>
+                                <th>العدد</th>
+                            </tr>
+                        </thead>
+                        <tbody class="table-border-bottom-0" data-repeater="true" data-holder="true">
+
+                            <tr>
+                                <td><span data-holder="true" class="badge bg-primary">@RowIndex</span></td>
+                                <td><strong><span class="text-gray fs-6 " data-holder="true" data-attribute="TRANSACTION_NUMBER" data-format="">@DisplayedData</span></strong></td>
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="CHECK_NUMBER" data-format="Currency">@DisplayedData</span></td>
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="Collector_Name" data-format="Number">@DisplayedData</span></td>
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="DEPOSIT_CREATED_DATE" data-format="Number">@DisplayedData</span></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

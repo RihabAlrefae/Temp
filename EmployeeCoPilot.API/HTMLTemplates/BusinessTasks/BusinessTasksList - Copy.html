@@ -1,0 +1,69 @@
+﻿<div class="card">
+    <div class="card-header border-bottom">
+        <div class="row">
+            <div class="col-9">
+                <div class="d-flex">
+                    <div class="p-2 mt-2 d-flex" style="border-right: white 4px solid;">
+                        <span class="fw-bolder">[@Resources:BusinessTasksResources,PENDING_TASKS]</span>
+                        <span class="badge bg-primary rounded-pill m-2 mt-0 mb-0" value="@TotalCount">@TotalCount</span>
+                    </div>
+                    <div class="mt-2 w-75">
+                        <input id="txtSearchTaskText" class="form-control rounded-pill border-primary" type="text" placeholder="ابحث عن..." onchange="searchTasks();">
+                        <button id="btnSearchTasks" class="btn rounded-pill btn-icon btn-primary" style="display:none;" data-action="GET_TASKS_LIST" data-action-authorize="BusinessTasksList|VIEW" onclick="event.preventDefault(); authorizeAction(this);">
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-3">
+                <div class="text-end">
+                    <a class="btn rounded-pill btn-icon btn-primary" href="MainView.html?o=BusinessTaskEdit" data-action="EDIT" data-action-authorize="BusinessTaskEdit|EDIT">
+                        <span class="text-white icon-base bx bx-plus icon-md"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card-body">
+        <div data-found="true">
+            <div class="table-responsive text-nowrap mt-4">
+                <table class="table table-striped table-bordered" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                    <thead>
+                        <tr>
+                            <th class="w-px-20">#</th>
+                            <th>[@Resources:BusinessTasksResources,NAME]</th>
+                            <th>[@Resources:BusinessTasksResources,DESCRIPTION]</th>
+                            <th>[@Resources:BusinessTasksResources,DUE_DATE]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody data-template="true">
+                        <tr>
+                            <td><span data-value="@Record">@Record</span></td>
+                            <td><span data-value="@TaskTitle" class="truncate-text">@TaskTitle</span></td>
+                            <td><span data-value="@Description" class="truncate-text">@Description</span></td>
+                            <td><span data-value="@DueDate">@DueDate</span></td>
+                            <td class="text-center">
+                                <a class="btn rounded-pill btn-icon btn-primary" href="MainView.html?o=BusinessTaskEdit&id=@EntityId" data-action="VIEW" data-action-authorize="BusinessTaskEdit|VIEW">
+                                    <span class="text-white icon-base bx bx-detail icon-md"></span>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot></tfoot>
+                </table>
+            </div>
+        </div>
+        <div data-found="false">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p>[@Resources:BusinessTasksResources,NO_TASKS]</p>
+                    <a class="btn rounded-pill btn-icon btn-primary" href="MainView.html?o=BusinessTaskEdit" data-action="EDIT" data-action-authorize="BusinessTaskEdit|EDIT">
+                        <span class="text-white icon-base bx bx-plus icon-md"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

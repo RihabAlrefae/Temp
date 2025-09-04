@@ -1,0 +1,20 @@
+[
+    { "Key": "HOME", "ValueAr": "الرئيسية", "ValueEn": "Home" },
+    { "Key": "HR_PEOPLE", "ValueAr": "الموارد البشرية والأفراد", "ValueEn": "HR & People" },
+    { "Key": "DOCUMENTS_KNOWLEDGE", "ValueAr": "الوثائق والمعرفة", "ValueEn": "Document & Knowledge" },
+    { "Key": "COMMUNICATION", "ValueAr": "الاتصال", "ValueEn": "Communication" },
+    { "Key": "SEARCH", "ValueAr": "بحث", "ValueEn": "Search" },
+    { "Key": "HR_SERVICES", "ValueAr": "خدمات الموارد البشرية", "ValueEn": "HR Services" },
+    { "Key": "EMPLOYEE_SELF_SERVICE", "ValueAr": "الخدمة الذاتية للموظف", "ValueEn": "Employee Self Service" },
+    { "Key": "PERFORMANCE_REVIEWS", "ValueAr": "مراجعات الأداء", "ValueEn": "Performance Reviews" },
+    { "Key": "CAREER_DEVELOPMENT", "ValueAr": "تطوير المسار المهني", "ValueEn": "Career Development" },
+    { "Key": "INTERNAL_JOB_BOARD", "ValueAr": "لوحة الوظائف الداخلية", "ValueEn": "Internal Job Board" },
+    { "Key": "PEOPLE_CULTURE", "ValueAr": "الأفراد والثقافة", "ValueEn": "People & Culture" },
+    { "Key": "RECOGNITION_WALL", "ValueAr": "جدار التقدير", "ValueEn": "Recognition Wall" },
+    { "Key": "MENTORSHIP_PROGRAMS", "ValueAr": "برامج الإرشاد", "ValueEn": "Mentorship Programs" },
+    { "Key": "SOCIAL_CLUBS", "ValueAr": "النوادي الاجتماعية", "ValueEn": "Social Clubs" },
+    { "Key": "FEEDBACK_SURVEYS", "ValueAr": "الملاحظات والاستبيانات", "ValueEn": "Feedback & Surveys" },
+    { "Key": "DIRECTOR_MESSAGE", "ValueAr": "رسالة من المدير العام", "ValueEn": "A message from the Director General" },
+    { "Key": "TEAM_MESSAGE", "ValueAr": "\"فريقنا العزيز، عملكم الجاد والتزامكم هما أساس نجاحنا. دعونا نستمر في وضع معايير جديدة في تقديم الخدمة والشفافية. فخورون بوجودكم معنا في هذه الرحلة.\"", "ValueEn": "\"Dear Team, your hard work and commitment are the backbone of our success. Let’s continue to set new standards in service delivery and transparency. Proud to have you on this journey.\"" },
+    { "Key": "DIRECTOR_SIGNATURE", "ValueAr": "— سعادة عمر بو شهاب، المدير العام لدائرة الأراضي والأملاك في دبي", "ValueEn": "— His Excellency Omar Bu Shehab, Director General of Dubai Land Department" }
+]

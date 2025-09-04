@@ -1,0 +1,35 @@
+{
+  "Code": "ProjectsGrowthPerMonth",
+  "BasicQueryStatement": "WITH MonthlyProjects AS ( SELECT TO_CHAR(creation_date, 'YYYY-MM') AS project_month, COUNT(*) AS project_count FROM DLDTABU.Projects WHERE creation_date >= ADD_MONTHS(TRUNC(SYSDATE, 'MM'), -5) GROUP BY TO_CHAR(creation_date, 'YYYY-MM') ORDER BY project_month ), MonthlyGrowth AS ( SELECT project_month, project_count, LAG(project_count, 1) OVER (ORDER BY project_month) AS previous_month_count FROM MonthlyProjects ) SELECT project_month, project_count, CASE WHEN previous_month_count IS NULL THEN 0 ELSE ROUND(((project_count - previous_month_count) / previous_month_count) * 100, 2) END AS growth_percentage FROM MonthlyGrowth",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "bar",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(pi.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": " TRUNC(TO_DATE('2024-09-27', 'YYYY-MM-DD')) AND TRUNC(TO_DATE('2024-09-27', 'YYYY-MM-DD')) ",
+        "IsRequired": "false"
+      }
+    },
+    {
+      "Code": "OFFICE_PARTICIPANT_ID",
+      "FilterStatement": " AND (CREATED_BY.PARTICIPANT_ID = [VALUE] ) ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "false"
+      }
+    }
+  ]
+}

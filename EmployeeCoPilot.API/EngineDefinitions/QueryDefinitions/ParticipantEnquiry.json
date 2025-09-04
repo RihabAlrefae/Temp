@@ -1,0 +1,23 @@
+{
+  "Code": "ParticipantEnquiry",
+  "BasicQueryStatement": "select part.participant_id,part.participant_number,part.name_en,part.name_ar,dev.developer_number from dldtabu.participants part left outer join dldtabu.persons per on per.participant_id = part.participant_id left outer join dldtabu.authorities au on au.participant_id = part.participant_id left outer join dldtabu.developer dev on dev.participant_id = part.participant_id where part.participant_status='ACTIVE' and (lower(part.name_en) like lower('%NAME_FILTER%') or lower(part.name_ar) like lower('%NAME_FILTER%')) and rownum<16",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "PART_NAME_FILTER",
+      "FilterStatement": "",
+      "PlaceHolder": "NAME_FILTER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

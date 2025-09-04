@@ -1,0 +1,23 @@
+{
+  "OrderCode": "DeveloperGeneralEnquiry",
+  "OrderExpression": "استعلم عن مطور رقم 750",
+  "HelpingExpression": [ "استعلم عن مطور رقم 760" ],
+  "NextOrderHelpingExpression": [
+    "استعلم عن مطور رقم 760؟"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DEV_NUMBER",
+      "IsRequired": true,
+      "Format": "\\b[1-9]\\d{0,4}\\b",
+      "Type": 0,
+      "LookupCode": null,
+      "GeneratedOrderParameter": null
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "SoldUnSoldPropertiesPerPropertyType",
+    "SEND_EMAIL"
+  ]
+}

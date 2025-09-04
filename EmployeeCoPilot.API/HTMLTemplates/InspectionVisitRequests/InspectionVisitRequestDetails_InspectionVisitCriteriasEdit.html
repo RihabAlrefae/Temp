@@ -1,0 +1,277 @@
+﻿<div class="my-5">
+    <div data-found="true">
+        <div data-table-source>
+            <div data-template>
+                <div class="card dld-card shadow-sm mb-5">
+                    <div class="card-header d-flex bg-white align-items-center justify-content-between py-1">
+                        <h5 class="mb-0 card-action-title fw-bold p-1 text-dark">
+                            [@Resources:InspectionVisitResources,TOTAL_ASSESMENT_VALUE]
+                        </h5>
+                        <div class="card-action-element">
+                            <ul class="list-inline mb-0">
+                                <li class="list-inline-item">
+                                    <button type="button"
+                                            id="btnSaveInspectionVisitCriteria_Top"
+                                            class="dld-btn dld-btn-outline-secondary dld-btn-sm"
+                                            onclick="event.preventDefault(); authorizeAction(this);"
+                                            data-action="SAVE_INSPECTION_VISIT_CRITERIA_ASSESMENT"
+                                            data-action-authorize="InspectionVisitCriteriaEdit|EDIT">
+                                        [@Resources:InspectionVisitResources,SAVE_TOTAL_ASSESMENT_VALUE]
+                                        <i class="bx bx-save fs-5"></i>
+                                    </button>
+                                </li>
+                                <li class="list-inline-item">
+                                    <span data-value="@TotalAssessmentValue"></span>
+                                    <span data-value="@TotalAssessmentPercentage"></span>
+                                    <div class="total-chart"
+                                         id="totalChart_Top"
+                                         chart-value="@TotalAssessmentValue"
+                                         chart-percentage="@TotalAssessmentPercentage">
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion accordion-enhanced accordion-icons" id="accordionEnhanced" data-table-source="Categories">
+                    <div data-template>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed px-3 py-1"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-value="@InspectionCriteriaCategoryID"
+                                        data-bs-target="#criteriaCategory_@InspectionCriteriaCategoryID"
+                                        aria-expanded="false"
+                                        aria-controls="criteriaCategory_@InspectionCriteriaCategoryID">
+
+                                    <div class="d-flex align-items-center justify-content-between w-100">
+                                        <span class="p-1" data-value="@NameArabic">@NameArabic</span>
+                                        <span data-value="@CategoryAssessmentValue"></span>
+                                        <span data-value="@CategoryAssessmentPercentage"></span>
+                                        <div class="category-chart me-3"
+                                             id="category-chart_@InspectionCriteriaCategoryID"
+                                             chart-value="@CategoryAssessmentValue"
+                                             chart-percentage="@CategoryAssessmentPercentage"></div>
+                                    </div>
+
+                                </button>
+                            </h2>
+
+                            <div id="criteriaCategory_@InspectionCriteriaCategoryID"
+                                 class="accordion-collapse collapse hide"
+                                 data-bs-parent="#accordionEnhanced"
+                                 data-value="@InspectionCriteriaCategoryID">
+
+                                <div class="accordion-body">
+
+
+                                    <table class="table table-striped " data-table-source="InspectionCategoryCriterias">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 50%;">
+                                                    [@Resources:InspectionVisitResources,CRITERIA_NAME]
+                                                </th>
+                                                <th style="width: 30%;">
+                                                    [@Resources:InspectionVisitResources,CRITERIA_ASSESSMENT_FORM]
+                                                </th>
+                                                <th style="text-align: left; width: 20%;">
+                                                    [@Resources:InspectionVisitResources,CRITERIA_ASSESSMENT_RESULT]
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="table-border-bottom-0" data-template>
+                                            <tr class="assessmentCriteriaForm"
+                                                data-value="@InspectionVisitCriteriaID"
+                                                id="divInpsectionVisitCriterias_@InspectionVisitCriteriaID">
+
+                                                <td>
+                                                    <div class="mb-3">
+                                                        <h6 class="fw-semibold mb-1" data-value="@NameAr">@NameAr</h6>
+                                                        <span class="text-muted fw-normal small mb-3" data-value="@DescriptionAr">@DescriptionAr</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-center mt-5">
+                                                        <div class="form-group mb-3 text-center">
+                                                            <label class="input-label heading-5 mb-2 mb-1"
+                                                                   for="last-criteria-chart_@InspectionVisitCriteriaID">
+                                                                [@Resources:InspectionVisitResources,LAST_CRITERIA_ASSESSMENT_RESULT]
+                                                            </label>
+                                                            <span data-value="@LastCriteriaAssessmentValue"></span>
+                                                            <span data-value="@LastCriteriaAssessmentPercentage"></span>
+                                                            <div class="criteria-chart d-flex justify-content-center align-items-center text-center"
+                                                                 id="last-criteria-chart_@InspectionVisitCriteriaID"
+                                                                 chart-value="Last@CriteriaAssessmentValue"
+                                                                 chart-percentage="@LastCriteriaAssessmentPercentage">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+
+                                                <td>
+                                                    <input type="hidden" id="inspectionVisitCriteriaID_@InspectionVisitCriteriaID" data-input="InspectionVisitCriteriaID" data-value="@InspectionVisitCriteriaID" value="@InspectionVisitCriteriaID" />
+                                                    <input type="hidden" data-value="@InspectionCategoryID" value="@InspectionCategoryID" />
+                                                    <input type="hidden" data-value="@ComplianceTypeCode" value="@ComplianceTypeCode" />
+                                                    <input type="hidden" data-value="@CriteriaWeightWithinCategory" value="@CriteriaWeightWithinCategory" />
+                                                    <input type="hidden" data-value="@CriteriaWeightWithinTotal" value="@CriteriaWeightWithinTotal" />
+
+                                                    <div class="form-group mb-3">
+                                                        <label class="input-label heading-5 mb-2" for="YES_NO_@InspectionVisitCriteriaID">[@Resources:InspectionVisitResources,CHOOSE_CRITERIA_ASSESSMENT]</label>
+                                                        <select class="
+                                                form-select form-select-sm input-field text-dark heading-5 shadow-md rounded-sm"
+                                                                id="YES_NO_@InspectionVisitCriteriaID"
+                                                                data-select-option="true"
+                                                                data-input="CriteriaValue"
+                                                                data-value="@CriteriaValue"
+                                                                value="@CriteriaValue"
+                                                                onchange="calculateAssement('@ComplianceTypeCode','@InspectionVisitCriteriaID','@InspectionCategoryID','@CriteriaWeightWithinCategory','@CriteriaWeightWithinTotal')">
+
+                                                            <option value=""> - - [@Resources:InspectionVisitResources,CHOOSE_CRITERIA_ASSESSMENT] --</option>
+                                                            <option value="5">[@Resources:InspectionVisitResources,CRITERIA_VALUE_YES]</option>
+                                                            <option value="0">[@Resources:InspectionVisitResources,CRITERIA_VALUE_NO]</option>
+                                                        </select>
+
+                                                        <label class="input-label heading-5 mb-2 mt-2" for="RATE_@InspectionVisitCriteriaID">[@Resources:InspectionVisitResources,CHOOSE_CRITERIA_ASSESSMENT]</label>
+                                                        <select class="form-select form-select-sm input-field text-dark heading-5 shadow-md rounded-sm"
+                                                                id="RATE_@InspectionVisitCriteriaID"
+                                                                data-select-option="true"
+                                                                data-input="CriteriaValue"
+                                                                data-value="@CriteriaValue"
+                                                                value="@CriteriaValue"
+                                                                onchange="calculateAssement('@ComplianceTypeCode','@InspectionVisitCriteriaID','@InspectionCategoryID','@CriteriaWeightWithinCategory','@CriteriaWeightWithinTotal')">
+
+                                                            <option value=""> - - [@Resources:InspectionVisitResources,CHOOSE_CRITERIA_ASSESSMENT] --</option>
+                                                            <option value="0">0</option>
+                                                            <option value="1">1</option>
+                                                            <option value="2">2</option>
+                                                            <option value="3">3</option>
+                                                            <option value="4">4</option>
+                                                            <option value="5">5</option>
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="form-group mb-3">
+                                                        <label class="input-label heading-5 mb-2 mb-1" for="note_@InspectionVisitCriteriaID">[@Resources:InspectionVisitResources,NOTES]</label>
+                                                        <textarea class="form-control input-field text-dark heading-5 shadow-md rounded-sm"
+                                                                  id="note_@InspectionVisitCriteriaID"
+                                                                  data-input="Note"
+                                                                  data-value="@Note"
+                                                                  onchange="showWarningMessage('@InspectionVisitCriteriaID')">@Note</textarea>
+                                                    </div>
+
+                                                    <div class="form-group mb-3">
+                                                        <div class="mt-1" id="uploadAttachmentSection_@InspectionVisitCriteriaID">
+                                                            <label class="input-label heading-5 mb-2" for="attachmentFile_@InspectionVisitCriteriaID">[@Resources:InspectionVisitResources,CRITERIA_ATTACHMENT]</label>
+                                                            <input class="form-control input-field input-with-icon text-dark heading-5 shadow-md rounded-sm" type="file" accept="image/*" id="attachmentFile_@InspectionVisitCriteriaID" onchange="uploadFile('@InspectionVisitCriteriaID');" />
+                                                        </div>
+
+                                                        <div class="text-center mt-3" id="downloadAttachmentSection_@InspectionVisitCriteriaID">
+                                                            <small class="d-block text-primary mb-1">[@Resources:InspectionVisitResources,CRITERIA_ATTACHMENT_SUCCESS_MESSAGE]</small>
+                                                            <table class="table table-borderd" data-table-source="Attachments">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>#</th>
+                                                                        <th>الإجراءات</th>
+                                                                    </tr>
+                                                                </thead>
+
+                                                                <tbody class="attachmentsTable" id="attachmentsTable_@InspectionVisitCriteriaID" data-criteria-id="@InspectionVisitCriteriaID" data-template>
+                                                                    <tr data-value="@IdAttachmentFileName" id="attachmentControlBtn_@IdAttachmentFileName">
+                                                                        <td>@Record</td>
+                                                                        <td>
+                                                                            <button class="dld-btn dld-btn-secondary dld-btn-sm" data-value="@AttachmentFileName" id="viewBtn_@AttachmentFileName" type="button" onclick="viewAttachment('@AttachmentFileName')">
+                                                                                <i class='bx bx-image-alt'></i>
+                                                                            </button>
+
+                                                                            <button class=" dld-btn dld-btn-primary dld-btn-sm bg-red-500" data-value="@AttachmentFileName" type="button" onclick="deleteAttachment('@AttachmentFileName')">
+                                                                                <i class='bx bx-trash-alt'></i>
+                                                                            </button>
+                                                                            <input type="hidden" class="attachmentFileHidden" data-value="@AttachmentFileName" value="@AttachmentFileName" />
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                            
+
+                                                        </div>
+                                                        
+                                                        <input type="hidden" id="attachmentFilesHidden_@InspectionVisitCriteriaID" data-input="AttachmentFileNames" data-value="@AttachmentFileNames" value="@AttachmentFileNames" />
+                                                    </div>
+
+                                                    <p class="text-muted text-center fw-normal mt-2 mb-0 d-none unsaved-warning-message"
+                                                       id="changeFormWarningMessage_@InspectionVisitCriteriaID">
+                                                        <i class="fs-7">[@Resources:InspectionVisitResources,UNSAVED_MESSAGE_WARNING]</i>
+                                                    </p>
+                                                </td>
+
+                                                <td class="start-0" style="direction: ltr">
+
+                                                    <div class="form-group mb-3">
+                                                        <span data-value="@CriteriaAssessmentValue"></span>
+                                                        <span data-value="@CriteriaAssessmentPercentage"></span>
+                                                        <div class="criteria-chart"
+                                                             id="criteria-chart_@InspectionVisitCriteriaID"
+                                                             chart-value="@CriteriaAssessmentValue"
+                                                             chart-percentage="@CriteriaAssessmentPercentage"></div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div> <!-- /.accordion-body -->
+                            </div> <!-- /.accordion-collapse -->
+                        </div> <!-- /.accordion-item -->
+                    </div>
+                </div>
+
+
+
+                <div class="card dld-card shadow-sm  my-4">
+                    <div class="card-header bg-white py-1 d-flex align-items-center justify-content-between">
+                        <h5 class="mb-0 card-action-title fw-bold p-1 text-dark">
+                            [@Resources:InspectionVisitResources,TOTAL_ASSESMENT_VALUE]
+                        </h5>
+                        <div class="card-action-element">
+                            <ul class="list-inline mb-0">
+                                <li class="list-inline-item">
+                                    <button type="button"
+                                            id="btnSaveInspectionVisitCriteria_Bottom"
+                                            class="dld-btn dld-btn-outline-secondary dld-btn-sm"
+                                            onclick="event.preventDefault(); authorizeAction(this);"
+                                            data-action="SAVE_INSPECTION_VISIT_CRITERIA_ASSESMENT"
+                                            data-action-authorize="InspectionVisitCriteriaEdit|EDIT">
+                                        [@Resources:InspectionVisitResources,SAVE_TOTAL_ASSESMENT_VALUE]
+                                        <i class="bx bx-save fs-5"></i>
+                                    </button>
+                                </li>
+                                <li class="list-inline-item">
+                                    <div class="total-chart"
+                                         id="totalChart_Bottom"
+                                         chart-value="@TotalAssessmentValue"
+                                         chart-percentage="@TotalAssessmentPercentage"></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <div class="modal fade" id="imageModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center" style="padding: 0px;">
+                    <img id="modalImage" src="" class="img-fluid" alt="Image Description">
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

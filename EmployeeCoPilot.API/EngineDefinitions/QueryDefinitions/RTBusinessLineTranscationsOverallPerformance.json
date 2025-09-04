@@ -1,0 +1,36 @@
+{
+  "Code": "RTBusinessLineTranscationsOverallPerformance",
+  "BasicQueryStatement": "SELECT DURATION_FILTER AS DURATION, grp.group_ID, COUNT(*) TotalCount , ROUND(SUM(ACTUAL_WORTH) / 1,2) TotalActualWorth, ROUND(SUM(ACTUAL_WORTH) / (SELECT SUM(ACTUAL_WORTH) FROM DLDTABU.PROCEDURE_INSTANCES ROOT_PI INNER JOIN RESR.RESR_TRANS_GROUP_PROCEDURES PRO2 ON PRO2.PROCEDURE_ID = ROOT_PI.PROCEDURE_ID INNER JOIN RESR.RESR_TRANS_GROUPS GRP2 ON GRP2.GROUP_ID = pro2.group_id WHERE PRO2.GROUP_ID IN (1,2,3) AND NVL(ROOT_PI.IS_AUTOMATED,0) = 0 AND ROOT_PI.ROW_STATUS_CODE NOT IN ('CANCELLED') [WHERE_CLAUSE] )*100,2) AS PERCE,grp.NAME_AR FROM DLDTABU.PROCEDURE_INSTANCES ROOT_PI INNER JOIN RESR.RESR_TRANS_GROUP_PROCEDURES PRO ON PRO.PROCEDURE_ID = ROOT_PI.PROCEDURE_ID INNER JOIN RESR.RESR_TRANS_GROUPS GRP ON GRP.GROUP_ID = pro.group_id WHERE PRO.GROUP_ID IN (1,2,3) AND NVL(ROOT_PI.IS_AUTOMATED,0) = 0 AND ROOT_PI.ROW_STATUS_CODE NOT IN ('CANCELLED') [WHERE_CLAUSE] GROUP BY grp.NAME_AR,grp.group_id ORDER BY grp.group_id",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(ROOT_PI.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "PlaceHolder": "DURATION_FILTER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "OFFICE_PARTICIPANT_ID",
+      "FilterStatement": " AND (CREATED_BY.PARTICIPANT_ID = [VALUE] ) ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "False"
+      }
+    }
+  ]
+}

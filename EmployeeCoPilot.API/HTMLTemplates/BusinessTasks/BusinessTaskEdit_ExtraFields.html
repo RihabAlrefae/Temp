@@ -1,0 +1,116 @@
+﻿<button id="btnRefreshExtraField" class="btn btn-sm btn-primary"
+        onclick="event.preventDefault(); authorizeAction(this);"
+        data-action="GET_EXTRA_FIELD" data-action-authorize="BusinessTaskEdit|EDIT" type="button" style="display:none;">
+</button>
+<div class="card" data-found="true">
+    <div class="card-header">
+        <div class="d-flex">
+            <div class="p-2 mt-2 d-flex" style="border-right: rgb(105, 108, 255) 4px solid;">
+                <span class="fw-bolder">[@Resources:BusinessTasksResources,EXTRA_FIELDS]</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive text-nowrap">
+            <table class="table table-striped table-bordered" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                <thead>
+                    <tr>
+                        <th class="w-px-20">#</th>
+                        <th>[@Resources:BusinessTasksResources,EXTRA_FIELD_TITLE]</th>
+                        <th>[@Resources:BusinessTasksResources,EXTRA_FIELD_VALUE]</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody data-template="true">
+                    <tr id="businessTaskExtraFields_component_content_@BusinessTaskExtraFieldID">
+                        <td><span data-value="@Record">@Record</span></td>
+                        <td>
+                            <input type="text" class="form-control" id="txtTaskExtraFieldTitle_@BusinessTaskExtraFieldID" value="@FieldTitle" data-input="FieldTitle" data-required="true" onchange="showControl('btnSaveExtraField@BusinessTaskExtraFieldID');">
+                        </td>
+                        <td>
+                            <!--<span data-value="@FieldValue" class="truncate-text">@FieldValue</span>-->
+                            <input type="text" class="form-control" id="txtTaskExtraFieldValue_@BusinessTaskExtraFieldID" value="@FieldValue" data-input="FieldValue" data-required="true" onchange="showControl('btnSaveExtraField@BusinessTaskExtraFieldID');">
+                        </td>
+                        <td class="d-flex justify-content-end pb-6">
+                            <button id="btnSaveExtraField@BusinessTaskExtraFieldID" class="btn btn-sm btn-primary text-end m-1 mt-0 mb-0"
+                                    onclick="event.preventDefault(); authorizeAction(this);"
+                                    data-action="SAVE_EXTRA_FIELD" data-action-authorize="BusinessTaskEdit|EDIT" type="button" data-value="@BusinessTaskExtraFieldID"
+                                    data-component-content="businessTaskExtraFields_component_content_@BusinessTaskExtraFieldID" data-component-uniqueid="divTaskExtraFields" style="display:none;">
+                                <i class="bx bx-save"></i>
+                            </button>
+                            <button id="btnDeleteExtraField@BusinessTaskExtraFieldID" class="btn btn-sm btn-danger"
+                                    onclick="event.preventDefault(); authorizeAction(this);"
+                                    data-action="DELETE_EXTRA_FIELD" data-action-authorize="BusinessTaskEdit|EDIT" type="button" data-value="@BusinessTaskExtraFieldID"
+                                    data-component-content="businessTaskExtraFields_component_content_@BusinessTaskExtraFieldID" data-component-uniqueid="divTaskExtraFields">
+                                <i class="bx bx-trash"></i>
+
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr class="border border-info" id="businessTaskExtraFields_component_newcontent" style="border: 2px rgb(105, 108, 255) solid !important;">
+                        <td></td>
+                        <td>
+                            <!--<span data-value="@FieldValue" class="truncate-text">@FieldValue</span>-->
+                            <input type="text" class="form-control" id="txtNewTaskExtraFieldTitle" value="@FieldTitle" data-input="FieldTitle" data-required="true">
+                        </td>
+                        <td>
+                            <!--<span data-value="@FieldValue" class="truncate-text">@FieldValue</span>-->
+                            <input type="text" class="form-control" id="txtNewTaskExtraFieldValue" value="@FieldValue" data-input="FieldValue" data-required="true">
+                        </td>
+                        <td class="d-flex justify-content-end pb-6">
+                            <button id="btnNewExtraField" class="btn btn-sm btn-primary"
+                                    onclick="event.preventDefault(); authorizeAction(this);"
+                                    data-action="NEW_EXTRA_FIELD" data-action-authorize="BusinessTaskEdit|EDIT" type="button" data-value="0"
+                                    data-component-content="businessTaskExtraFields_component_newcontent" data-component-uniqueid="divTaskExtraFields">
+
+                                <i class="bx bx-plus-circle"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card" data-found="false">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-12">
+
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th>[@Resources:BusinessTasksResources,EXTRA_FIELD_TITLE]</th>
+                            <th>[@Resources:BusinessTasksResources,EXTRA_FIELD_VALUE]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody data-template="true">
+                        <tr class="border border-info" id="businessTaskExtraFields_component_newcontent" style="border: 2px rgb(105, 108, 255) solid !important;">
+                            <td>
+                                <!--<span data-value="@FieldValue" class="truncate-text">@FieldValue</span>-->
+                                <input type="text" class="form-control" id="txtNewTaskExtraFieldTitle" value="@FieldTitle" data-input="FieldTitle" data-required="true">
+                            </td>
+                            <td>
+                                <!--<span data-value="@FieldValue" class="truncate-text">@FieldValue</span>-->
+                                <input type="text" class="form-control" id="txtNewTaskExtraFieldValue" value="@FieldValue" data-input="FieldValue" data-required="true">
+                            </td>
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnNewExtraField" class="btn btn-sm btn-primary"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="NEW_EXTRA_FIELD" data-action-authorize="BusinessTaskEdit|EDIT" type="button" data-value="0"
+                                        data-component-content="businessTaskExtraFields_component_newcontent" data-component-uniqueid="divTaskExtraFields">
+
+                                    <i class="bx bx-plus-circle"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

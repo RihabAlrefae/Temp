@@ -1,0 +1,92 @@
+﻿<div id="RequestCard">
+    <div class="card dld-card shadow-sm mb-4">
+        <div class="card-header text-dark py-3 bg-white">
+            <h5 class="mb-0 fw-bold p-1 section-title-border-right">[@Resources:InspectionVisitResources,COMMENT_SECTION]</h5>
+            <p class="card-subtitle text-muted fs-7 ps-2 mt-1"><i>[@Resources:InspectionVisitResources,COMMENT_SECTION_DETAILS]</i></p>
+        </div>
+        <div class="card-body d-none">
+            <div class="form-group">
+                <input type="hidden" class="form-control" id="txtStepComment" data-value="@StepComment" value="@StepComment" data-input="StepComment" />
+            </div>
+        </div>
+        <div class="card-footer text-center bg-white p-4">
+            <div class="d-flex align-items-center justify-content-center gap-2">
+                <button id="btnStart"
+                        class="dld-btn dld-btn-secondary dld-btn-sm"
+                        onclick="event.preventDefault(); authorizeAction(this);"
+                        data-action="START_INSPECTION_VISIT_REQUEST"
+                        data-action-authorize="InspectionVisitRequestDetails|EDIT"
+                        data-value="@WorkflowInstanceID">
+                        [@Resources:InspectionVisitResources,START_VISIT_BTN]
+                    <i class="bx  bx-cursor"></i>
+                </button>
+
+                <button id="btnFinalize" class=" dld-btn dld-btn-secondary dld-btn-sm"
+                        onclick="finalizeVisitValidation()"
+                        
+                        data-action="FINALIZE_INSPECTION_VISIT_REQUEST_STEP"
+                        data-action-authorize="InspectionVisitRequestDetails|EDIT"
+                        data-value="@WorkflowInstanceID">
+                        [@Resources:InspectionVisitResources,FINALIZE]
+                    <i class="bx bx-save"></i>
+                </button>
+
+                <button id="btnFinalizeRealAction" class="d-none"
+                        onclick="event.preventDefault(); authorizeAction(this);"
+                        data-action="FINALIZE_INSPECTION_VISIT_REQUEST_STEP"
+                        data-action-authorize="InspectionVisitRequestDetails|EDIT"
+                        data-value="@WorkflowInstanceID" disabled>
+                </button>
+
+
+
+                <button id="btnCancel" class="dld-btn dld-btn-secondary dld-btn-sm bg-red-500"
+                        onclick="cancelRequestValidation()"
+                        data-action="CANCEL_INSPECTION_VISIT_REQUEST"
+                        data-action-authorize="InspectionVisitRequestDetails|EDIT"
+                        data-value="@WorkflowInstanceID">
+                        [@Resources:InspectionVisitResources,CANCEL]
+                    <i class="bx bx-x"></i>
+                </button>
+
+                <button id="btnCancelRealAction" class="d-none"
+                        onclick="event.preventDefault(); authorizeAction(this);"
+                        data-action="CANCEL_INSPECTION_VISIT_REQUEST"
+                        data-action-authorize="InspectionVisitRequestDetails|EDIT"
+                        data-value="@WorkflowInstanceID" disabled>
+                </button>
+
+
+
+
+
+            </div>
+        </div>
+
+    </div>
+</div>
+<div id="RequestCancelledAlert">
+    <div class="card mb-4">
+        <div class="card-header text-dark py-3">
+            <h5 class="mb-0 fw-bold p-1 section-title-border-right">[@Resources:CommonLabels,REQUEST_CANCELLED_ALERT]</h5>
+        </div>
+        <div class="card-body">
+            <div class="form-group">
+                <p data-value="@StepComment">@StepComment</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="RequestFinalizedAlert">
+    <div class="card mb-4">
+        <div class="card-header text-white py-3 d-flex align-items-center bg-gradient-primary-2">
+            <h5 class="mb-0 fw-bold p-1 section-title-border-right text-dark">[@Resources:InspectionVisitResources,REQUEST_FINALZIED_ALERT]</h5>
+        </div>
+        <div class="card-body">
+            <div class="form-group">
+                <p data-value="@StepComment">@StepComment</p>
+            </div>
+        </div>
+    </div>
+</div>
+

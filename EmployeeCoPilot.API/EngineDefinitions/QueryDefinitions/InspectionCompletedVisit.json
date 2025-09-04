@@ -1,0 +1,76 @@
+﻿{
+  "Code": "InspectionCompletedVisit",
+  "QueryStatementSource": "Inspection\\InspectionCompletedVisitStatement.txt",
+  "BasicQueryStatement": "",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "QueryTargetServer": 1, // Sql
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "COMPLETED_VISIT",
+      "FilterStatement": " CompletedDate IS NOT NULL  ",
+      "PlaceHolder": "",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "False",
+        "DisplayName": "",
+        "DataIgnoreValue": "",
+        "LookupKey": "",
+        "FilterType": 2
+      },
+      "FilterConfiguration": {
+        "Type": 0, // Lookup
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "",
+        "IsRequired": "True",
+        "FilterSource": 1
+      }
+    },
+    {
+      "Code": "INSPECTOR_SITE",
+      "FilterStatement": " AND InspectionSiteID = [VALUE]  ",
+      "PlaceHolder": "",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "True",
+        "DisplayName": "INSPECTOR_SITE_NAME",
+        "DataIgnoreValue": "",
+        "LookupKey": "ALL_INSPECTOR_SITES",
+        "FilterType": 2
+      },
+      "FilterConfiguration": {
+        "Type": 1, // Lookup
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "",
+        "IsRequired": "False",
+        "FilterSource": 1
+      }
+    },
+    {
+      "Code": "INSPECTOR",
+      "FilterStatement": " AND InspectorUserAccountID = [VALUE]  ",
+      "PlaceHolder": "",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "True",
+        "DisplayName": "INSPECTOR_NAME",
+        "DataIgnoreValue": "",
+        "LookupKey": "ALL_INSPECTORS",
+        "FilterType": 2
+      },
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "",
+        "IsRequired": "False"
+      }
+    }
+  ]
+}

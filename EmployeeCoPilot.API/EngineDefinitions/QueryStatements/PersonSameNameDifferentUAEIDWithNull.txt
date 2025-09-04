@@ -1,0 +1,11 @@
+﻿select part.participant_id part1_id,part.participant_number part1_number,part.name_ar part1_name,per.uae_id_number part1_eid,
+part2.participant_id part2_id,part2.participant_number part2_number,part2.name_ar part2_name,per2.uae_id_number part2_eid,c.name_en
+from dldtabu.persons per
+inner join dldtabu.participants part on part.participant_id = per.participant_id
+inner join dldtabu.participants part2 on part.name_ar = part2.name_ar
+inner join dldtabu.persons per2 on per2.participant_id = part2.participant_id
+inner join dldtabu.countries c on c.country_id = per.country_id
+where UPPER(part.participant_status) = 'ACTIVE' and nvl(part.is_deleted,0)=0
+and UPPER(part2.participant_status) = 'ACTIVE' and nvl(part2.is_deleted,0)=0
+and ((per2.uae_id_number is null and per.uae_id_number is not null) or 
+(per2.uae_id_number is not null and per.uae_id_number is  null)) and per.country_id= per2.country_id and per.birth_date = per2.birth_date

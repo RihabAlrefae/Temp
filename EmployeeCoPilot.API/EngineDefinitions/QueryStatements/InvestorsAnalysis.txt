@@ -1,0 +1,125 @@
+﻿select * from  ( 
+WITH investors_ds
+     AS (SELECT PI.procedure_id,
+                PI.procedure_number,
+                PI.procedure_year,
+                Sum(PIP.share_value) TOTAL_AREA,
+                PIP.procedure_role_id,
+                PI.instance_date
+         FROM   dldtabu.procedure_instances PI
+                INNER JOIN dldtabu.procedure_instance_parties PIP
+                        ON PIP.procedure_id = PI.procedure_id
+                           AND PIP.procedure_number = PI.procedure_number
+                           AND PIP.procedure_year = PI.procedure_year
+                INNER JOIN resr.resr_trans_group_procedures PG
+                        ON PG.procedure_id = PI.procedure_id
+                INNER JOIN dldtabu.persons PER
+                        ON PER.participant_id = PIP.participant_id
+         WHERE  PI.row_status_code IN ( 'COMPLETED', 'COMMITTED' )
+                AND PG.group_id = 1
+               [WHERE_CLAUSE]
+         GROUP  BY PI.procedure_id,
+                   PI.procedure_number,
+                   PI.procedure_year,
+                   PIP.procedure_role_id,
+                   PI.instance_date),
+     ranked_roles
+     AS (SELECT procedure_role_id,
+                procedure_id,
+                role_order,
+                Row_number()
+                  OVER (
+                    partition BY procedure_id
+                    ORDER BY role_order DESC) AS MAX_ROLE
+         FROM   dldtabu.procedure_roles),
+     top_areas
+     AS (SELECT area_id
+         FROM   (SELECT AR.area_id,
+                        Sum(PI.actual_worth)
+                 FROM   dldtabu.procedure_instances PI
+                        INNER JOIN dldtabu.procedure_instance_properties PIP
+                                ON PIP.procedure_id = PI.procedure_id
+                                   AND PIP.procedure_number =
+                                       PI.procedure_number
+                                   AND PIP.procedure_year = PI.procedure_year
+                        INNER JOIN resr.resr_trans_group_procedures PG
+                                ON PG.procedure_id = PI.procedure_id
+                        INNER JOIN dldtabu.properties PROP
+                                ON PROP.property_id = PIP.property_id
+                        INNER JOIN dldtabu.areas AR
+                                ON AR.area_id = PROP.area_id
+                 WHERE  PI.row_status_code IN ( 'COMPLETED', 'COMMITTED' )
+                        AND PG.group_id = 1
+                        AND Trunc(PI.instance_date) BETWEEN Trunc(
+                            To_date('2024-11-15', 'YYYY-MM-DD'))
+                                                            AND
+                                                            Trunc(
+                            To_date('2024-11-20', 'YYYY-MM-DD'))
+                        AND ALLOW_AREA
+                 GROUP  BY AR.area_id
+                 ORDER  BY Sum(PI.actual_worth) DESC)
+         WHERE  rownum < 6),
+     top_projects
+     AS (SELECT project_id
+         FROM   (SELECT PROJ.project_id,
+                        Sum(PI.actual_worth)
+                 FROM   dldtabu.procedure_instances PI
+                        INNER JOIN dldtabu.procedure_instance_properties PIP
+                                ON PIP.procedure_id = PI.procedure_id
+                                   AND PIP.procedure_number =
+                                       PI.procedure_number
+                                   AND PIP.procedure_year = PI.procedure_year
+                        INNER JOIN resr.resr_trans_group_procedures PG
+                                ON PG.procedure_id = PI.procedure_id
+                        INNER JOIN dldtabu.properties PROP
+                                ON PROP.property_id = PIP.property_id
+                        INNER JOIN dldtabu.projects PROJ
+                                ON PROJ.project_id = PROP.project_id
+                 WHERE  PI.row_status_code IN ( 'COMPLETED', 'COMMITTED' )
+                        AND PG.group_id = 1
+                        AND Trunc(PI.instance_date) BETWEEN Trunc(
+                            To_date('2024-11-15', 'YYYY-MM-DD'))
+                                                            AND
+                                                            Trunc(
+                            To_date('2024-11-20', 'YYYY-MM-DD'))
+                        AND 1 = 2
+                 GROUP  BY PROJ.project_id
+                 ORDER  BY Sum(PI.actual_worth) DESC)
+         WHERE  rownum < 6)
+SELECT [GROUP_BY_SELECT_STATEMENT],
+       [GROUP_BY_AGG_STATEMENT]
+FROM   investors_ds INV
+       INNER JOIN ranked_roles RO
+               ON RO.procedure_role_id = INV.procedure_role_id
+                  AND RO.max_role = 1
+       INNER JOIN dldtabu.procedure_instance_parties PIP
+               ON PIP.procedure_id = INV.procedure_id
+                  AND PIP.procedure_number = INV.procedure_number
+                  AND PIP.procedure_year = INV.procedure_year
+       INNER JOIN dldtabu.procedure_instances PI
+               ON PI.procedure_id = INV.procedure_id
+                  AND PI.procedure_number = INV.procedure_number
+                  AND PI.procedure_year = INV.procedure_year
+       INNER JOIN dldtabu.participants PART
+               ON PART.participant_id = PIP.participant_id
+       INNER JOIN dldtabu.persons PER
+               ON PER.participant_id = PART.participant_id
+       INNER JOIN resr.lkp_person_types PER_TYPE
+               ON PER_TYPE.TYPE_ID = PER.PERSON_TYPE
+       INNER JOIN resr.Lkp_Gender_Types GENDER 
+               ON GENDER.GENDER_ID = PER.SEX
+       INNER JOIN dldtabu.countries C
+               ON C.country_id = PER.country_id
+       INNER JOIN dldtabu.properties PROP
+               ON PROP.property_id = PIP.property_id
+       INNER JOIN dldtabu.areas AR
+               ON AR.area_id = PROP.area_id
+       INNER JOIN dldtabu.projects PRO
+               ON PRO.project_id = PROP.project_id
+       INNER JOIN dldtabu.developer DEV
+               ON DEV.developer_id = PRO.developer_id
+               AREA_JOIN
+--INNER JOIN Top_Areas TA ON TA.AREA_ID = AR.AREA_ID
+--INNER JOIN Top_PROJECTS TOP_PROJ ON TOP_PROJ.PROJECT_ID = PRO.PROJECT_ID
+[GROUP_BY]
+) where rownum <11

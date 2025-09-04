@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DLD Internal</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #efefef; color: #333;">
+
+    <!-- Main Container -->
+    <table cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #efefef;">
+        <tr>
+            <td style="padding: 20px;">
+
+                <!-- Content Card -->
+                <table cellspacing="0" cellpadding="0" border="0" width="100%" style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border: 2px solid #d1d5db; border-radius: 8px; overflow: hidden;">
+
+                    <!-- Header with Logos -->
+                    <tr>
+                        <td style="padding: 15px; background-color: #f8f9fa; border-bottom: 1px solid #e9ecef;">
+                            <table cellspacing="0" cellpadding="0" border="0" width="100%">
+                                <tr>
+                                    <td width="50%" style="text-align: left; vertical-align: middle;">
+                                        <img src="cid:gov_logo" alt="Government of Dubai" width="140" style="display: inline-block;">
+                                    </td>
+                                    <td width="50%" style="text-align: right; vertical-align: middle;">
+                                        <img src="cid:land_logo" alt="Land Department" width="140" style="display: inline-block;">
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Main Content -->
+                    <tr>
+                        <td style="padding: 25px; background-color: #ffffff; border-bottom: 1px solid #e9ecef;">
+                            <table cellspacing="0" cellpadding="0" border="0" width="100%">
+                                <tr>
+                                    <!-- English Content -->
+                                    <td width="48%" style="vertical-align: top; padding-right: 15px; border-right: 1px solid #e9ecef;">
+
+                                        <!-- English Greeting -->
+                                        <font size="4" face="Arial">
+                                            <b>Hello</b>,
+                                        </font>
+                                        <br><br>
+
+                                        <!-- English Name and Header -->
+                                        <font size="3" face="Arial" data-value="@StepOwnerName">
+                                            @StepOwnerName <span data-value="@RequestEnglishHeader">@RequestEnglishHeader</span>
+                                        </font>
+                                        <br><br>
+
+                                        <!-- English Service Name -->
+                                        <font size="4" face="Arial" data-value="@ServiceEnglishName">
+                                            <b>@ServiceEnglishName</b>
+                                        </font>
+
+                                    </td>
+
+                                    <!-- Separator -->
+                                    <td width="1%" style="background-color: #e9ecef; padding: 0;"></td>
+
+                                    <!-- Arabic Content -->
+                                    <td width="48%" style="vertical-align: top; padding-left: 15px; text-align: right; direction: rtl;">
+
+                                        <!-- Arabic Greeting -->
+                                        <font size="4" face="Arial">
+                                            <b>مرحباً</b>
+                                        </font>
+                                        <br><br>
+
+                                        <!-- Arabic Name and Header -->
+                                        <font size="3" face="Arial" data-value="@StepOwnerName">
+                                            @StepOwnerName <span data-value="@RequestArabicHeader">@RequestArabicHeader</span>
+                                        </font>
+                                        <br><br>
+
+                                        <!-- Arabic Service Name -->
+                                        <font size="4" face="Arial" data-value="@ServiceArabicName">
+                                            <b>@ServiceArabicName</b>
+                                        </font>
+
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Service Details -->
+                    <tr>
+                        <td style="padding: 25px; background-color: #f8f9fa; border-bottom: 1px solid #e9ecef;">
+                            <table cellspacing="0" cellpadding="0" border="0" width="100%" style="border: 1px solid #dee2e6; border-radius: 6px; background-color: #ffffff;">
+                                <tr>
+                                    <td style="padding: 20px;">
+                                        <table cellspacing="0" cellpadding="0" border="0" width="100%">
+                                            <tr>
+                                                <!-- English Details -->
+                                                <td width="48%" style="vertical-align: top; padding-right: 15px; border-right: 1px solid #e9ecef;">
+
+                                                    <font size="3" face="Arial">
+                                                        <b>Service Code</b>: <span data-value="@ServiceCode">@ServiceCode</span>
+                                                    </font>
+                                                    <br><br>
+
+                                                    <font size="3" face="Arial">
+                                                        <b>Service Owner</b>: <span data-value="@EnglishServiceBusinessOwner">@EnglishServiceBusinessOwner</span>
+                                                    </font>
+                                                    <br><br>
+
+                                                    <font size="3" face="Arial">
+                                                        <b>Type</b>: <span data-value="@EnglishServiceType">@EnglishServiceType</span>
+                                                    </font>
+                                                    <br><br>
+
+                                                    <font size="3" face="Arial">
+                                                        <b>Requested On</b>: <span data-value="@SendDateTime">@SendDateTime</span>
+                                                    </font>
+
+                                                </td>
+
+                                                <!-- Separator -->
+                                                <td width="1%" style="background-color: #e9ecef; padding: 0;"></td>
+
+                                                <!-- Arabic Details -->
+                                                <td width="48%" style="vertical-align: top; padding-left: 15px; text-align: right; direction: rtl;">
+
+                                                    <font size="3" face="Arial">
+                                                        <b>رمز الخدمة</b>: <span data-value="@ServiceCode">@ServiceCode</span>
+                                                    </font>
+                                                    <br><br>
+
+                                                    <font size="3" face="Arial">
+                                                        <b>مالك الخدمة</b>: <span data-value="@ArabicServiceBusinessOwner">@ArabicServiceBusinessOwner</span>
+                                                    </font>
+                                                    <br><br>
+
+                                                    <font size="3" face="Arial">
+                                                        <b>النوع</b>: <span data-value="@ArabicServiceType">@ArabicServiceType</span>
+                                                    </font>
+                                                    <br><br>
+
+                                                    <font size="3" face="Arial">
+                                                        <b>تاريخ الطلب</b>: <span data-value="@SendDateTime">@SendDateTime</span>
+                                                    </font>
+
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding: 20px; background-color: #333333; text-align: center;">
+                            <font size="3" color="#ffffff" face="Arial">
+                                This is an automated message from the Service Catalogue system.<br>
+                                Please do not reply to this email
+                            </font>
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
+

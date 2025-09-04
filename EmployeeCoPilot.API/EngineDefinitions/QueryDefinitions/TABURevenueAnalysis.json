@@ -1,0 +1,247 @@
+{
+  "Code": "TABURevenueAnalysis",
+  "QueryStatementSource": "Revenue\\TABURevenueAnalysis.txt",
+  "BasicQueryStatement": "",
+  "DefaultGroupBy": "AREA_NAME",
+  "DefaultChartType": "",
+  "Horizontal": "true",
+  "GroupsBy": [
+    {
+      "Code": "AREA_NAME",
+      "GroupByStatement": "AR.name_ar",
+      "DefaultAggregationCode": "REVENUE_SUM",
+      "Aggregations": [
+        {
+          "Code": "REVENUE_SUM",
+          "Statement": " SUM(R.AMOUNT) TOTAL_AMOUNT"
+        }
+      ],
+      "SubGroups": [],
+      "OrderByStatement": "SUM(R.AMOUNT) DESC"
+    },
+    {
+      "Code": "PROJECT_NAME",
+      "GroupByStatement": "proj.name_ar",
+      "DefaultAggregationCode": "REVENUE_SUM",
+      "Aggregations": [
+        {
+          "Code": "REVENUE_SUM",
+          "Statement": " SUM(R.AMOUNT) TOTAL_AMOUNT"
+        }
+      ],
+      "Filters": [
+        {
+          "PlaceHolder": "PROJ_FILTER",
+          "OnValue": " AND PROJ.PROJECT_ID IS NOT NULL ",
+          "OffValue": " AND 1=1 "
+        }
+      ],
+      "SubGroups": [],
+      "OrderByStatement": "SUM(R.AMOUNT) DESC"
+    },
+    {
+      "Code": "DEVELOPER_NAME",
+      "GroupByStatement": "dev_part.name_ar",
+      "DefaultAggregationCode": "REVENUE_SUM",
+      "Aggregations": [
+        {
+          "Code": "REVENUE_SUM",
+          "Statement": " SUM(R.AMOUNT) TOTAL_AMOUNT"
+        }
+      ],
+      "Filters": [
+        {
+          "PlaceHolder": "DEV_FILTER",
+          "OnValue": " AND DEV.DEVELOPER_ID IS NOT NULL ",
+          "OffValue": " AND 1=1 "
+        }
+      ],
+      "SubGroups": [],
+      "OrderByStatement": "SUM(R.AMOUNT) DESC"
+    },
+    {
+      "Code": "FEE_NAME",
+      "GroupByStatement": "VOUCHER_DETAILS_FEE.FEE_NAME",
+      "DefaultAggregationCode": "REVENUE_SUM",
+      "Aggregations": [
+        {
+          "Code": "REVENUE_SUM",
+          "Statement": " SUM(VOUCHER_DETAILS_FEE.UPDATED_VALUE) TOTAL_AMOUNT"
+        }
+      ],
+      "Filters": [
+        {
+          "PlaceHolder": "FEE_FILTER",
+          "OnValue": " 1=1 ",
+          "OffValue": " 1=2 "
+        }
+      ],
+      "SubGroups": [],
+      "OrderByStatement": "SUM(VOUCHER_DETAILS_FEE.UPDATED_VALUE) DESC"
+    },
+    {
+      "Code": "PAYMENT_METHOD",
+      "GroupByStatement": "PAYMENT_METHOD.NAME_AR",
+      "DefaultAggregationCode": "REVENUE_SUM",
+      "Aggregations": [
+        {
+          "Code": "REVENUE_SUM",
+          "Statement": " SUM(PAYMENT_METHOD.AMOUNT) TOTAL_AMOUNT"
+        }
+      ],
+      "Filters": [
+        {
+          "PlaceHolder": "PAYMENT_METHOD_FILTER",
+          "OnValue": " 1=1 ",
+          "OffValue": " 1=2 "
+        }
+      ],
+      "SubGroups": [],
+      "OrderByStatement": "SUM(PAYMENT_METHOD.AMOUNT) DESC"
+    },
+    {
+      "Code": "PROPERTY_SUB_TYPE",
+      "GroupByStatement": "PST.NAME_AR",
+      "DefaultAggregationCode": "REVENUE_SUM",
+      "Aggregations": [
+        {
+          "Code": "REVENUE_SUM",
+          "Statement": " SUM(R.AMOUNT) TOTAL_AMOUNT"
+        }
+      ],
+      "Filters": [],
+      "SubGroups": [],
+      "OrderByStatement": "SUM(R.AMOUNT) DESC"
+    },
+    {
+      "Code": "REVENUE_MONTH",
+      "GroupByStatement": " to_char(r.receipt_date,'MM-YYYY') ",
+      "DefaultAggregationCode": "REVENUE_SUM",
+      "Aggregations": [
+        {
+          "Code": "REVENUE_SUM",
+          "Statement": " SUM(R.AMOUNT) TOTAL_AMOUNT"
+        }
+      ],
+      "SubGroups": [],
+      "OrderByStatement": "SUM(R.AMOUNT) DESC"
+    },
+    {
+      "Code": "OFFICE_NAME",
+      "GroupByStatement": "OFF_PART.name_ar",
+      "DefaultAggregationCode": "REVENUE_SUM",
+      "Aggregations": [
+        {
+          "Code": "REVENUE_SUM",
+          "Statement": " SUM(R.AMOUNT) TOTAL_AMOUNT"
+        }
+      ],
+      "Filters": [
+        {
+          "PlaceHolder": "OFFICE_FILTER",
+          "OnValue": " AND OFF_PART.PARTICIPANT_ID IS NOT NULL ",
+          "OffValue": " AND 1=1 "
+        }
+      ],
+      "SubGroups": [],
+      "OrderByStatement": "SUM(R.AMOUNT) DESC"
+    },
+    {
+      "Code": "BUSINESS_LINE",
+      "GroupByStatement": " APP.NAME_AR ",
+      "DefaultAggregationCode": "REVENUE_SUM",
+      "Aggregations": [
+        {
+          "Code": "REVENUE_SUM",
+          "Statement": " SUM(R.AMOUNT) TOTAL_AMOUNT"
+        }
+      ],
+      "SubGroups": [],
+      "OrderByStatement": "SUM(R.AMOUNT) DESC"
+    }
+  ],
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(R.RECEIPT_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "True",
+        "DisplayName": "DURATION",
+        "DataIgnoreValue": "TRUNC(TO_DATE('', 'YYYY-MM-DD')) AND TRUNC(TO_DATE('', 'YYYY-MM-DD'))",
+        "FilterType": 1
+      },
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "DEV_NUM",
+      "FilterStatement": " AND DEV_PART.NAME_AR LIKE '%[VALUE]%' ",
+      "PlaceHolder": "",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "True",
+        "DisplayName": "DEVELOPER_NUMBER",
+        "DataIgnoreValue": "",
+        "LookupKey": "ALL_DEVELOPERS",
+        "FilterType": 2
+      },
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "",
+        "IsRequired": "False"
+      }
+    },
+    {
+      "Code": "AREA_NAME",
+      "FilterStatement": " AND AR.NAME_AR LIKE '%[VALUE]%'",
+      "PlaceHolder": "",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "True",
+        "DisplayName": "AREA_NAME",
+        "DataIgnoreValue": "",
+        "LookupKey": "ALL_AREAS",
+        "FilterType": 2
+      },
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "",
+        "IsRequired": "False"
+      }
+    },
+    {
+      "Code": "BUSINESS_LINES_NAME",
+      "FilterStatement": " AND APP.NAME_AR LIKE '%[VALUE]%'",
+      "PlaceHolder": "",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "True",
+        "DisplayName": "BUSINESS_LINE",
+        "DataIgnoreValue": "",
+        "LookupKey": "ALL_TRANSCTIONS_BUSINESS_LINES",
+        "FilterType": 2
+      },
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "",
+        "IsRequired": "False"
+      }
+    }
+  ]
+}

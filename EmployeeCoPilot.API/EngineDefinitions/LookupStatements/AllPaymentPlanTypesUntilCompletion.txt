@@ -1,0 +1,6 @@
+﻿SELECT LEVEL *100 / 10 AS ID, 
+       TO_CHAR(LEVEL*100 / 10) AS DisplayValue, 
+       '' AS DisplaySubValue
+FROM DUAL
+CONNECT BY LEVEL <= 10
+ORDER BY ID

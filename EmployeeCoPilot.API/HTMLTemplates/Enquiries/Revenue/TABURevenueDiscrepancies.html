@@ -1,0 +1,86 @@
+﻿<div class="card border border-info m-2">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="d-flex justify-content-between mb-2">
+                    <div>
+                        <div class="d-flex">
+                            <img src="/Assets/img/icons/cards_icons/bank_2135928.png" height="32" width="32" />
+                            <h5 class="m-1 mt-2">
+                                فرق في تحصيلات الإيراد  - نظام الطابو
+                            </h5>
+                        </div>
+                    </div>
+                    <div>
+                        <button id="btnDownload" type="button" class="btn btn-sm btn-primary" onclick="event.preventDefault(); downloadTableExcelsheet('receipts_table_@OrderId','@CardCode');"><span class="bx bx-file"></span></button>
+                        <button class="btn btn-primary btn-sm"
+                                type="button"
+                                data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasStart_@OrderId"
+                                aria-controls="offcanvasStart">
+                            <span class="bx bx-slider-alt"></span>
+                        </button>
+
+
+                        <div data-side-group-by-and-filter="true">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr />
+
+            <div class="col-lg-12">
+                <div class="table-responsive text-nowrap" id="receipts_table_@OrderId">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr class="text-nowrap fs-6 fw-bold">
+                                <th class="fs-6 fw-bold">#</th>
+                                <th class="fs-6 fw-bold">سنة أمر التوريد</th>
+                                <th class="fs-6 fw-bold">رقم أمر التوريد</th>
+                                <th class="fs-6 fw-bold">قيمة أمر التوريد</th>
+                                <th class="fs-6 fw-bold">قيمة الرسوم</th>
+
+                                <th class="fs-6 fw-bold">سنة سند القبض</th>
+                                <th class="fs-6 fw-bold">رقم سند القبض</th>
+                                <th class="fs-6 fw-bold">قيمة سند القبض</th>
+                                <th class="fs-6 fw-bold">قيمة التحصيل</th>
+                                <th class="fs-6 fw-bold">تاريخ السند</th>
+
+                                <th class="fs-6 fw-bold">نوع الإجراء</th>
+                                <th class="fs-6 fw-bold">سنة الإجراء</th>
+                                <th class="fs-6 fw-bold">رقم الإجراء</th>
+                                <th class="fs-6 fw-bold">تاريخ الإجراء</th>
+                                <th class="fs-6 fw-bold">حالة الإجراء</th>
+
+                            </tr>
+                        </thead>
+                        <tbody class="table-border-bottom-0" data-repeater="true" data-holder="true">
+                            <tr>
+                                <td><span data-holder="true" class="badge bg-primary">@RowIndex</span> <i class="fab fa-angular fa-lg text-danger me-3"></i></td>
+
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="voucher_year" data-format="Text">@DisplayedData</span></td>
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="voucher_number" data-format="Text">@DisplayedData</span></td>
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="voucher_amount" data-format="Currency">@DisplayedData</span></td>
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="fees_amount" data-format="Currency">@DisplayedData</span></td>
+
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="receipt_year" data-format="Text">@DisplayedData</span></td>
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="receipt_number" data-format="Text">@DisplayedData</span></td>
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="receipt_amount" data-format="Currency">@DisplayedData</span></td>
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="payment_amount" data-format="Currency">@DisplayedData</span></td>
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="receipt_date" data-format="Currency">@DisplayedData</span></td>
+
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="name_ar" data-format="Text">@DisplayedData</span></td>
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="procedure_year" data-format="Text">@DisplayedData</span></td>
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="procedure_number" data-format="Text">@DisplayedData</span></td>
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="instance_date" data-format="Text">@DisplayedData</span></td>
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="procedure_status_name_ar" data-format="Text">@DisplayedData</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,337 @@
+[
+  {
+    "Key": "SAVE",
+    "ValueAr": "حفظ",
+    "ValueEn": "Save"
+  },
+  {
+    "Key": "EDIT",
+    "ValueAr": "تعديل",
+    "ValueEn": "Edit"
+  },
+  {
+    "Key": "DELETE",
+    "ValueAr": "حذف",
+    "ValueEn": "Delete"
+  },
+  {
+    "Key": "BACK",
+    "ValueAr": "رجوع",
+    "ValueEn": "Back"
+  },
+  {
+    "Key": "DETAIL",
+    "ValueAr": "تفاصيل",
+    "ValueEn": "Details"
+  },
+  {
+    "Key": "SIGN_IN",
+    "ValueAr": "الدخول إلى النظام",
+    "ValueEn": "Sign In"
+  },
+  {
+    "Key": "SIGN_OUT",
+    "ValueAr": "الخروج من النظام",
+    "ValueEn": "Sign Out"
+  },
+  {
+    "Key": "WELCOME",
+    "ValueAr": "مرحبا، ",
+    "ValueEn": "Welcome, "
+  },
+  {
+    "Key": "APPLICATION_NAME",
+    "ValueAr": "سلـيـم",
+    "ValueEn": "Employee CoPilot"
+  },
+  {
+    "Key": "REQUIRED_FIELDS",
+    "ValueAr": "الحقول المطلوبة مشار إليها بالعلامة",
+    "ValueEn": "Required fields are marked with the symbol"
+  },
+  {
+    "Key": "SEARCH_TEXT",
+    "ValueAr": "للبحث اكتب واضغط على زر Enter ...",
+    "ValueEn": "Type and press Enter to search..."
+  },
+
+  {
+    "Key": "USER_NAME",
+    "ValueAr": "اسم المستخدم",
+    "ValueEn": "Username"
+  },
+  {
+    "Key": "PASSWORD",
+    "ValueAr": "كلمة المرور",
+    "ValueEn": "Password"
+  },
+  {
+    "Key": "REM_ME",
+    "ValueAr": "تذكرني",
+    "ValueEn": "Remember Me"
+  },
+  {
+    "Key": "LOGIN_NOTE",
+    "ValueAr": "أدخل اسم المستخدم و كلمة المرور الخاصة بحساب الويندوز",
+    "ValueEn": "Please enter the username and password you use for windows login"
+  },
+  {
+    "Key": "ENTER_USER_NAME",
+    "ValueAr": "أدخل اسم المستخدم الخاصة بحساب الويندوز",
+    "ValueEn": "Please enter the username you use for windows login"
+  },
+  {
+    "Key": "WRONG_USER_NAME_PASSWORD",
+    "ValueAr": "هناك خطأ في اسم المستخدم أو كلمة المرور، الرجاء التأكد و المحاولة مرة أخرى",
+    "ValueEn": "Username or password is wrong, please verify and try again!"
+  },
+  {
+    "Key": "TASK_PAGE",
+    "ValueAr": "المهام",
+    "ValueEn": "Tasks"
+  },
+  {
+    "Key": "HOME_PAGE",
+    "ValueAr": "الصفحة الرئيسية",
+    "ValueEn": "Home"
+  },
+  {
+    "Key": "DECISION_BOARD",
+    "ValueAr": "لوحة القرارات",
+    "ValueEn": "Decisions Board"
+  },
+  {
+    "Key": "FIELD_IS_REQUIRED",
+    "ValueAr": "الحقل مطلوب",
+    "ValueEn": "Field Is Required"
+  },
+  {
+    "Key": "FIELD_IS_NOT_VALID",
+    "ValueAr": "الرجاء إدخال بيانات صالحة لمتطلبات الحقل",
+    "ValueEn": "Please enter a valid input"
+  },
+
+  {
+    "Key": "NO_RECORDS",
+    "ValueAr": "لا يوجد سجلات",
+    "ValueEn": "There is No Records"
+  },
+  {
+    "Key": "SELECT_OPTION",
+    "ValueAr": "---اختر---",
+    "ValueEn": "---Select an option---"
+  },
+  {
+    "Key": "SYSTEM_ERROR",
+    "ValueAr": "حدث خطأ في النظام",
+    "ValueEn": "System Error"
+  },
+  {
+    "Key": "CONTACT_SYSTEM_SUPPORT",
+    "ValueAr": "الرجاء التواصل مع الدعم الفني",
+    "ValueEn": "Please contact system support"
+  },
+  {
+    "Key": "HOME_PAGE",
+    "ValueAr": "الصفحة الرئيسية",
+    "ValueEn": "Home Page"
+  },
+  {
+    "Key": "BUSINESS_MANAGEMENT",
+    "ValueAr": "إدارة الأعمال",
+    "ValueEn": "Business Management"
+  },
+  {
+    "Key": "BUSINESS_REQUIREMENT",
+    "ValueAr": "طلبات التطوير",
+    "ValueEn": "Business Requirements"
+  },
+  {
+    "Key": "FINANCE_RECON",
+    "ValueAr": "تسويات أمناء التسجيل",
+    "ValueEn": "RT Offices Recon"
+  },
+    {
+    "Key": "SERVICE_MANAGEMENT",
+    "ValueAr": "إدارة الخدمات",
+    "ValueEn": "Service Management"
+  },
+  {
+    "Key": "SERVICE_CATALOGUE",
+    "ValueAr": "دليل الخدمات",
+    "ValueEn": "Service Catalogue"
+  },
+  {
+    "Key": "SERVICE_CATALOGUE_REQUESTS",
+    "ValueAr": "طلبات الخدمات",
+    "ValueEn": "Service Catalogue Requests"
+  },
+  {
+    "Key": "CARRER_PATHS",
+    "ValueAr": "المسارات الوظيفية",
+    "ValueEn": "Career Paths"
+  },
+  {
+    "Key": "INSPECTION_MANAGEMENT",
+    "ValueAr": "إدارة التفتيش",
+    "ValueEn": "Inspection Management"
+  },
+  {
+    "Key": "APPOINTMENT_MANAGEMENT",
+    "ValueAr": "إدارة المواعيد",
+    "ValueEn": "Appointment Management"
+  },
+
+  {
+    "Key": "INSPECTION_VISITS",
+    "ValueAr": "نتائج زيارات التفتيش المكتملة",
+    "ValueEn": "Completed Inspection Visit Results"
+  },
+  {
+    "Key": "INSPECTION_VISIT_REQUESTS",
+    "ValueAr": "طلبات زيارات التفتيش",
+    "ValueEn": "Inspection Visit Requests"
+  },
+  {
+    "Key": "APPOINTMENT_REQUESTS",
+    "ValueAr": "طلبات المواعيد",
+    "ValueEn": "Appointment Requests"
+  },
+  {
+    "Key": "COMPLETED_APPOINTMENT",
+    "ValueAr": "الزيارات المكتملة",
+    "ValueEn": "Appointment List"
+  },
+
+  {
+    "Key": "REQUEST_ID",
+    "ValueAr": "رقم الطلب",
+    "ValueEn": "Request ID"
+  },
+  {
+    "Key": "STEP_NAME",
+    "ValueAr": "الحالة",
+    "ValueEn": "Status"
+  },
+  {
+    "Key": "BUSINESS_TYPE_NAME",
+    "ValueAr": "نوع الطلب",
+    "ValueEn": "Request Type"
+  },
+  {
+    "Key": "SENT_FROM_USER",
+    "ValueAr": "مُرسل من",
+    "ValueEn": "Sent From"
+  },
+  {
+    "Key": "REQUEST_CREATOR_USER",
+    "ValueAr": "مُنشئ الطلب",
+    "ValueEn": "User Creator"
+  },
+
+  {
+    "Key": "SEND_DATE",
+    "ValueAr": "تاريخ الإرسال",
+    "ValueEn": "Send Date"
+  },
+  {
+    "Key": "REQUEST_CREATION_DATE",
+    "ValueAr": "تاريخ إنشاء الطلب",
+    "ValueEn": "Request Creation Date"
+  },
+  {
+    "Key": "SENT_TO_ME",
+    "ValueAr": "أًرسلت إلي",
+    "ValueEn": "Sent to me"
+  },
+  {
+    "Key": "FROM_DATE",
+    "ValueAr": "من تاريخ",
+    "ValueEn": "From date"
+  },
+  {
+    "Key": "TO_DATE",
+    "ValueAr": "إلى تاريخ",
+    "ValueEn": "To Date"
+  },
+  {
+    "Key": "TABLE_VIEW",
+    "ValueAr": "عرض الجدول",
+    "ValueEn": "Vaiw Table"
+  },
+  {
+    "Key": "CARDS_VIEW",
+    "ValueAr": "عرض البطاقات",
+    "ValueEn": "View Cards"
+  },
+  {
+    "Key": "CARDS_VIEW",
+    "ValueAr": "إلى تاريخ",
+    "ValueEn": "To Date"
+  },
+  {
+    "Key": "ADVANCE_SEARCH_HEAD",
+    "ValueAr": "بحث متقدم",
+    "ValueEn": "Advance Search"
+  },
+  {
+    "Key": "ADVANCE_SEARCH_INFO",
+    "ValueAr": "يمكنك البحث بأحد الحقول التالية أو جميعها",
+    "ValueEn": "You can search by one of more of the following feilds"
+  },
+  {
+    "Key": "SEARCH",
+    "ValueAr": "بحث",
+    "ValueEn": "Search"
+  },
+  {
+    "Key": "RESET",
+    "ValueAr": "إعادة تعيين",
+    "ValueEn": "Reset"
+  },
+  {
+    "Key": "DOWNLOAD",
+    "ValueAr": "تنزيل",
+    "ValueEn": "Download"
+  },
+  {
+    "Key": "VIEW",
+    "ValueAr": "عرض",
+    "ValueEn": "View"
+  },
+  {
+    "Key": "REQUEST_CANCELLED_ALERT",
+    "ValueAr": "تم إلغاء هذا الطلب .. السبب :",
+    "ValueEn": "Request is Cancelled"
+  },
+  {
+    "Key": "MY_LINKS",
+    "ValueAr": "مساحة عملي",
+    "ValueEn": "My Workspace"
+  },
+  {
+    "Key": "REQUEST_DATA",
+    "ValueAr": "بيانات الطلب",
+    "ValueEn": "Request Data"
+  },
+  {
+    "Key": "CURRENT_NOTES",
+    "ValueAr": "الملاحظات الحالية",
+    "ValueEn": "Current Notes"
+  },
+  {
+    "Key": "PREV_NOTES",
+    "ValueAr": "الملاحظات السابقة",
+    "ValueEn": "Last Step Notes"
+  },
+  {
+    "Key": "TRAIL_NOTES",
+    "ValueAr": "الملاحظات :",
+    "ValueEn": "Notes:"
+  },
+  {
+    "Key": "NOTE_TEXT",
+    "ValueAr": "نص الملاحظة",
+    "ValueEn": "Note"
+  }
+]

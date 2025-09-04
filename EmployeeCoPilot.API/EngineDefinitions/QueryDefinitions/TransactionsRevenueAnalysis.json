@@ -1,0 +1,24 @@
+{
+  "Code": "TransactionsRevenueAnalysis",
+  "BasicQueryStatement": "select 'PROJ.name_ar' as PROJECT_NAME,'ar.name_ar' as AREA_NAME,'PART.name_ar' AS DEV_NAME, 'CASE WHEN T1.APPLICATION_ID = 5 THEN ''FIRST_SELL'' ELSE ''SECOND_SELL'' END' AS FIRST_SECOND_SALE ,'DURATION_FILTER' as DURATION from dual",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "Horizontal": "true",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "PlaceHolder": "DURATION_FILTER",
+      "FilterStatement": " AND TRUNC(T1.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

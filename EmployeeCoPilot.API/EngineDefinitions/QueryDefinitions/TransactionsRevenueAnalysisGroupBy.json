@@ -1,0 +1,76 @@
+{
+  "Code": "TransactionsRevenueAnalysisGroupBy",
+  "BasicQueryStatement": "SELECT name_EN, wv FROM ( SELECT name_EN, Sum(AMOUNT) wv FROM ( WITH rankedrecords AS ( SELECT t1.instance_date, R.AMOUNT, REVENUE_GROUP_BY as name_en, Row_number() OVER (partition BY t1.procedure_id ||'-' ||t1.procedure_year ||'-' ||t1.procedure_number ORDER BY t2.property_id) AS rn FROM dldtabu.procedure_instances t1 JOIN dldtabu.procedure_instance_properties t2 ON t1.procedure_id = t2.procedure_id AND t1.procedure_number = t2.procedure_number AND t1.procedure_year = t2.procedure_year JOIN dldtabu.properties PROP ON prop.property_id = t2.property_id JOIN dldtabu.areas AR ON ar.area_id = prop.area_id LEFT OUTER JOIN DLDTABU.PROJECTS PROJ ON PROJ.PROJECT_ID = PROP.PROJECT_ID LEFT OUTER JOIN DLDTABU.DEVELOPER DEV ON PROJ.DEVELOPER_ID = DEV.DEVELOPER_ID LEFT OUTER JOIN DLDTABU.PARTICIPANTS PART ON PART.PARTICIPANT_ID = DEV.PARTICIPANT_ID JOIN resr.resr_trans_group_procedures PGR ON pgr.procedure_id = t1.procedure_id JOIN DLDTABU.VOUCHERS V ON V.PROCEDURE_ID = T1.PROCEDURE_ID AND V.PROCEDURE_NUMBER = T1.PROCEDURE_NUMBER AND V.PROCEDURE_YEAR = T1.PROCEDURE_YEAR JOIN DLDTABU.RECEIPTS R ON R.VOUCHER_YEAR = V.VOUCHER_YEAR AND R.VOUCHER_NUMBER = V.VOUCHER_NUMBER WHERE 1=1 AND NVL(R.IS_DELETED,0)=0 AND pgr.group_id IN(1,2,3) [WHERE_CLAUSE] )SELECT instance_date, AMOUNT, name_en FROM rankedrecords WHERE rn = 1 ) GROUP BY name_en ORDER BY sum(AMOUNT) DESC ) WHERE rownum<11",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "Horizontal": "true",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "GROUP_BY",
+      "FilterStatement": "",
+      "PlaceHolder": "REVENUE_GROUP_BY",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(T1.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "ONLY_DEV",
+      "FilterStatement": " AND DEV.DEVELOPER_ID IS NOT NULL ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "False"
+      }
+    },
+    {
+      "Code": "ONLY_PROJECT",
+      "FilterStatement": " AND PROJ.PROJECT_ID IS NOT NULL ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "False"
+      }
+    },
+    {
+      "Code": "DEV_NUM",
+      "FilterStatement": " AND DEV.DEVELOPER_NUMBER = [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "0",
+        "IsRequired": "False"
+      }
+    }
+  ]
+}

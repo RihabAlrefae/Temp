@@ -1,0 +1,76 @@
+﻿<div class="card border border-info mb-2">
+    <div class="card-body">
+
+        <div data-card="RTBusinessLineTranscationsOverallPerformance_@RecordIndex" data-card-filters="[{'DURATION': '@DURATION'}]" data-holder="true">
+            <div class="demo-inline-spacing">
+                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4 col-12">
+                <div class="card border border-info m-2">
+                    <div class="card-body">
+                        <div class="d-flex mb-1">
+                            <img src="/Assets/img/icons/cards_icons/map_icon.png" height="32" width="32" />
+                            <h5 class=" m-1 mt-2">
+                                إيراد أعلى عشر مناطق
+                            </h5>
+                        </div>
+                        <div data-card="TransactionsRevenueAnalysisGroupBy_@RecordIndex" data-card-filters="[{'GROUP_BY': '@AREA_NAME'},{'DURATION': '@DURATION'}]" data-holder="true">
+                            <div class="demo-inline-spacing">
+                                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-12">
+                <div class="card border border-info m-2">
+                    <div class="card-body">
+                        <div class="d-flex mb-1">
+                            <img src="/Assets/img/icons/cards_icons/blueprint_1119260.png" height="32" width="32" />
+                            <h5 class=" m-1 mt-2">
+                                إيراد أعلى عشرة مشاريع
+                            </h5>
+                        </div>
+                        <div data-card="TransactionsRevenueAnalysisGroupBy_@RecordIndex" data-card-filters="[{'GROUP_BY': '@PROJECT_NAME'},{'DURATION': '@DURATION'},{'ONLY_PROJECT': 'True'}]" data-holder="true">
+                            <div class="demo-inline-spacing">
+                                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-12">
+                <div class="card border border-info m-2">
+                    <div class="card-body">
+                        <div class="d-flex mb-1">
+                            <img src="/Assets/img/icons/cards_icons/dev_icon.png" height="32" width="32" />
+                            <h5 class=" m-1 mt-2">
+                                إيراد أعلى عشرة مطورين
+                            </h5>
+                        </div>
+                        <div data-card="TransactionsRevenueAnalysisGroupBy_@RecordIndex" data-card-filters="[{'GROUP_BY': '@DEV_NAME'},{'DURATION': '@DURATION'},{'ONLY_DEV': 'True'}]" data-holder="true">
+                            <div class="demo-inline-spacing">
+                                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+

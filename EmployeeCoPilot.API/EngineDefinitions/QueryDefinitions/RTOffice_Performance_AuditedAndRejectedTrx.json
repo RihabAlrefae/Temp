@@ -1,0 +1,35 @@
+{
+  "Code": "RT_SUMMARY",
+  "BasicQueryStatement": "select count(*) TotalCount from dldtabu.procedure_instances pi inner join sso.user_accounts created_by on created_by.user_account_id = pi.created_by_user_id inner join dldtabu.wm_workflow_instances ts on ts.wm_workflow_instance_id = pi.workflow_instance_id where ts.current_workflow_state_id = 606  [WHERE_CLAUSE]",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(pi.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": " TRUNC(TO_DATE('2024-09-27', 'YYYY-MM-DD')) AND TRUNC(TO_DATE('2024-09-27', 'YYYY-MM-DD')) ",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "OFFICE_PARTICIPANT_ID",
+      "FilterStatement": " AND (CREATED_BY.PARTICIPANT_ID = [VALUE] ) ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "Code": "ProjectEscrowFinancialStatus",
+  "QueryStatementSource": "ProjectEscrowFinancialStatus.txt",
+  "BasicQueryStatement": "",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "Horizontal": "true",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DEV_PROJ_NUM",
+      "FilterStatement": "",
+      "PlaceHolder": "DEVELOPER_PROJECT_NUMBER_FILTER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "PAYMENT_PLAN_UNTIL_COMP",
+      "FilterStatement": "",
+      "PlaceHolder": "PAYMENT_PLAN_UNTIL_COMPLETION_PER",
+      "JoinStatements": [
+      ],
+      "DisplayConfiguration": {
+        "IsDisplayed": "True",
+        "DisplayName": "PAYMENT_PLAN_PER_UNTIL_COMP",
+        "DataIgnoreValue": "",
+        "LookupKey": "PAYMENT_PLAN_PER_UNTIL_COMP",
+        "FilterType": 2
+      },
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": "60",
+        "IsRequired": "True"
+      }
+    },
+    {
+      "Code": "PROJ_STATUS_FILTER",
+      "FilterStatement": "",
+      "PlaceHolder": "PROJ_STATUS_FILTER",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 3,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " Nvl(proj.project_status, 'PENDING') NOT IN ('PENDING', 'FINISHED', 'CANCELLED') ",
+        "IsRequired": "True"
+      }
+    }
+  ]
+}

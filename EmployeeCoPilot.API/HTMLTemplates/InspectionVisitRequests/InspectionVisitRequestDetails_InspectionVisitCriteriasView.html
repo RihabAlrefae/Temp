@@ -1,0 +1,172 @@
+﻿
+<div data-found="true" id="pdfReport">
+    <div data-table-source>
+        <div data-template>
+            <div class="card dld-card card-action mb-5 bg-gradient-primary-4 shadow-sm">
+                <div class="card-header bg-white py-0 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 card-action-title fw-bold p-1 text-dark">
+                        [@Resources:InspectionVisitResources,TOTAL_ASSESMENT_VALUE]
+                    </h5>
+                    <div class="card-action-element">
+                        <ul class="list-inline mb-0">
+                            <li class="list-inline-item">
+                                <button type="button"
+                                        id="btnSaveInspectionVisitCriteria_Top"
+                                        class="dld-btn dld-btn-outline-secondary dld-btn-sm"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="EXPORT_COMPLETED_VISIT_PDF"
+                                        data-action-authorize="InspectionVisitCriteriaEdit|EDIT">
+                                    [@Resources:InspectionVisitResources,EXPORT_TO_PDF]
+                                    <i class="bx bx-save fs-5"></i>
+                                </button>
+                            </li>
+                            <li class="list-inline-item">
+                                <div class="total-chart" id="totalChart_Top"
+                                     data-value="@TotalAssessmentPercentage"
+                                     chart-percentage="@TotalAssessmentPercentage"></div>
+                            </li>
+
+                        </ul>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion accordion-enhanced accordion-icons" id="accordionEnhanced" data-table-source="Categories">
+                <div data-template>
+                    <div class="accordion-item mb-4">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button px-3 py-1" type="button"
+                                    data-bs-toggle="collapse"
+                                    data-value="@InspectionCriteriaCategoryID"
+                                    data-bs-target="#criteriaCategory_@InspectionCriteriaCategoryID"
+                                    aria-expanded="true"
+                                    aria-controls="criteriaCategory_@InspectionCriteriaCategoryID">
+                                <div class="d-flex align-items-center justify-content-between w-100">
+                                    <span class="p-1 " data-value="@NameArabic">@NameArabic</span>
+                                    <div class="category-chart me-4"
+                                         data-value="@CategoryAssessmentPercentage"
+                                         id="category-chart_@InspectionCriteriaCategoryID"
+                                         chart-percentage="@CategoryAssessmentPercentage">
+                                    </div>
+                                </div>
+                            </button>
+                        </h2>
+
+                        <div id="criteriaCategory_@InspectionCriteriaCategoryID"
+                             class="accordion-collapse collapse hide"
+                             data-bs-parent="#accordionEnhanced">
+
+                            <div class="accordion-body">
+
+
+                                <table class="table table-striped" data-table-source="InspectionCategoryCriterias">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 50%;">
+                                                [@Resources:InspectionVisitResources,CRITERIA_NAME]
+                                            </th>
+                                            <th class="text-center" style="width: 10%;">
+                                                [@Resources:InspectionVisitResources,CRITERIA_WEIGHT]
+                                            </th>
+                                            <th class="text-center" style="width: 5%;">
+                                                [@Resources:InspectionVisitResources,CRITERIA_ASSESSMENT_RESULT]
+                                            </th>
+                                            <th class="text-center" style="width: 20%;">
+                                                [@Resources:InspectionVisitResources,NOTES]
+                                            </th>
+                                            <th class="text-center" style="width: 10%;">
+                                                [@Resources:InspectionVisitResources,ATTACHMENT]
+                                            </th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody class="table-border-bottom-0" data-template>
+                                        <tr data-value="@InspectionVisitCriteriaID" id="divInpsectionVisitCriterias_@InspectionVisitCriteriaID">
+                                            <td>
+                                                <h6 class="fw-semibold mb-1" data-value="@NameAr">@NameAr</h6>
+                                                <span class="text-muted fw-normal small mb-1" data-value="@DescriptionAr">@DescriptionAr</span>
+                                            </td>
+                                            <td class="text-center">
+                                                <span class="badge fw-normal small text-secondary" data-value="@CriteriaConfiguredWeight">@CriteriaConfiguredWeight %</span>
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="criteria-chart" id="criteria-chart-within-total_@InspectionVisitCriteriaID" data-value="@CriteriaAssessmentPercentage" chart-percentage="@CriteriaAssessmentPercentage"></div>
+                                                <span class="badge bg-secondary fw-normal small" id="ratingValue_@InspectionVisitCriteriaID" data-value="@CriteriaValue">@CriteriaValue / 5</span>
+                                                <span class="badge bg-secondary fw-normal small" id="yesValue_@InspectionVisitCriteriaID">[@Resources:InspectionVisitResources,CRITERIA_VALUE_YES]</span>
+                                                <span class="badge bg-secondary fw-normal small" id="noValue_@InspectionVisitCriteriaID">[@Resources:InspectionVisitResources,CRITERIA_VALUE_NO]</span>
+                                            </td>
+                                            <td class="text-center">
+                                                <small data-value="@Note">@Note</small>
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="text-center mt-1" id="notUploadedAttachmentNoteSection_@InspectionVisitCriteriaID">
+                                                    <small class="d-block text-warning small mb-2">[@Resources:InspectionVisitResources,CRITERIA_ATTACHMENT_NOT_FOUND_MESSAGE]</small>
+                                                </div>
+                                                <div class="text-center mt-1" id="downloadAttachmentSection_@InspectionVisitCriteriaID">
+                                                    <table class="table table-borderd" data-table-source="Attachments">
+                                                        <tbody class="attachmentsTable" id="attachmentsTable_@InspectionVisitCriteriaID" data-criteria-id="@InspectionVisitCriteriaID" data-template>
+                                                            <tr data-value="@IdAttachmentFileName" id="attachmentControlBtn_@IdAttachmentFileName">
+                                                                <td class="small">@Record</td>
+                                                                <td>
+                                                                    <button class="dld-btn dld-btn-secondary dld-btn-sm" data-value="@AttachmentFileName" id="viewBtn_@AttachmentFileName" type="button" onclick="viewAttachment('@AttachmentFileName')">
+                                                                        <i class='bx bx-image-alt'></i>
+                                                                    </button>
+                                                                    <input type="hidden" class="attachmentFileHidden" data-value="@AttachmentFileName" value="@AttachmentFileName" />
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <input type="hidden" id="attachmentFilesHidden_@InspectionVisitCriteriaID" data-input="AttachmentFileNames" data-value="@AttachmentFileNames" value="@AttachmentFileNames" />
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+            <div class="card dld-card card-action mb-4 bg-gradient-primary-4 shadow-sm">
+                <div class="card-header bg-white py-0 d-flex align-items-center justify-content-between">
+                    <h5 class="mb-0 card-action-title fw-bold p-1 text-dark">
+                        [@Resources:InspectionVisitResources,TOTAL_ASSESMENT_VALUE]
+                    </h5>
+                    <div class="card-action-element">
+                        <div class="total-chart" id="totalChart_Bottom"
+                             data-value="@TotalAssessmentPercentage"
+                             chart-percentage="@TotalAssessmentPercentage"></div>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+
+
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="imageModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center" style="padding: 0px;">
+                <img id="modalImage" src="" class="img-fluid" alt="Image Description">
+            </div>
+        </div>
+    </div>
+</div>
+
+

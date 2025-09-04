@@ -1,0 +1,29 @@
+﻿<div class="row">
+    <div class="col-lg-6 col-12">
+        <div class="table-responsive text-nowrap">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>الإجراء</th>
+                        <th>تم التدقيق</th>
+                    </tr>
+                </thead>
+                <tbody class="table-border-bottom-0">
+                    <div data-repeater="true" data-holder="true">
+                    <tr>
+                        <td><span data-holder="true" class="badge bg-primary">@RowIndex</span> <i class="fab fa-angular fa-lg text-danger me-3"></i> <strong><span class="text-gray fs-6 " data-holder="true" data-attribute="NAME_AR" data-format="">@DisplayedData</span></strong></td>
+                        <td><span class="text-gray fs-6 " data-holder="true" data-attribute="AuditedCount" data-format="">@DisplayedData</span></td>
+                    </tr>
+        </div>
+        </tbody>
+        </table>
+
+    </div>
+</div>
+<div class="col-lg-6 col-12">
+    <div id="rtAuditorHourlyRate_@UID" data-holder="true" data-barchart-card style="min-height:50px;max-height:50px"></div>
+</div>
+
+
+</div>
+</div>

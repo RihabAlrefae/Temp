@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="7b8cb474d05e462ba1b9a0ec17dc34f1" Name="Diagram1">
+        <EntityTypeShape EntityType="DecisionSystemModel.UserAccount" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DecisionSystemModel.SystemCard" Width="1.5" PointX="3" PointY="11" />
+        <EntityTypeShape EntityType="DecisionSystemModel.SystemRoleCard" Width="1.5" PointX="5.25" PointY="9.75" />
+        <EntityTypeShape EntityType="DecisionSystemModel.SystemRole" Width="1.5" PointX="3" PointY="7.125" />
+        <EntityTypeShape EntityType="DecisionSystemModel.UserInSystemRole" Width="1.5" PointX="5.25" PointY="3.875" />
+        <AssociationConnector Association="DecisionSystemModel.FK_SystemCards_UserAccounts" />
+        <AssociationConnector Association="DecisionSystemModel.FK_SystemCards_UserAccounts1" />
+        <AssociationConnector Association="DecisionSystemModel.FK_SystemRoleCards_SystemCards" />
+        <AssociationConnector Association="DecisionSystemModel.FK_SystemRoleCards_SystemRoles" />
+        <AssociationConnector Association="DecisionSystemModel.FK_SystemRoles_UserAccounts" />
+        <AssociationConnector Association="DecisionSystemModel.FK_SystemRoles_UserAccounts1" />
+        <AssociationConnector Association="DecisionSystemModel.FK_UserInSystemRoles_UserInSystemRoles" />
+        <AssociationConnector Association="DecisionSystemModel.FK_UserAccounts_UserAccounts" />
+        <AssociationConnector Association="DecisionSystemModel.FK_UserAccounts_UserAccounts2" />
+        <AssociationConnector Association="DecisionSystemModel.FK_UserInSystemRoles_UserAccounts" />
+        <AssociationConnector Association="DecisionSystemModel.FK_UserInSystemRoles_UserAccounts1" />
+        <AssociationConnector Association="DecisionSystemModel.FK_UserInSystemRoles_UserAccounts2" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,66 @@
+﻿<div class="card border border-info m-2">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="d-flex">
+                            <img src="/Assets/img/icons/cards_icons/bank_2135928.png" height="32" width="32" />
+                            <h5 class="m-1 mt-2">
+                                مخالفات التحصيلات في حساب الضمان و التخلف عن التسجيل
+                            </h5>
+                        </div>
+                        <!--<div class="d-flex p-1">
+                            <i class="bx bx-info-circle text-info"></i>
+                            <small class="text-gray fs-6 fw-bold" data-card-filters-summary="true">قيمة التحصيلات في حساب الضمان وعدم التسجيل فس سنة 2024 حسب المشروع</small>
+                        </div>-->
+                    </div>
+                    <div class="d-flex">
+                        
+                        <div>
+                            <button id="btnDownload" type="button" class="btn btn-sm btn-primary" onclick="event.preventDefault(); downloadTableExcelsheet('violation_table_@OrderId','@CardCode');"><span class="bx bx-file"></span></button>
+                            <button class="btn btn-primary btn-sm"
+                                    type="button"
+                                    data-bs-toggle="offcanvas"
+                                    data-bs-target="#offcanvasStart_@OrderId"
+                                    aria-controls="offcanvasStart">
+                                <span class="bx bx-slider-alt"></span>
+                            </button>
+
+
+                            <div data-side-group-by-and-filter="true">
+
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="table-responsive text-nowrap" id="violation_table_@OrderId">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>التصنيف</th>
+                                <th>القيمة</th>
+                                <th>العدد</th>
+                            </tr>
+                        </thead>
+                        <tbody data-template="true" class="table-border-bottom-0" data-repeater="true" data-holder="true">
+
+                            <tr>
+                                <td><span data-holder="true" class="badge bg-primary">@RowIndex</span></td>
+                                <td><strong><span class="text-gray fs-6 " data-holder="true" data-attribute="NAME_AR" data-format="">@DisplayedData</span></strong></td>
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="amount" data-format="Currency">@DisplayedData</span></td>
+                                <td><span class="text-gray fs-6 " data-holder="true" data-attribute="TOTAL_COUNT" data-format="Number">@DisplayedData</span></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

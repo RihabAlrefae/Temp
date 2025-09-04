@@ -1,0 +1,133 @@
+﻿<button id="btnRefreshBusniessRequirementDomains" class="btn btn-sm btn-primary"
+        onclick="event.preventDefault(); authorizeAction(this);"
+        data-action="GET_BUSINESS_REQ_DOMAINS" data-action-authorize="BusinessRequirementEdit|EDIT" type="button" style="display:none;">
+</button>
+<div class="card" data-found="true">
+    <div class="card-header">
+        <div class="d-flex">
+            <div class="p-2 mt-2 d-flex" style="border-right: rgb(105, 108, 255) 4px solid;">
+                <span class="fw-bolder">[@Resources:BusinessRequirementsResources,DOMAINS]</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive text-nowrap">
+            <table class="table table-striped table-bordered" data-table-source="List" data-allow-paging="true" data-page-index="0">
+                <thead>
+                    <tr>
+                        <th class="w-px-20">#</th>
+                        <th>[@Resources:BusinessRequirementsResources,DOMAIN]</th>
+                        <th>[@Resources:BusinessRequirementsResources,DESCRIPTION]</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody data-template="true">
+                    <tr id="businessRequirementDomains_component_content_@BusinessRequirementDomainID">
+                        <td><span data-value="@Record">@Record</span></td>
+                        <td>
+                            <select class="form-control" data-required="true" id="drpBusinessRequirementDomain_@BusinessRequirementDomainID" data-lookup="BUSINESS_REQ_DOMAINS"
+                                    data-select-option="true" oninput="showControl('btnSaveBusinessRequirementDomain@BusinessRequirementDomainID');"
+                                    data-input="DomainID" value="@DomainID" aria-label="Default select example">
+                            </select>
+                        </td>
+                        <td>
+                            <!--<span data-value="@FieldValue" class="truncate-text">@FieldValue</span>-->
+                            <input type="text" class="form-control" id="txtBusinessRequirementDomainDescription_@BusinessRequirementDomainID" value="@Description" data-input="Description"
+                                    onchange="showControl('btnSaveBusinessRequirementDomain@BusinessRequirementDomainID');">
+                        </td>
+                        <td class="d-flex justify-content-end pb-6">
+                            <button id="btnSaveBusinessRequirementDomain@BusinessRequirementDomainID" class="btn btn-sm btn-primary text-end m-1 mt-0 mb-0"
+                                    onclick="event.preventDefault(); authorizeAction(this);"
+                                    data-action="SAVE_BUSINESS_REQUIREMENT_DOMAIN" data-action-authorize="BusinessRequirementEdit|EDIT" type="button" data-value="@BusinessRequirementDomainID"
+                                    data-component-content="businessRequirementDomains_component_content_@BusinessRequirementDomainID" data-component-uniqueid="divBusinessRequirementDomains" style="display:none;">
+                                <i class="bx bx-save"></i>
+                            </button>
+                            <button id="btnDeleteBusinessRequirementDomain@BusinessRequirementDomainID" class="btn btn-sm btn-danger"
+                                    onclick="event.preventDefault(); authorizeAction(this);"
+                                    data-action="DELETE_BUSINESS_REQUIREMENT_DOMAIN" data-action-authorize="BusinessRequirementEdit|EDIT" type="button" data-value="@BusinessRequirementDomainID"
+                                    data-component-content="businessRequirementDomains_component_content_@BusinessRequirementDomainID" data-component-uniqueid="divBusinessRequirementDomains">
+                                <i class="bx bx-trash"></i>
+
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr class="border border-info" id="businessRequirementDomains_component_newcontent" style="border: 2px rgb(105, 108, 255) solid !important;">
+                        <td></td>
+                        <td>
+                            <!--<span data-value="@FieldValue" class="truncate-text">@FieldValue</span>-->
+                            <select class="form-control" data-required="true" id="drpNewBusinessRequirementDomain" data-lookup="BUSINESS_REQ_DOMAINS"
+                                    data-select-option="true"
+                                    data-input="DomainID" value="@DomainID" aria-label="Default select example">
+                            </select>
+                        </td>
+                        <td>
+                            <!--<span data-value="@FieldValue" class="truncate-text">@FieldValue</span>-->
+                            <input type="text" class="form-control" id="txtNewBusinessRequirementDomainDescription" value="@Description" data-input="Description">
+                        </td>
+                        <td class="d-flex justify-content-end pb-6">
+                            <button id="btnNewBusinessRequirementDomain" class="btn btn-sm btn-primary"
+                                    onclick="event.preventDefault(); authorizeAction(this);"
+                                    data-action="NEW_BUSINESS_REQUIREMENT_DOMAIN" data-action-authorize="BusinessRequirementEdit|EDIT" type="button" data-value="0"
+                                    data-component-content="businessRequirementDomains_component_newcontent" data-component-uniqueid="divBusinessRequirementDomains">
+
+                                <i class="bx bx-plus-circle"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card" data-found="false">
+    <div class="card-header">
+        <div class="d-flex">
+            <div class="p-2 mt-2 d-flex" style="border-right: rgb(105, 108, 255) 4px solid;">
+                <span class="fw-bolder">[@Resources:BusinessRequirementsResources,DOMAINS]</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-12">
+
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th>[@Resources:BusinessRequirementsResources,DOMAIN]</th>
+                            <th>[@Resources:BusinessRequirementsResources,DESCRIPTION]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody data-template="true">
+                        <tr class="border border-info" id="businessRequirementDomains_component_newcontent" style="border: 2px rgb(105, 108, 255) solid !important;">
+                            <td>
+                                <!--<span data-value="@FieldValue" class="truncate-text">@FieldValue</span>-->
+                                <select class="form-control" data-required="true" id="drpNewBusinessRequirementDomain" data-lookup="BUSINESS_REQ_DOMAINS"
+                                        data-select-option="true"
+                                        data-input="DomainID" value="@DomainID" aria-label="Default select example">
+                                </select>
+                            </td>
+                            <td>
+                                <!--<span data-value="@FieldValue" class="truncate-text">@FieldValue</span>-->
+                                <input type="text" class="form-control" id="txtNewBusinessRequirementDomainDescription" value="@Description" data-input="Description">
+                            </td>
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnNewBusinessRequirementDomain" class="btn btn-sm btn-primary"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="NEW_BUSINESS_REQUIREMENT_DOMAIN" data-action-authorize="BusinessRequirementEdit|EDIT" type="button" data-value="0"
+                                        data-component-content="businessRequirementDomains_component_newcontent" data-component-uniqueid="divBusinessRequirementDomains">
+
+                                    <i class="bx bx-plus-circle"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

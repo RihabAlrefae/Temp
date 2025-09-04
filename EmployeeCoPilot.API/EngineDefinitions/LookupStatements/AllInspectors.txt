@@ -1,0 +1,8 @@
+﻿SELECT u.UserAccountID as ID, u.Name as DisplayValue, '' as DisplaySubValue
+FROM UserAccounts u
+	INNER JOIN UserInSystemRoles u_r
+		ON u.UserAccountID = u_r.UserAccountID
+	INNER JOIN SystemRoles r
+		ON r.SystemRoleID = u_r.SystemRoleID
+Where
+	r.Name = 'Inspector'

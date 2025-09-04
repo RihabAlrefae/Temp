@@ -1,0 +1,22 @@
+{
+  "OrderCode": "DepositStatement",
+  "OrderExpression": "قائمة إيداعات الأمانات",
+  "HelpingExpression": [ "قائمة إيداعات الأمانات" ],
+  "NextOrderHelpingExpression": [
+    "قائمة إيداعات الأمانات"
+  ],
+  "OrderParameters": [
+    {
+      "Code": "DURATION",
+      "IsRequired": false,
+      "Format": null,
+      "Type": 1,
+      "DefaultValue": "356",
+      "LookupCode": "DURATIONS"
+    }
+  ],
+
+  "NextOrdersCodes": [
+    "SEND_EMAIL"
+  ]
+}

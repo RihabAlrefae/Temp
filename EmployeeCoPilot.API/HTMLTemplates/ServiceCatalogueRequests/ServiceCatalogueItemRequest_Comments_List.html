@@ -1,0 +1,108 @@
+﻿
+<button id="btnRefreshWorkflowStepComments" class="btn btn-sm btn-primary"
+        onclick="event.preventDefault(); authorizeAction(this);"
+        data-action="REFRESH_WORKFLOW_INSTANCE_STEP_COMMENTS" data-action-authorize="ServiceCatalogueRequestDetails|EDIT" type="button" style="display:none;">
+</button>
+
+
+<div class="card-body">
+
+    <label class="fw-bold font-secondary mb-4">[@Resources:CommonLabels,CURRENT_NOTES] </label>
+    <div class="mb-4" data-found="true">
+        <div class="row">
+            <div class="col-12">
+                <table class="table table-striped table-bordered" data-table-source="List" data-allow-paging="false" data-page-index="0">
+                    <thead>
+                        <tr>
+                            <th class="w-px-20">#</th>
+                            <th>[@Resources:ServiceCatalogueRequestsResource,NOTE]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody data-template="true">
+                        <tr id="workflowInstanceStepComment_@WorkflowInstanceStepCommentID">
+                            <td><span data-value="@Record">@Record</span></td>
+                            <td>
+                                <input type="text" class="form-control" id="txtWorkflowInstanceStepComment_@WorkflowInstanceStepCommentID" value="@WorkflowInstanceStepCommentText"
+                                       data-input="WorkflowInstanceStepCommentText" maxlength="500" placeholder="Enter a description (max 500 characters)"
+                                       oninput="showControl('btnSaveWorkflowInstanceStepComment_@WorkflowInstanceStepCommentID');">
+
+                            </td>
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnSaveWorkflowInstanceStepComment_@WorkflowInstanceStepCommentID" class="btn dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="SAVE_WORKFLOW_INSTANCESTEP_COMMENT" data-action-authorize="ServiceCatalogueRequestDetails|EDIT" type="button" data-value="@WorkflowInstanceStepCommentID"
+                                        data-component-content="workflowInstanceStepComment_@WorkflowInstanceStepCommentID" data-component-uniqueid="divStepCommentGrid" style="display:none;">
+                                    <i class="bx bx-save"></i>
+                                </button>
+                                <button id="btnDeleteWorkflowInstanceStepComment_@WorkflowInstanceStepCommentID" class="btn btn-sm btn-danger delete-detail"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="DELETE_WORKFLOW_INSTANCESTEP_COMMENT" data-action-authorize="ServiceCatalogueRequestDetails|EDIT" type="button" data-value="@WorkflowInstanceStepCommentID"
+                                        data-component-content="workflowInstanceStepComment_@WorkflowInstanceStepCommentID" data-component-uniqueid="divStepCommentGrid">
+                                    <i class="bx bx-trash"></i>
+
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="border border-info" id="workflowInstanceStepComment_newcontent" style="border: 2px rgb(105, 108, 255) solid !important;">
+                            <td></td>
+                            <td>
+                                <input type="text" class="form-control" id="txtWorkflowInstanceStepComment" value="" data-input="WorkflowInstanceStepCommentText" maxlength="500" placeholder="Enter a Note (max 500 characters)">
+                            </td>
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnSaveWorkflowInstanceStepComment" class="btn dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="NEW_WORKFLOW_INSTANCESTEP_COMMENT" data-action-authorize="ServiceCatalogueRequestDetails|EDIT" type="button" data-value="0"
+                                        data-component-content="workflowInstanceStepComment_newcontent" data-component-uniqueid="divStepCommentGrid">
+
+                                    <i class="bx bx-plus-circle"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-4" data-found="false">
+        <div class="row">
+            <div class="col-12">
+
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th class="w-px-20">#</th>
+                            <th>[@Resources:ServiceCatalogueRequestsResource,NOTE]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody data-template="true">
+
+                        <tr class="border border-info" id="workflowInstanceStepComment_newcontent" style="border: 2px rgb(105, 108, 255) solid !important;">
+
+                            <td>
+                            </td>
+                            <td>
+                                <input type="text" class="form-control" id="txtWorkflowInstanceStepComment" value="" data-input="WorkflowInstanceStepCommentText" maxlength="500" placeholder="Enter a Note (max 500 characters)">
+                            </td>
+                            <td class="d-flex justify-content-end pb-6">
+                                <button id="btnNewWorkflowInstanceStepComment" class="btn dld-btn dld-btn-primary dld-btn-sm btn-primary-gradient"
+                                        onclick="event.preventDefault(); authorizeAction(this);"
+                                        data-action="NEW_WORKFLOW_INSTANCESTEP_COMMENT" data-action-authorize="ServiceCatalogueRequestDetails|EDIT" type="button" data-value="0"
+                                        data-component-content="workflowInstanceStepComment_newcontent" data-component-uniqueid="divStepCommentGrid">
+
+                                    <i class="bx bx-save"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

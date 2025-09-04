@@ -1,0 +1,36 @@
+{
+  "Code": "DeveloperProjectList360",
+  "QueryStatementSource": "DeveloperProjectList360.txt",
+  "BasicQueryStatement": "",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DEV_NAME",
+      "FilterStatement": " AND ( (UPPER(PART.name_en) like '%[VALUE]%') OR (UPPER(PART.name_ar) like '%[VALUE]%') )",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "False"
+      }
+    },
+    {
+      "Code": "DEV_NUMBER",
+      "FilterStatement": " AND ( DEV.DEVELOPER_NUMBER = [VALUE] )",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "False"
+      }
+    }
+  ]
+}

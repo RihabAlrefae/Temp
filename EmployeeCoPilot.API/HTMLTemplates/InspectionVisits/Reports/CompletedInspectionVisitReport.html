@@ -1,0 +1,53 @@
+﻿
+<div class="card">
+    <div class="card-header">
+    </div>
+    <div class="card-body">
+        <div class="d-flex justify-content-between">
+            <div class="d-flex">
+                <!--<img src="/Assets/img/icons/cards_icons/bank_2135928.png" height="32" width="32" />-->
+                <h5 class="heading-2">[@Resources:CommonLabels,INSPECTION_VISITS]</h5>
+            </div>
+            <div class="d-flex justify-content-between">
+                <button id="btnDownload" type="button" class="btn btn-sm btn-primary" onclick="event.preventDefault(); downloadTableExcelsheet('deposit_table_@OrderId','@CardCode');"><span class="bx bx-file"></span></button>
+                <button id="btnGeneratePDF" type="button" class="btn btn-sm btn-warning" onclick="generateReprot()"><span class="bx bx-list"></span></button>
+                <button class="btn btn-primary btn-sm"
+                        type="button"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#offcanvasStart_@OrderId"
+                        aria-controls="offcanvasStart">
+                    <span class="bx bx-slider-alt"></span>
+                </button>
+
+
+                <div data-side-group-by-and-filter="true">
+
+                </div>
+            </div>
+        </div>
+        <div dir="rtl">
+            <table id="completedVisitReportTable" class="display" style="font-family: Arial">
+                <thead>
+                    <tr>
+                        <th>[@Resources:InspectionVisitResources,INSPECTION_SITE_TYPE]</th>
+                        <th>[@Resources:InspectionVisitResources,INSPECTION_SITE]</th>
+                        <th>[@Resources:InspectionVisitResources,INSPECTION_TYPE]</th>
+                        <th>[@Resources:InspectionVisitResources,INSPECROT]</th>
+                        <th>[@Resources:InspectionVisitResources,INSPECTION_COMPLETED_DATE]</th>
+                        <th>[@Resources:InspectionVisitResources,TOTAL_ASSESMENT_VALUE]</th>
+                    </tr>
+                </thead>
+                <tbody data-repeater="true" data-holder="true">
+                    <tr>
+                        <td><span data-holder="true" data-attribute="ArabicInspectionSiteTypeName" data-format="" class="truncate-text">@DisplayedData</span></td>
+                        <td><span data-holder="true" data-attribute="ArabicInspectionSiteName" data-format="" class="truncate-text">@DisplayedData</span></td>
+                        <td><span data-holder="true" data-attribute="ArabicInspectionTypeName" data-format="" class="truncate-text">@DisplayedData</span></td>
+                        <td><span data-holder="true" data-attribute="ArabicInspectorName" data-format="" class="truncate-text">@DisplayedData</span></td>
+                        <td><span data-holder="true" data-attribute="CompletedDate" data-format="" class="truncate-text">@DisplayedData</span></td>
+                        <td><span data-holder="true" data-attribute="FinalResultPercentage" data-format="" class="truncate-text">@DisplayedData</span> %</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

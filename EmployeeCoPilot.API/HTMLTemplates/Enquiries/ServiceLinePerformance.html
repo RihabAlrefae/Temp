@@ -1,0 +1,118 @@
+﻿<div class="row">
+    <div class="col-lg-4">
+
+        <div class="table-responsive text-nowrap">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>
+                            <div class="d-flex">
+                                الساعة
+                            </div>
+                        </th>
+                        <th>
+                            <div class="d-flex">
+                                العدد
+                                <div class="dropdown">
+                                    <button class="btn p-0"
+                                            type="button"
+                                            id="cardOpt3"
+                                            data-bs-toggle="dropdown"
+                                            aria-haspopup="true"
+                                            aria-expanded="false">
+                                        <i class="bx bx-dots-vertical-rounded"></i>
+                                    </button>
+                                    <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt3">
+                                        <div class="row p-2">
+                                            <div class="col-2">
+                                                <i class="bx bx-sm bx-alarm-snooze text-primary"></i>
+                                            </div>
+                                            <div class="col-10">
+                                                <select id="smallSelect" class="form-select form-select-sm">
+
+                                                    <option value="1">أكبر من</option>
+                                                    <option value="2">أقل من</option>
+
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-6 text-center">
+                                                <input class="form-control-sm w-75" />
+                                            </div>
+                                            <div class="col-6 text-center">
+                                                <button class="btn btn-sm btn-primary" onclick="return false;">نبهني</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </th>
+                        <th>
+                            <div class="d-flex">
+                                المتوسط
+                            </div>
+                        </th>
+                        <th>
+                            <div class="d-flex">
+                                المؤشر
+                                <div class="dropdown">
+                                    <button class="btn p-0"
+                                            type="button"
+                                            id="cardOpt3"
+                                            data-bs-toggle="dropdown"
+                                            aria-haspopup="true"
+                                            aria-expanded="false">
+                                        <i class="bx bx-dots-vertical-rounded"></i>
+                                    </button>
+                                    <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt3">
+                                        <div class="row p-2">
+                                            <div class="col-2">
+                                                <i class="bx bx-sm bx-alarm-snooze text-primary"></i>
+                                            </div>
+                                            <div class="col-10">
+                                                <select id="smallSelect" class="form-select form-select-sm">
+
+                                                    <option value="1">أكبر من</option>
+                                                    <option value="2">أقل من</option>
+
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-6 text-center">
+                                                <input class="form-control-sm w-75" />
+                                            </div>
+                                            <div class="col-6 text-center">
+                                                <button class="btn btn-sm btn-primary" onclick="return false;">نبهني</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+
+                    </tr>
+                </thead>
+                <tbody class="table-border-bottom-0">
+                    <div data-repeater="true" data-holder="true">
+                    <tr>
+                        <td><span data-holder="true" class="badge bg-primary" data-attribute="HOURLY" data-format="">@DisplayedData</span></td>
+                        <td><span data-holder="true" class="fs-6 fw-bold text-gray" data-attribute="count_per_hour" data-format="">@DisplayedData</span></td>
+                        <td><span data-holder="true" class="fs-6 fw-bold text-gray" data-attribute="avg_per_hour" data-format="">@DisplayedData</span></td>
+                        <td><span data-holder="true" class="fs-6 fw-bold text-gray" data-attribute="PMI" data-format="">@DisplayedData</span></td>
+
+                    </tr>
+        </div>
+        </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<div class="col-lg-8">
+    <div id="businesslinePerformanceChart_@UID" data-holder="true" data-barchart-card style="min-height:250px;"></div>
+</div>
+</div>

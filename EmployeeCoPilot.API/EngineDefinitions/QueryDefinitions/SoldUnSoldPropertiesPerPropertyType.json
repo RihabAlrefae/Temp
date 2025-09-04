@@ -1,0 +1,35 @@
+{
+  "Code": "SoldUnSoldPropertiesPerPropertyType",
+  "BasicQueryStatement": "WITH recent_projects AS ( SELECT p.PROJECT_ID FROM DLDTABU.PROJECTS p inner join dldtabu.developer dev on dev.developer_id = p.developer_id WHERE p.CREATION_DATE >= ADD_MONTHS(SYSDATE, -6) [WHERE_CLAUSE] ), property_status AS ( SELECT PROP_TYPE.NAME_AR, prop.PROPERTY_ID, CASE WHEN EXISTS ( SELECT 1 FROM DLDTABU.RELATIONS r WHERE r.PROPERTY_ID = prop.PROPERTY_ID AND r.PARTICIPANT_ID != dev.PARTICIPANT_ID AND R.RELATION_TYPE_ID=1 ) THEN 'SOLD' ELSE 'UNSOLD' END AS STATUS FROM DLDTABU.PROPERTIES prop JOIN DLDTABU.PROPERTY_TYPES PROP_TYPE ON PROP_TYPE.PROPERTY_TYPE_ID = PROP.PROPERTY_TYPE_ID JOIN recent_projects rp ON prop.PROJECT_ID = rp.PROJECT_ID JOIN DLDTABU.PROJECTS proj ON proj.PROJECT_ID = prop.PROJECT_ID JOIN DLDTABU.DEVELOPER dev ON dev.DEVELOPER_ID = proj.DEVELOPER_ID ), type_totals AS ( SELECT NAME_AR, COUNT(PROPERTY_ID) AS TOTAL_COUNT, SUM(CASE WHEN STATUS = 'SOLD' THEN 1 ELSE 0 END) AS SOLD_COUNT, SUM(CASE WHEN STATUS = 'UNSOLD' THEN 1 ELSE 0 END) AS UNSOLD_COUNT FROM property_status GROUP BY NAME_AR ) SELECT Name_Ar, ROUND((SOLD_COUNT / TOTAL_COUNT) * 100, 2) AS SOLD_PERCENTAGE, ROUND((UNSOLD_COUNT / TOTAL_COUNT) * 100, 2) AS UNSOLD_PERCENTAGE FROM type_totals",
+  "DefaultGroupBy": "",
+  "DefaultChartType": "stackedBar",
+  "GroupsBy": null,
+  "Filters": [
+    {
+      "Code": "DURATION",
+      "FilterStatement": " AND TRUNC(pi.INSTANCE_DATE) BETWEEN [VALUE] ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 0,
+        "LookupCode": "DURATIONS",
+        "LookupValues": null,
+        "DefaultValue": "180",
+        "IsRequired": "false"
+      }
+    },
+    {
+      "Code": "DEV_NUMBER",
+      "FilterStatement": " AND (DEV.DEVELOPER_NUMBER = [VALUE] ) ",
+      "JoinStatements": [
+      ],
+      "FilterConfiguration": {
+        "Type": 2,
+        "LookupCode": "",
+        "LookupValues": null,
+        "DefaultValue": " -1 ",
+        "IsRequired": "false"
+      }
+    }
+  ]
+}

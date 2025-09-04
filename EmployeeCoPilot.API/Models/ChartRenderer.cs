@@ -1,0 +1,4 @@
+﻿namespace EmployeeCoPilot.API.Models
+{
+    
+}
